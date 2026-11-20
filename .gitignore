@@ -24,3 +24,7 @@ data/
 # node (OpenSpec CLI dev tooling)
 node_modules/
 .npm/
+
+# local demo artifacts
+mcp_demo.db
+*.db

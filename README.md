@@ -95,10 +95,10 @@ A2A-протокол · git · OpenSpec CLI (валидация).
 ## Соответствие материалам курса
 
 Проект построен по материалам курса «Разработка мультиагентных систем» (19–20 ноября 2026):
-каждый раздел ноутбуков отражён в реализации, обоснован и покрыт требованием.
+каждый раздел ноутбуков учтён — отражён в матрице, обоснован и покрыт требованием; текущий статус реализации разделов ведётся в change [`add-course-alignment`](openspec/changes/add-course-alignment/tasks.md) (часть пунктов ещё в работе: токены/стоимость, MCP-сервер, GigaChat-провайдер, мультимодальный артефакт).
 
 - **Матрица «раздел → как у нас → обоснование → критерий»:** [`docs/course/alignment-matrix.md`](docs/course/alignment-matrix.md).
-- **Статус прогона ноутбуков:** [`docs/course/notebook-runs.md`](docs/course/notebook-runs.md) — **12 из 13** ноутбуков прогнаны локально (0 ошибок); адаптер — [`notebooks/adapt_and_run.py`](notebooks/adapt_and_run.py).
+- **Статус прогона ноутбуков:** [`docs/course/notebook-runs.md`](docs/course/notebook-runs.md) — **13 из 13** ноутбуков прогнаны локально (0 ошибок); адаптер — [`notebooks/adapt_and_run.py`](notebooks/adapt_and_run.py).
 - **Требования (OpenSpec):** change [`openspec/changes/add-course-alignment/`](openspec/changes/add-course-alignment/) — 14 требований (проходит `openspec validate`).
 
 Источники по занятиям: З1 — LLM/структурированная генерация; З2 — LangGraph + Router/Reflector;
