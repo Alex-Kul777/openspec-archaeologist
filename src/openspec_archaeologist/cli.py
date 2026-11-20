@@ -14,7 +14,7 @@ import json
 import time
 from pathlib import Path
 
-from . import __version__
+from . import __version__, metrics
 from .diagram import render_domain_svg
 from .graph import run
 from .tools import CodeIndex, clone_repo
@@ -80,6 +80,8 @@ def main(argv: list[str] | None = None) -> int:
         "log": final.get("log", []),
         "output_dir": final.get("output_dir", ""),
         "diagram": diagram_path,
+        # Efficiency accounting (course 7 / ADR-012): tokens + USD per model.
+        "usage": metrics.METER.snapshot(),
     }
     if args.report:
         Path(args.report).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -132,7 +132,14 @@ def main(argv: list[str] | None = None) -> int:
 
     gt = load_ground_truth(args.ground_truth)
     gen = load_generated(args.report)
-    result = {"match": match(gt, gen, args.threshold), "structural": structural(gen)}
+    source = json.loads(Path(args.report).read_text(encoding="utf-8"))
+    result = {
+        "match": match(gt, gen, args.threshold),
+        "structural": structural(gen),
+        # Efficiency (tokens/USD) pulled straight from the CLI report (ADR-012).
+        "usage": source.get("usage"),
+        "diagram": source.get("diagram", ""),
+    }
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0
 
