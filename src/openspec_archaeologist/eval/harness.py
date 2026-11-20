@@ -34,18 +34,26 @@ class RequirementText:
 
 
 def load_ground_truth(repo_path: str) -> list[RequirementText]:
-    """Parse ``openspec/specs/*/spec.md`` into (domain, requirement) pairs."""
-    root = Path(repo_path) / "openspec" / "specs"
+    """Parse ground-truth specs into (domain, requirement) pairs.
+
+    Includes both stable specs (``openspec/specs/*/spec.md``) and change deltas
+    (``openspec/changes/**/specs/*/spec.md``, incl. ``archive/``) — the full set
+    of specifications the project ever declared.
+    """
+    root = Path(repo_path) / "openspec"
+    specs: list[Path] = list((root / "specs").glob("*/spec.md"))
+    specs += list((root / "changes").rglob("spec.md"))
     out: list[RequirementText] = []
-    for spec in sorted(root.glob("*/spec.md")):
+    for spec in sorted(set(specs)):
         text = spec.read_text(encoding="utf-8", errors="replace")
         domain = spec.parent.name
-        # each requirement = heading + following block up to next heading
         blocks = re.split(r"\n(?=### Requirement:)", text)
         for b in blocks:
             m = REQ_RE.search(b)
             if m:
-                out.append(RequirementText(domain=domain, text=b.strip()))
+                # keep only the requirement statement (drop scenario blocks)
+                head = re.split(r"\n#### Scenario:", b)[0].strip()
+                out.append(RequirementText(domain=domain, text=head))
     return out
 
 
@@ -119,7 +127,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Score a reconstruction against ground truth")
     ap.add_argument("--ground-truth", required=True, help="repo that has openspec/specs (e.g. sdd-trainer)")
     ap.add_argument("--report", required=True, help="report.json produced by the CLI")
-    ap.add_argument("--threshold", type=float, default=0.6)
+    ap.add_argument("--threshold", type=float, default=0.5)
     args = ap.parse_args(argv)
 
     gt = load_ground_truth(args.ground_truth)

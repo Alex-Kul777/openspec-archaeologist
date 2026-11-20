@@ -52,12 +52,17 @@ START → explore → analyze →「Router」→ spec_author → validate →「
 ## Примеры с метриками
 
 Прогон на `astra_elite` (NOVA DRIFT, NES, без `openspec/`) и eval на `sdd-trainer`
-(ground truth). Заполняется по мере прогонов — см. `eval/`.
+(ground truth: `openspec/` спрятан, спеки восстановлены из кода). Артефакты — в `examples/` и `eval/runs/`.
 
-| Репозиторий | Роль | Доменов | Требований | fidelity | coverage | время |
-|---|---|---|---|---|---|---|
-| astra_elite | demo | — | — | — | — | — |
-| sdd-trainer | ground truth | — | — | — | — | — |
+| Репозиторий | Роль | Доменов | Требований | fidelity | coverage | precision | recall | F1 | время |
+|---|---|---|---|---|---|---|---|---|---|
+| astra_elite | demo | 6 из 7 | 32 | 0.83 | 0.68 | — | — | — | 123 с |
+| sdd-trainer | ground truth | 6 | 29 | 0.78 | 0.55 | 0.345 | 0.435 | 0.385 | 519 с |
+
+- **Structural:** 100 % требований содержат `SHALL`; у каждого — сценарий WHEN/THEN.
+- **Reflector:** на sdd-trainer fidelity выросла 0.55 → 0.78 за 2 цикла ревизии.
+- Метрики precision/recall — эмбеддинг-матчинг требований (порог 0.5), ground truth = все спеки
+  проекта (stable + change-дельты). Детали: `eval/runs/*/metrics.json`, `eval/runs/*/report.json`.
 
 ## Технологии
 

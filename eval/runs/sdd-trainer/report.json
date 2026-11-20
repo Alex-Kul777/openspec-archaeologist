@@ -1,0 +1,1175 @@
+{
+  "version": "0.1.0",
+  "repo_path": "/tmp/sdd-trainer",
+  "repo_url": "",
+  "elapsed_sec": 519.3,
+  "analysis": {
+    "repo_path": "/tmp/sdd-trainer",
+    "has_openspec": false,
+    "spec_domains": [],
+    "change_names": [],
+    "shall_count": 0,
+    "scenario_count": 0,
+    "summary": "openspec/ не найден — это brownfield-репозиторий без спецификаций"
+  },
+  "domains": {
+    "domains": [
+      {
+        "name": "training-engine",
+        "description": "Core training engine for Spec-Driven Development: lessons, quizzes, student state, assessment demo flows and repo analysis. This is the heart of the “personal AI tutor” logic that other frontends (console, HTTP, MCP) wrap around.",
+        "evidence": [
+          "src/sdd_trainer/core/quiz.py",
+          "src/sdd_trainer/core/graph.py",
+          "src/sdd_trainer/core/memory.py",
+          "src/sdd_trainer/core/prompts.py",
+          "src/sdd_trainer/core/tools.py",
+          "src/sdd_trainer/core/llm_manager.py",
+          "src/sdd_trainer/models.py",
+          "src/sdd_trainer/token_counter.py",
+          "src/sdd_trainer/lessons/__init__.py",
+          "tests/unit/test_quiz.py",
+          "tests/unit/test_graph.py",
+          "tests/unit/test_memory.py",
+          "tests/unit/test_prompts.py",
+          "tests/unit/test_tools.py",
+          "tests/unit/test_llm_manager.py",
+          "tests/unit/test_models.py",
+          "tests/unit/test_lessons.py",
+          "tests/unit/test_assessment_demo.py",
+          "tests/unit/test_analyze_repo.py",
+          "tests/unit/test_student_history.py",
+          "data/quizzes/openspec-basics.json",
+          "prompts/lessons/openspec-basics.md"
+        ]
+      },
+      {
+        "name": "console-trainer",
+        "description": "User-facing console application: command-line trainer flow, helper functions, interaction patterns for lessons/quizzes/socratic dialogue, and progress display.",
+        "evidence": [
+          "src/sdd_trainer/console/__init__.py",
+          "src/sdd_trainer/app.py",
+          "src/sdd_trainer/__main__.py",
+          "tests/unit/test_console_helpers.py",
+          "README.md (Phase 1: Console trainer section)",
+          "README_RU.md (console usage, in Russian)"
+        ]
+      },
+      {
+        "name": "http-service",
+        "description": "HTTP/FastAPI service that exposes the trainer over REST and Server-Sent Events (SSE), including HITL (human-in-the-loop) quiz interactions and health/utility endpoints.",
+        "evidence": [
+          "app.py (top-level entrypoint for HTTP app)",
+          "tests/unit/test_http_app.py",
+          "README.md (Phase 2: FastAPI service, REST + SSE)",
+          "DECISIONS.md (likely HTTP architecture decisions)"
+        ]
+      },
+      {
+        "name": "mcp-integration",
+        "description": "Model Context Protocol integration: MCP server mounted in the same process (HTTP streamable) plus stdio fallback; tools and routes that expose trainer capabilities to MCP clients and live demos.",
+        "evidence": [
+          "src/sdd_trainer/mcp/server.py",
+          "src/sdd_trainer/mcp/__init__.py",
+          "src/sdd_trainer/mcp/__main__.py",
+          "scripts/mcp_demo.py",
+          "tests/unit/test_mcp_server.py",
+          "tests/integration/test_mcp_live.py",
+          "README.md (Phase 3: FastAPI + MCP description)",
+          "docs/presentation/defense-screencast/* (MCP demo in screencast)"
+        ]
+      },
+      {
+        "name": "config-and-runtime",
+        "description": "Configuration, logging, and application wiring: environment/config loading, logging utilities, global setup, and shared runtime settings used by all frontends (console, HTTP, MCP).",
+        "evidence": [
+          "src/sdd_trainer/config.py",
+          "src/sdd_trainer/logging_utils.py",
+          "src/sdd_trainer/__init__.py",
+          "tests/unit/test_config.py",
+          "CHANGELOG.md (mentions config/logging changes)",
+          "DECISIONS.md (configuration/logging decisions)"
+        ]
+      },
+      {
+        "name": "test-harness",
+        "description": "Testing and quality harness: unit, integration, and performance test suites; fixtures; live tests for GigaChat, tools, MCP; plus CI configuration and coverage settings.",
+        "evidence": [
+          "tests/unit/*.py",
+          "tests/integration/*.py",
+          "tests/performance/__init__.py",
+          "tests/conftest.py",
+          "tests/fixtures/.gitkeep",
+          ".github/workflows/tests.yml",
+          "pytest.ini",
+          ".coveragerc",
+          "Makefile (test targets)",
+          "AGENTS.md (may describe testing agents)"
+        ]
+      },
+      {
+        "name": "documentation-and-content",
+        "description": "Documentation, presentations, and training content that define the SDD/OpenSpec teaching material, glossary, decisions log, and screencast/presentation assets used by the trainer and for project overview.",
+        "evidence": [
+          "README.md",
+          "README_RU.md",
+          "GLOSSARY.md",
+          "DECISIONS.md",
+          "AGENTS.md",
+          "docs/presentation/index.html",
+          "docs/presentation/deck/*",
+          "docs/presentation/product-overview/*",
+          "docs/presentation/defense-screencast/*",
+          "docs/screencast-mcp.md (closed, but referenced)",
+          "backlog",
+          "data/quizzes/openspec-basics.json",
+          "prompts/lessons/openspec-basics.md"
+        ]
+      }
+    ],
+    "out_of_scope": [
+      "Dockerfile and docker-compose.yml (containerization and deployment details, not part of functional domain behavior)",
+      "setup.py and requirements.txt (packaging and dependency management)",
+      ".github/* beyond tests.yml (general CI plumbing not specific to trainer behavior)",
+      "docs/presentation/* MP4/PDF/HTML slide exports (static assets; underlying behavior already covered in documentation-and-content domain)",
+      "backlog (planning artifact, not executable behavior)",
+      ".env.example (environment sample, covered functionally via config-and-runtime but the file itself is not behavior)",
+      "scripts/* beyond mcp_demo.py (utility scripts; if any others exist they are treated as operational tooling rather than core domains)"
+    ],
+    "summary": "SDD Trainer is decomposed into seven domains: training-engine (core lessons/quizzes/memory/LLM orchestration), console-trainer (CLI UX), http-service (FastAPI REST/SSE API), mcp-integration (MCP server and tools), config-and-runtime (config/logging/wiring), test-harness (tests and CI-related testing setup), and documentation-and-content (training materials, glossary, decisions, and presentations). Non-functional scaffolding such as packaging, deployment, and static media is marked out_of_scope."
+  },
+  "reconstruction": {
+    "specs": [
+      {
+        "domain": "training-engine",
+        "purpose": "Provide the core training logic for Spec-Driven Development, including a central conversation graph, lesson and quiz handling, and student-facing assessment flows, so that multiple frontends (console, HTTP, MCP) can share a single \"personal AI tutor\" engine.\nCoordinate the different transports around one evolving LangGraph-based trainer graph that uses LLM, tools, and memory modules grouped under `sdd_trainer.core`.",
+        "requirements": [
+          {
+            "name": "Single evolving trainer graph across phases",
+            "text": "The training engine SHALL expose a single underlying trainer graph that is reused as transports evolve from console (phase 1) to FastAPI (phase 2) to FastAPI + MCP (phase 3), as stated in the package-level documentation.",
+            "scenarios": [
+              {
+                "name": "Console frontend uses the shared graph",
+                "when": "the trainer is used in phase 1 via a console-based interface as described in the package docstring.",
+                "then": "the console phase SHALL interact with the same core trainer graph that later phases build upon."
+              },
+              {
+                "name": "FastAPI+MCP frontend reuses the graph",
+                "when": "the trainer is used in phase 3 with FastAPI and MCP transports as described in the package docstring.",
+                "then": "the FastAPI+MCP phase SHALL still be built around that single core trainer graph rather than introducing a separate engine."
+              }
+            ],
+            "evidence": [
+              "src/sdd_trainer/__init__.py",
+              "src/sdd_trainer/core/__init__.py"
+            ]
+          },
+          {
+            "name": "Core package groups trainer subsystems",
+            "text": "The training engine core SHALL organize the LLM client, LangGraph-based graph, tools, and memory modules under the `sdd_trainer.core` package as documented in its module docstring.",
+            "scenarios": [
+              {
+                "name": "LLM client is part of core",
+                "when": "developer code needs to perform LLM calls for training dialogues.",
+                "then": "the LLM client subsystem SHALL be located under the `sdd_trainer.core` package so that trainer logic can import it from a consistent namespace."
+              },
+              {
+                "name": "Graph, tools, memory co-located in core",
+                "when": "developer code constructs or interacts with the conversation/training graph.",
+                "then": "the graph, tools, and memory subsystems SHALL also reside in the `sdd_trainer.core` package, as indicated by the package docstring."
+              }
+            ],
+            "evidence": [
+              "src/sdd_trainer/core/__init__.py"
+            ]
+          },
+          {
+            "name": "Graph exposes documented routing policy constants",
+            "text": "The training engine graph module SHALL expose routing policy constants such as `CLARIFICATION_THRESHOLD` and `MAX_CLARIFICATION_ROUNDS` in a way that unit tests under `tests/unit/test_graph.py` can import and validate them.",
+            "scenarios": [
+              {
+                "name": "Clarification threshold constant is available",
+                "when": "tests under `tests/unit/test_graph.py` check the default routing policy constants.",
+                "then": "the graph module SHALL define a `CLARIFICATION_THRESHOLD` constant that unit tests can import and compare against the documented value."
+              },
+              {
+                "name": "Max clarification rounds constant is available",
+                "when": "tests under `tests/unit/test_graph.py` verify the number of clarification rounds.",
+                "then": "the graph module SHALL define a `MAX_CLARIFICATION_ROUNDS` constant that unit tests can import and compare against the documented value."
+              }
+            ],
+            "evidence": [
+              "tests/unit/test_graph.py"
+            ]
+          },
+          {
+            "name": "RouteDecision enumeration covers main learning paths",
+            "text": "The training engine SHALL define a `RouteDecision` model whose `path` field supports at least the values `knows_it`, `partial`, `new_topic`, and `clarification`, as asserted by `tests/unit/test_graph.py` using its JSON schema.",
+            "scenarios": [
+              {
+                "name": "RouteDecision schema lists all paths",
+                "when": "tests inspect `RouteDecision.model_json_schema()` and compare the `path` enum values.",
+                "then": "the `RouteDecision` model SHALL support at least the routing paths `knows_it`, `partial`, `new_topic`, and `clarification` so that its JSON schema enumerates these options for tests."
+              },
+              {
+                "name": "Graph can branch based on RouteDecision.path",
+                "when": "the training flow decides how to proceed based on the learner's assessed understanding.",
+                "then": "the conversation graph SHALL be able to branch into the corresponding nodes for these four paths when a `RouteDecision` instance is produced."
+              }
+            ],
+            "evidence": [
+              "tests/unit/test_graph.py"
+            ]
+          },
+          {
+            "name": "DocsDecision model provides a structured contract",
+            "text": "The training engine SHALL provide a `DocsDecision` model whose JSON schema includes at least the properties `needs_docs`, `query`, and `reason`, enabling tests to treat it as the structured contract for documentation search decisions.",
+            "scenarios": [
+              {
+                "name": "DocsDecision schema exposes core properties",
+                "when": "tests call `DocsDecision.model_json_schema()` and inspect its `properties` keys.",
+                "then": "the `DocsDecision` model SHALL expose at least the properties `needs_docs`, `query`, and `reason` in its JSON schema so tests can treat it as the structured contract for documentation search decisions."
+              },
+              {
+                "name": "Graph can decide whether to search docs",
+                "when": "a graph node evaluates if fresh documentation examples are needed for a topic.",
+                "then": "the conversation graph SHALL use `DocsDecision.needs_docs` to decide whether to invoke documentation search tools before responding to the learner."
+              }
+            ],
+            "evidence": [
+              "tests/unit/test_graph.py"
+            ]
+          }
+        ],
+        "design": "The training engine domain is only partially visible in the provided snapshot: we see the package-level docstring in `src/sdd_trainer/__init__.py` stating that SDD Trainer is a personal AI tutor for Spec-Driven Development and that the trainer evolves across three phases (console, FastAPI, FastAPI+MCP) around a single LangGraph graph, and we see the `core` package docstring indicating that core modules include an LLM client, LangGraph graph, tools, and memory. Unit tests reference additional pieces of the training engine (graph routing, quiz node, memory, prompts, tools, LLM manager, models, lessons, assessment demo flows, repo analysis, token counting, student history, JSON quizzes, and lesson prompts), but their concrete implementations are not fully shown. Based on this, the design can only be described at a high level: there is a central conversation/training graph, backed by core modules that encapsulate LLM calls, tool integrations, and memory; quizzes and lessons are configured via external data files (`data/quizzes/openspec-basics.json` and `prompts/lessons/openspec-basics.md` referenced in tests), and the engine is meant to be reused by multiple frontends (console, HTTP, MCP). Detailed decisions such as specific routing constants, Pydantic schemas, ADR references, or tool-choice mechanics cannot be confirmed from the available code and are therefore omitted here.",
+        "tasks": [
+          {
+            "text": "Document and stabilize the high-level trainer evolution across phases (console, FastAPI, FastAPI+MCP) around a single LangGraph-based graph in `src/sdd_trainer/__init__.py` and ensure core modules under `src/sdd_trainer/core/` match this description.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/__init__.py",
+              "src/sdd_trainer/core/__init__.py"
+            ]
+          },
+          {
+            "text": "Implement or verify the conversation graph module under `src/sdd_trainer/core/graph.py` so that it exposes `CLARIFICATION_THRESHOLD`, `MAX_CLARIFICATION_ROUNDS`, `RouteDecision`, and `DocsDecision` as expected by `tests/unit/test_graph.py`.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/core/__init__.py",
+              "tests/unit/test_graph.py"
+            ]
+          },
+          {
+            "text": "Implement the quiz subsystem (e.g., in `src/sdd_trainer/core/quiz.py`) to load and run JSON-based quizzes from `data/quizzes/openspec-basics.json` in the way exercised by `tests/unit/test_quiz.py`.",
+            "done": false,
+            "evidence": [
+              "tests/unit/test_quiz.py",
+              "data/quizzes/openspec-basics.json"
+            ]
+          },
+          {
+            "text": "Implement and refine prompt builders in `src/sdd_trainer/core/prompts.py` that generate assessment and lesson prompts based on `prompts/lessons/openspec-basics.md`, ensuring compatibility with `tests/unit/test_prompts.py`.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/core/prompts.py",
+              "prompts/lessons/openspec-basics.md",
+              "tests/unit/test_prompts.py"
+            ]
+          },
+          {
+            "text": "Implement the LLM manager and tool integration modules (`src/sdd_trainer/core/llm_manager.py` and `src/sdd_trainer/core/tools.py`) so that they support structured LLM calls and tool usage patterns validated in `tests/unit/test_llm_manager.py` and `tests/unit/test_tools.py`.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/core/llm_manager.py",
+              "src/sdd_trainer/core/tools.py",
+              "tests/unit/test_llm_manager.py",
+              "tests/unit/test_tools.py"
+            ]
+          },
+          {
+            "text": "Implement the memory and student history handling in `src/sdd_trainer/core/memory.py` to meet the behaviors expected by `tests/unit/test_memory.py` and `tests/unit/test_student_history.py`, such as tracking learner state across interactions.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/core/memory.py",
+              "tests/unit/test_memory.py",
+              "tests/unit/test_student_history.py"
+            ]
+          }
+        ]
+      },
+      {
+        "domain": "console-trainer",
+        "purpose": "Provide a command-line interface for the SDD/OpenSpec trainer that lets a user run interactive training-related flows (including a calibration assessment demo and a session mode), select a student identity, optionally point to a repository for analysis, and view structured assessment results in the terminal.\nOffer a thin console “transport” that connects user input and output with the underlying training engine and graph-based session logic, while keeping business logic outside the console layer.\nDocument the intended interactive lesson/quiz/socratic loop and persistence behavior for the console trainer phase 1, even where the detailed implementation is handled in other components.",
+        "requirements": [
+          {
+            "name": "CLI SHALL expose assess and session modes",
+            "text": "The console entrypoint SHALL define command-line flags `--assess` and `--session` via `argparse` to switch between a calibration assessment demo mode and a full trainer session mode.",
+            "scenarios": [
+              {
+                "name": "Running calibration assessment demo",
+                "when": "the user invokes `sdd_trainer` (or `python -m sdd_trainer`) with the `--assess` flag.",
+                "then": "the CLI SHALL recognize the `--assess` flag and execute the code path that produces a structured `Assessment` result for printing."
+              },
+              {
+                "name": "Running trainer session mode",
+                "when": "the user invokes `sdd_trainer` (or `python -m sdd_trainer`) with the `--session` flag.",
+                "then": "the CLI SHALL recognize the `--session` flag and execute the code path that runs a trainer session on the graph as described in the docstring (assessment, routing, lesson, quiz, and persistence)."
+              }
+            ],
+            "evidence": [
+              "src/sdd_trainer/__main__.py"
+            ]
+          },
+          {
+            "name": "CLI SHALL support selecting a student identity",
+            "text": "The console application SHALL provide a `--student` command-line option with a default value so that the active student identity can be specified or overridden for a session.",
+            "scenarios": [
+              {
+                "name": "Using default student",
+                "when": "the user runs the trainer with `--session` but does not pass the `--student` argument.",
+                "then": "the console SHALL use the configured `DEFAULT_STUDENT` name for any logic that depends on the student identity, such as deriving a thread id or checkpoint key as implied by the help text."
+              },
+              {
+                "name": "Overriding student name",
+                "when": "the user runs the trainer with `--session` and passes an explicit `--student` value.",
+                "then": "the console SHALL use the user-supplied value as the student name for downstream session logic, including any mapping to `thread_id` or checkpointing mechanisms implemented in the training engine."
+              }
+            ],
+            "evidence": [
+              "src/sdd_trainer/__main__.py"
+            ]
+          },
+          {
+            "name": "CLI SHALL support optional repository path for assessment",
+            "text": "The console application SHALL define a `--repo-path` command-line option that, when provided, is forwarded to the training engine for passive repository-based assessment in addition to self-report.",
+            "scenarios": [
+              {
+                "name": "Self-report only assessment",
+                "when": "the user runs the assessment or session modes without providing `--repo-path`.",
+                "then": "the trainer SHALL perform assessment based solely on self-reporting mechanisms, without attempting repository analysis, as implied by the absence of a repo path in the CLI arguments."
+              },
+              {
+                "name": "Assessment with repository analysis",
+                "when": "the user runs the assessment or session modes with a `--repo-path` argument pointing to a repository.",
+                "then": "the trainer SHALL pass the provided repository path into the underlying analysis flow (e.g., `analyze_student_repo` scanning `openspec/` as described in the help text) to augment assessment with repository-based signals."
+              }
+            ],
+            "evidence": [
+              "src/sdd_trainer/__main__.py"
+            ]
+          },
+          {
+            "name": "CLI SHALL print structured assessment output",
+            "text": "When displaying an `Assessment` result, the console trainer SHALL print both a labeled human-readable summary of key fields and a structured JSON representation generated via `model_dump_json`.",
+            "scenarios": [
+              {
+                "name": "Human-readable assessment",
+                "when": "an `Assessment` object has been produced by the training engine and is ready to be displayed to the user.",
+                "then": "the console SHALL print the justification, confidence, and domain fields in a human-readable format using separate lines with labels and the corresponding field values."
+              },
+              {
+                "name": "JSON assessment output",
+                "when": "the same `Assessment` object is being displayed and the console has already printed the human-readable summary.",
+                "then": "the console SHALL print a JSON serialization of the `Assessment` object using `model_dump_json(indent=2, ensure_ascii=False)` or an equivalent call, so that the structured result is visible in the terminal."
+              }
+            ],
+            "evidence": [
+              "src/sdd_trainer/__main__.py"
+            ]
+          },
+          {
+            "name": "Console layer SHALL remain thin glue without embedded business logic",
+            "text": "The console trainer SHALL act as a thin transport layer that wires argument parsing, configuration, and I/O to external training engine and graph components, while avoiding placement of core training business logic inside the console package.",
+            "scenarios": [
+              {
+                "name": "Delegating trainer flow to graph/session logic",
+                "when": "a session is started via the `--session` mode and the trainer enters the lesson/quiz/socratic loop.",
+                "then": "the console SHALL rely on external components (such as a LangGraph graph, training-state mechanisms, and checkpointers referenced in docstrings) to drive decisions about lessons, quizzes, and socratic questions, rather than implementing that decision logic directly in the console code."
+              },
+              {
+                "name": "Delegating model invocation and configuration",
+                "when": "the console needs to send user input to the LLM or retrieve an assessment or lesson content.",
+                "then": "the console SHALL use configuration objects (e.g., `GigaChatConf`) and training engine modules to perform network calls or LLM interactions, avoiding direct OpenAI/cloud API calls embedded in CLI parsing or printing routines."
+              }
+            ],
+            "evidence": [
+              "src/sdd_trainer/console/__init__.py",
+              "src/sdd_trainer/__main__.py"
+            ]
+          }
+        ],
+        "design": "The console-trainer domain is a thin, user-facing command-line entrypoint that drives different trainer modes and documents the higher-level flow.\n\nThe `sdd_trainer.console` package is declared as a \"Console transport (phase 1): interactive CLI trainer\" and describes the intended loop (`lesson -> quiz -> socratic question`) with progress persisted between runs using a checkpointer and training state. This description is conceptual; the actual loop implementation is not visible in the provided snippet, so the package currently serves primarily as a namespace and documentation hook for the console transport.\n\nThe main concrete implementation visible for this domain is in `src/sdd_trainer/__main__.py`. The module defines a `main()` function that configures an `argparse.ArgumentParser` with Russian-language help text and multiple flags, wiring a console interface for different trainer modes. Specifically, it:\n\n- Sets up the program name (`prog=\"sdd_trainer\"`) and a description string describing the app as \"SDD Trainer — консольный тренер SDD/OpenSpec\".\n- Adds a `--assess` boolean flag to trigger a T2 calibration demo, described as a calibration question leading to a structured `Assessment` that is printed.\n- Adds a `--session` boolean flag that is documented as running a T3 session on a LangGraph-based graph, covering assessment, routing, lesson, quiz with F1 scoring, and persistence via checkpointing and training-state; these behaviors are stated in the docstring but their implementation details are outside the visible code.\n- Adds a `--student` option, defaulting to `DEFAULT_STUDENT`, explained as the student name used to derive a `thread_id` of the form `student:<name>` and a checkpoint, according to ADR-008. The actual derivation logic is not shown in the snippet but the intent is spelled out in the help text.\n- Adds a `--repo-path` option for specifying a repository path for passive assessment; the help string notes that when provided, an `analyze_student_repo` workflow scans `openspec/` (T6 / issue #7), otherwise assessment is based only on self-report.\n\nThe `__main__` module also contains (above `main()`) code that prints an `assessment` object in a user-friendly and structured way: it prints justification, confidence, and domain fields in Russian, then prints a JSON representation via `assessment.model_dump_json(indent=2, ensure_ascii=False)`. This indicates that in at least one console mode (likely `--assess`), a Pydantic-like model is used for structured results, and the console layer is responsible for rendering both human-readable and machine-readable outputs.\n\nOverall, the design keeps the console layer as glue code that wires configuration (`GigaChatConf` in the snippet, though the full line is cut), argument parsing, and output formatting, while delegating core training behavior to other components referenced in docstrings and help text (LangGraph graph, checkpointer, training-state, etc.), which are not implemented in the visible fragments.",
+        "tasks": [
+          {
+            "text": "Finish implementing the `main()` dispatch logic so that it actually differentiates between T1 REPL, `--assess` (T2), and `--session` (T3) modes based on parsed arguments and invokes the appropriate training engine functions.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/__main__.py"
+            ]
+          },
+          {
+            "text": "Wire the `--student` argument into the underlying session/graph initialization so that the student name and corresponding thread identifier and checkpointing scheme are consistently applied across runs.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/__main__.py"
+            ]
+          },
+          {
+            "text": "Connect the `--repo-path` argument to a repository analysis function (e.g., `analyze_student_repo`) used by the assessment flow, ensuring it is optional and falls back to self-reporting when not provided.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/__main__.py"
+            ]
+          },
+          {
+            "text": "Implement or integrate the assessment-producing path so that when `--assess` is used, a real `Assessment` model instance is created and passed to the printing logic that outputs both human-readable fields and JSON.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/__main__.py"
+            ]
+          },
+          {
+            "text": "Implement the interactive CLI loop described in the console transport docstring (lesson → quiz → socratic question) in a way that leverages the training graph and persists progress through a checkpointer and training state between runs.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/console/__init__.py"
+            ]
+          },
+          {
+            "text": "Ensure that configuration for the LLM client (via `GigaChatConf` or successor) is correctly initialized in the console entrypoint and passed into the training engine without leaking configuration details into the CLI parsing layer.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/__main__.py"
+            ]
+          }
+        ]
+      },
+      {
+        "domain": "http-service",
+        "purpose": "Provide a FastAPI-based HTTP interface that exposes the trainer’s functionality over REST and Server-Sent Events (SSE) in a single process, while also mounting the MCP Streamable HTTP endpoint at `/mcp`. Support human-in-the-loop quiz workflows and local development/usage via a simple entrypoint script.",
+        "requirements": [
+          {
+            "name": "Single-process FastAPI app with REST, SSE, and MCP",
+            "text": "The HTTP service SHALL run REST, SSE, and the MCP Streamable HTTP endpoint together within a single FastAPI process, with the MCP app mounted at `/mcp`.",
+            "scenarios": [
+              {
+                "name": "Run HTTP server via module entrypoint",
+                "when": "WHEN `python -m sdd_trainer.app` is executed.",
+                "then": "THEN the same FastAPI process SHALL serve REST, SSE, and the MCP endpoint at `/mcp` as part of one application."
+              },
+              {
+                "name": "Run HTTP server via root shim",
+                "when": "WHEN `python app.py` is executed in the repository root.",
+                "then": "THEN the `main` function from `sdd_trainer.app` SHALL start a FastAPI server that exposes REST, SSE, and the mounted MCP endpoint in one process."
+              }
+            ],
+            "evidence": [
+              "src/sdd_trainer/app.py",
+              "app.py"
+            ]
+          },
+          {
+            "name": "Shared graph, checkpointer, and LLM across HTTP and MCP",
+            "text": "The HTTP service SHALL share the same conversation graph, checkpointer, and LLM instance between its REST/SSE endpoints and the mounted MCP Streamable HTTP endpoint.",
+            "scenarios": [
+              {
+                "name": "Create app for unit testing",
+                "when": "WHEN `_app(...)` in `tests/unit/test_http_app.py` calls `create_app(...)` with a fake LLM, in-memory saver, and temporary training-state store.",
+                "then": "THEN the resulting FastAPI application SHALL use the provided `LLMManager`, `checkpointer`, and `TrainingStateStore` for all HTTP interactions."
+              },
+              {
+                "name": "Serve MCP streamable HTTP endpoint",
+                "when": "WHEN the FastAPI application created in `sdd_trainer.app` mounts `FastMCP.streamable_http_app()` at `/mcp`.",
+                "then": "THEN the mounted MCP Streamable HTTP endpoint at `/mcp` SHALL operate over the same underlying graph, checkpointer, and LLM as the REST and SSE endpoints."
+              }
+            ],
+            "evidence": [
+              "src/sdd_trainer/app.py",
+              "tests/unit/test_http_app.py"
+            ]
+          },
+          {
+            "name": "Configurable training state store for HTTP app",
+            "text": "The HTTP service SHALL use a configurable `TrainingStateStore` path so that training state persistence can be redirected (e.g., to a temporary file in tests) instead of always using the repository’s runtime `data/training-state.json`.",
+            "scenarios": [
+              {
+                "name": "Unit tests use temporary training-state file",
+                "when": "WHEN `_app(...)` in tests constructs a `TrainingStateStore` pointing at a `tempfile.mkdtemp()` directory.",
+                "then": "THEN the created FastAPI app SHALL persist training state to the temporary `training-state.json` file instead of the production `data/training-state.json` path."
+              },
+              {
+                "name": "Runtime uses configured store path",
+                "when": "WHEN `create_app(...)` is invoked with a specific `TrainingStateStore` instance in production or testing.",
+                "then": "THEN the HTTP service SHALL read and write training state using the path configured in the `TrainingStateStore` passed to `create_app(...)`."
+              }
+            ],
+            "evidence": [
+              "tests/unit/test_http_app.py"
+            ]
+          },
+          {
+            "name": "Fake LLM and dependency seams for testing",
+            "text": "The HTTP service’s FastAPI app factory (`create_app`) SHALL support injection of a fake LLM, checkpointer, training-state store, and optional `docs_search`/`repo_analyzer` seams to enable unit testing without external dependencies.",
+            "scenarios": [
+              {
+                "name": "Inject fake LLM replies",
+                "when": "WHEN `_app(replies=...)` is called in unit tests with a list of canned replies.",
+                "then": "THEN the FastAPI app returned by `_app(...)` SHALL generate responses based on the sequence of replies provided to `FakeOpenAI`, without performing any real network calls."
+              },
+              {
+                "name": "Override docs search and repo analyzer",
+                "when": "WHEN `_app(...)` is invoked with `docs_search` or `repo_analyzer` provided via the `seams` keyword arguments.",
+                "then": "THEN the HTTP app SHALL use the injected `docs_search` and `repo_analyzer` implementations instead of its defaults for the duration of the test."
+              }
+            ],
+            "evidence": [
+              "tests/unit/test_http_app.py"
+            ]
+          },
+          {
+            "name": "Mounted MCP app lifespan integration and transport security",
+            "text": "The HTTP service SHALL integrate the mounted MCP app’s lifespan into the main FastAPI lifespan and configure MCP transport security to permit localhost access while preserving DNS rebinding protection.",
+            "scenarios": [
+              {
+                "name": "Start app under uvicorn or TestClient",
+                "when": "WHEN the combined FastAPI app (REST + SSE + mounted MCP) is run under uvicorn or within a FastAPI `TestClient` context.",
+                "then": "THEN the FastAPI application’s lifespan context SHALL start and stop the MCP Streamable HTTP session manager even though Starlette does not run mounted sub-app lifespans by default."
+              },
+              {
+                "name": "Localhost transport security configuration",
+                "when": "WHEN the MCP streamable HTTP app factory configures `transport_security` for a trainer running as a local service reachable at `http://localhost:<port>`.",
+                "then": "THEN the MCP Streamable HTTP app SHALL be configured with transport security that allows localhost connections while retaining DNS rebinding protection."
+              }
+            ],
+            "evidence": [
+              "src/sdd_trainer/app.py"
+            ]
+          }
+        ],
+        "design": "The HTTP service is implemented as a FastAPI-based application that serves multiple protocols in a single process. The core HTTP app, including REST and SSE endpoints plus the MCP Streamable HTTP endpoint, is created in `src/sdd_trainer/app.py` via a `create_app(...)` function, which accepts an LLM manager, a checkpointer, a training-state store, and optional injected dependencies such as `docs_search` and `repo_analyzer`. Unit tests construct an app instance with a fake LLM (`FakeOpenAI` wrapped in `LLMManager`) and a temporary on-disk `TrainingStateStore`, and they rely on FastAPI’s `TestClient` semantics for lifespan management. The same underlying FastAPI app also mounts the MCP Streamable HTTP sub-application at `/mcp`, following ADR‑001/ADR‑010, so REST, SSE, and MCP share one process, graph, checkpointer, and LLM. A thin root-level `app.py` provides a conventional entry shim that imports `main` from `sdd_trainer.app` and runs it when executed directly, aligning with the documented “Phase 2: FastAPI service, REST + SSE” evolution in the package docstring.\n",
+        "tasks": [
+          {
+            "text": "Implement `sdd_trainer.app.main` and `create_app(...)` to build a FastAPI application that serves REST, SSE, and a mounted MCP Streamable HTTP endpoint at `/mcp`, and wire it to the root `app.py` entry shim.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/app.py",
+              "app.py"
+            ]
+          },
+          {
+            "text": "Provide a `TrainingStateStore` class and integrate it into `create_app(...)` so that unit tests can instantiate the app with a temporary `training-state.json` and avoid touching the production `data/training-state.json`.",
+            "done": false,
+            "evidence": [
+              "tests/unit/test_http_app.py"
+            ]
+          },
+          {
+            "text": "Implement `LLMManager`, `GigaChatConfig`, and a `FakeOpenAI` client so that `_app(...)` can construct a FastAPI app over a fake LLM for deterministic, network-free unit tests.",
+            "done": false,
+            "evidence": [
+              "tests/unit/test_http_app.py"
+            ]
+          },
+          {
+            "text": "Expose injection points in `create_app(...)` for `docs_search` and `repo_analyzer`, and ensure `_app(...)` forwards these seams to allow HTTP app behavior to be tested with stubbed dependencies.",
+            "done": false,
+            "evidence": [
+              "tests/unit/test_http_app.py"
+            ]
+          },
+          {
+            "text": "Mount the MCP Streamable HTTP Starlette sub-app returned by `FastMCP.streamable_http_app()` at `/mcp`, adopt its lifespan in the main FastAPI app, and configure MCP transport security for localhost access with DNS rebinding protection.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/app.py"
+            ]
+          },
+          {
+            "text": "Document the Phase 2 FastAPI HTTP service (REST + SSE) and Phase 3 MCP integration in README/DECISIONS, aligning the description with the implementation of the single-process trainer HTTP interface.",
+            "done": false,
+            "evidence": [
+              "README.md",
+              "DECISIONS.md",
+              "src/sdd_trainer/__init__.py"
+            ]
+          }
+        ]
+      },
+      {
+        "domain": "mcp-integration",
+        "purpose": "Provide an MCP server integration for the SDD Trainer that allows MCP clients to drive training sessions over stdio and Streamable HTTP within the same process. Reuse the existing trainer components (LLM, memory/checkpoints, graph and tools) while ensuring MCP protocol streams are clean and transport security is correctly configured for local usage.",
+        "requirements": [
+          {
+            "name": "Stdio MCP server entry point",
+            "text": "The MCP stdio entry point `python -m sdd_trainer.mcp` SHALL check `GigaChatConfig.is_configured()`, emit configuration diagnostics to stderr and exit with code 1 when not configured, and otherwise construct `MemoryManager` and `LLMManager`, create the MCP server via `create_server` and run it over the stdio transport using `server.run(\"stdio\")` while keeping stdout reserved for the MCP protocol stream.",
+            "scenarios": [
+              {
+                "name": "Missing GigaChat key aborts MCP server startup",
+                "when": "WHEN `python -m sdd_trainer.mcp` is invoked and `GigaChatConfig.is_configured()` returns False because `GIGACHAT_KEY` is not set in the environment",
+                "then": "THEN the MCP server process SHALL exit with status code 1 after printing a configuration hint to stderr, and no MCP protocol stream SHALL be emitted on stdout."
+              },
+              {
+                "name": "Configured environment starts stdio MCP server",
+                "when": "WHEN `python -m sdd_trainer.mcp` is invoked and `GigaChatConfig.is_configured()` returns True with a valid `GIGACHAT_KEY`",
+                "then": "THEN the process SHALL instantiate `MemoryManager` and `LLMManager`, call `create_server(llm, checkpointer=memory.get_checkpointer())`, and invoke `server.run(\"stdio\")` so that MCP clients can communicate with the trainer over stdio."
+              }
+            ],
+            "evidence": [
+              "src/sdd_trainer/mcp/__main__.py",
+              "src/sdd_trainer/mcp/__init__.py"
+            ]
+          },
+          {
+            "name": "Single-process FastAPI and MCP HTTP integration",
+            "text": "The FastAPI application serving the SDD Trainer SHALL mount the MCP server's `streamable_http_app()` at `/mcp` so that the Streamable HTTP MCP endpoint is available as `POST /mcp/` with `/mcp` redirecting to `/mcp/`, and both REST and MCP protocols SHALL share the same graph, checkpointer, and LLM within a single process.",
+            "scenarios": [
+              {
+                "name": "Mounted MCP HTTP endpoint path behavior",
+                "when": "WHEN the FastAPI application mounts the MCP server's `streamable_http_app()` at the `/mcp` path as described in `sdd_trainer.app`",
+                "then": "THEN the resulting MCP Streamable HTTP endpoint SHALL be accessible as `POST /mcp/` on the FastAPI app, with bare `/mcp` performing a 307 redirect to `/mcp/` in accordance with standard trailing-slash behavior expected by Streamable HTTP clients."
+              },
+              {
+                "name": "Shared trainer components across REST and MCP",
+                "when": "WHEN both the REST API and the MCP Streamable HTTP server are started within the same FastAPI application process",
+                "then": "THEN the MCP HTTP endpoint SHALL use the same underlying graph, checkpointer and LLM instances as the REST API within that FastAPI process, avoiding separate services or duplicated state."
+              }
+            ],
+            "evidence": [
+              "src/sdd_trainer/app.py"
+            ]
+          },
+          {
+            "name": "Streamable HTTP session manager lifespan handling",
+            "text": "The FastAPI application integrating the MCP Streamable HTTP endpoint SHALL adopt the mounted MCP app's lifespan context to ensure that the MCP session manager is started and stopped correctly, compensating for Starlette not executing mounted sub-app lifespans by default.",
+            "scenarios": [
+              {
+                "name": "Lifespan under uvicorn or TestClient",
+                "when": "WHEN the FastAPI app is run under uvicorn or inside a FastAPI/Starlette `TestClient` context",
+                "then": "THEN the application SHALL adopt the mounted MCP app's lifespan context so that the Streamable HTTP session manager is started when the server begins handling requests and stopped when the application shuts down."
+              },
+              {
+                "name": "No independent sub-app lifespan execution",
+                "when": "WHEN the MCP `streamable_http_app()` is mounted as a sub-application on the FastAPI app",
+                "then": "THEN the MCP session manager SHALL not rely on Starlette automatically running the sub-app lifespans, instead depending on the parent FastAPI app's adopted lifespan to manage MCP session lifecycle."
+              }
+            ],
+            "evidence": [
+              "src/sdd_trainer/app.py"
+            ]
+          },
+          {
+            "name": "Transport security configuration for local MCP HTTP access",
+            "text": "The MCP Streamable HTTP server integration SHALL configure the MCP SDK's `transport_security` allowlist so that localhost access to the trainer is permitted for local MCP clients while DNS-rebinding protection remains enabled for other hosts.",
+            "scenarios": [
+              {
+                "name": "Localhost connections from MCP clients",
+                "when": "WHEN an MCP client initiates a Streamable HTTP session against the trainer using a localhost URL as documented in ADR-001 notes",
+                "then": "THEN the MCP server's Streamable HTTP transport configuration SHALL allow requests from localhost so that MCP clients like OpenClaw can successfully connect to `http://localhost:<port>` without being blocked by DNS-rebinding protection."
+              },
+              {
+                "name": "Protection against non-allowed hosts",
+                "when": "WHEN HTTP MCP requests are made to the trainer from non-localhost hosts that are not included in the configured allowlist",
+                "then": "THEN the underlying MCP SDK's DNS-rebinding protection SHALL remain enabled, with the allowlist configured to accept localhost while continuing to reject hosts not explicitly allowed."
+              }
+            ],
+            "evidence": [
+              "src/sdd_trainer/app.py"
+            ]
+          },
+          {
+            "name": "Reuse of existing trainer state in MCP tools",
+            "text": "The MCP server created by `create_server` SHALL act as a thin wrapper over the existing trainer graph, tools, and memory, exposing session tools like `start_session`, `answer_calibration`, and `answer_clarification` that advance the checkpointed graph one step per call and persist state via the existing `SqliteSaver` across both stdio and Streamable HTTP transports.",
+            "scenarios": [
+              {
+                "name": "Session tools over stdio",
+                "when": "WHEN an MCP client (such as Claude Desktop or Cline) connects over stdio to `python -m sdd_trainer.mcp` and invokes the documented session tools",
+                "then": "THEN the MCP stdio server SHALL expose session tools (`start_session`, `answer_calibration`, `answer_clarification`) that operate over the existing graph, tools, and memory, advancing the checkpointed graph one step per call with session state persisted via the existing `SqliteSaver`."
+              },
+              {
+                "name": "Shared checkpointer between HTTP and stdio MCP",
+                "when": "WHEN the MCP server is instantiated via `create_server` in both the stdio entry point and the FastAPI application and clients interact with session tools over either transport",
+                "then": "THEN both the stdio and HTTP MCP servers SHALL use the same underlying checkpointer and graph state as the main trainer, ensuring that session progress and questions are consistent across transports."
+              }
+            ],
+            "evidence": [
+              "src/sdd_trainer/mcp/__init__.py",
+              "src/sdd_trainer/app.py"
+            ]
+          }
+        ],
+        "design": "The MCP integration is implemented as an adapter layer that exposes the existing trainer process to MCP clients over two transports: stdio and Streamable HTTP.\n\nThe `sdd_trainer.mcp` package exports a `create_server` factory and `SERVER_NAME` from `sdd_trainer.mcp.server`, and is documented as a thin wrapper over the existing core (graph, tools, memory) without rewriting those internals. The `__main__.py` module constructs real runtime dependencies — a `GigaChatConfig`, `LLMManager`, and `MemoryManager` — and passes the LLM instance together with a checkpointer obtained from `MemoryManager.get_checkpointer()` into `create_server`. It then runs the resulting server using the stdio transport via `server.run(\"stdio\")`, and ensures that diagnostic output goes to stderr so that stdout remains a clean MCP protocol stream.\n\nWithin the main FastAPI application (`sdd_trainer.app`), the same FastMCP server implementation from `sdd_trainer.mcp.server` is reused via its `streamable_http_app()` factory. That factory is expected (per the module docstring) to return a Starlette application whose internal route path is rewritten from the SDK default `/mcp` to `/`, so that when mounted at `/mcp` on the FastAPI app the effective MCP endpoint becomes `POST /mcp/` with `/mcp` issuing a 307 redirect to `/mcp/`. The FastAPI app adopts the mounted MCP app's lifespan context to compensate for Starlette not running lifespans of sub-apps by default, ensuring the Streamable HTTP session manager is started and stopped under uvicorn or test client contexts.\n\nTransport security for the Streamable HTTP MCP endpoint is configured so that the SDK's DNS-rebinding protection allowlist accepts localhost access, consistent with the trainer being a local service reached by MCP clients like OpenClaw via `http://localhost:<port>`. The same MCP server implementation thus supports both stdio (for local desktop MCP clients) and HTTP (for browser- or network-based MCP clients) in a single process.",
+        "tasks": [
+          {
+            "text": "Implement `sdd_trainer.mcp.server` with a `SERVER_NAME` constant and a `create_server(llm, checkpointer=...)` factory that builds a FastMCP-based server exposing the trainer's session tools over MCP.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/mcp/__init__.py",
+              "src/sdd_trainer/mcp/server.py"
+            ]
+          },
+          {
+            "text": "Wire the stdio MCP entry point in `sdd_trainer.mcp.__main__` to construct `GigaChatConfig`, `LLMManager`, and `MemoryManager`, validate configuration, create the MCP server via `create_server`, run it using `server.run(\"stdio\")`, and ensure `memory.close()` is called on shutdown.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/mcp/__main__.py"
+            ]
+          },
+          {
+            "text": "Integrate the MCP Streamable HTTP endpoint into the FastAPI app in `sdd_trainer.app` by mounting `FastMCP.streamable_http_app()` at `/mcp`, rewriting the internal route to `/`, and adopting the mounted app's lifespan context to manage the MCP session manager.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/app.py"
+            ]
+          },
+          {
+            "text": "Configure MCP Streamable HTTP transport security in the factory used by `sdd_trainer.app` so that the SDK's DNS-rebinding protection allowlist includes localhost, matching the trainer's local-service deployment model.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/app.py"
+            ]
+          },
+          {
+            "text": "Add unit and integration tests for the MCP server to verify that stdout remains a clean MCP protocol stream, that stdio and HTTP transports behave as expected, and that live sessions against GigaChat and tools operate end-to-end when required keys are present.",
+            "done": false,
+            "evidence": [
+              "tests/integration/test_mcp_live.py",
+              "tests/unit/test_mcp_server.py"
+            ]
+          },
+          {
+            "text": "Create demo scripts and screencast documentation showing MCP clients (e.g., Claude Desktop, Cline, OpenClaw) connecting to the trainer over stdio and Streamable HTTP, exercising session tools and trainer capabilities in live scenarios.",
+            "done": false,
+            "evidence": [
+              "scripts/mcp_demo.py",
+              "docs/presentation/defense-screencast"
+            ]
+          }
+        ]
+      },
+      {
+        "domain": "config-and-runtime",
+        "purpose": "Provide centralized configuration and runtime settings for SDD Trainer, including environment-based credentials, filesystem paths for runtime artifacts, and logging-related settings shared by console, HTTP, and MCP frontends. Ensure that environment variables from a project-level `.env` file are loaded early so that all configuration dataclasses can rely on them consistently.",
+        "requirements": [
+          {
+            "name": "Project root and .env loading",
+            "text": "The configuration module SHALL compute a `PROJECT_ROOT` three levels above `src/sdd_trainer/config.py` and SHALL call `load_dotenv(PROJECT_ROOT / '.env')` so that environment variables from a root-level `.env` file are loaded before configuration dataclasses are instantiated.",
+            "scenarios": [
+              {
+                "name": "Env file present at project root",
+                "when": "the `.env` file exists at `PROJECT_ROOT / '.env'` when `src/sdd_trainer/config.py` is imported",
+                "then": "environment variables from `.env` SHALL be available to subsequent `os.getenv` calls in config dataclasses."
+              },
+              {
+                "name": "Env file absent at project root",
+                "when": "no `.env` file is present at `PROJECT_ROOT / '.env'` when `src/sdd_trainer/config.py` is imported",
+                "then": "the configuration module SHALL still import successfully, with environment variables coming only from the process environment."
+              }
+            ],
+            "evidence": [
+              "src/sdd_trainer/config.py"
+            ]
+          },
+          {
+            "name": "Trainer runtime paths and thread id",
+            "text": "Trainer-wide configuration SHALL provide default `Path`-based locations for `data_dir`, `prompts_dir`, `training_state_path`, and `checkpoint_path` under `PROJECT_ROOT`, and SHALL define a default `thread_id` string and `log_level` read from the `LOG_LEVEL` environment variable (defaulting to `\"INFO\"`).",
+            "scenarios": [
+              {
+                "name": "Default trainer runtime locations",
+                "when": "a TrainerConfig instance is created without overriding any of its default path fields",
+                "then": "the trainer SHALL use `PROJECT_ROOT / 'data'` for runtime data, `PROJECT_ROOT / 'prompts'` for prompt skeletons, and `PROJECT_ROOT / 'data' / 'checkpoints.sqlite'` as the checkpoint database path."
+              },
+              {
+                "name": "MCP server runtime checkpoint usage",
+                "when": "the MCP server is started via `python -m sdd_trainer.mcp` in the integration test environment",
+                "then": "the MCP server SHALL rely on TrainerConfig defaults so that its SqliteSaver checkpoint database is located at `data/checkpoints.sqlite` under the project root during integration tests."
+              }
+            ],
+            "evidence": [
+              "src/sdd_trainer/config.py",
+              "tests/integration/test_mcp_live.py"
+            ]
+          },
+          {
+            "name": "Tavily API configuration and readiness check",
+            "text": "The Tavily-related configuration dataclass SHALL read its `api_key` from the `TAVILY_API_KEY` environment variable (defaulting to an empty string), SHALL expose static defaults for `base_url`, `max_results`, and `timeout`, and SHALL provide an `is_configured()` method that returns `True` only when an API key is present.",
+            "scenarios": [
+              {
+                "name": "Tavily key configured",
+                "when": "a Tavily config dataclass instance is created and the `TAVILY_API_KEY` environment variable contains a non-empty value",
+                "then": "the Tavily configuration SHALL report itself as configured and can be used by callers that require an active Tavily integration."
+              },
+              {
+                "name": "Tavily key missing",
+                "when": "a Tavily config dataclass instance is created and `TAVILY_API_KEY` is absent or empty in the environment",
+                "then": "the Tavily configuration SHALL report itself as not configured so that callers can gracefully skip Tavily-dependent features."
+              }
+            ],
+            "evidence": [
+              "src/sdd_trainer/config.py"
+            ]
+          },
+          {
+            "name": "GigaChat API key sourcing",
+            "text": "The GigaChat-related configuration dataclass SHALL obtain its `api_key` from the `GIGACHAT_KEY` environment variable via `os.getenv` and the integration test harness SHALL gate live MCP tests on the presence of `GIGACHAT_KEY` in the environment.",
+            "scenarios": [
+              {
+                "name": "Live GigaChat integration tests",
+                "when": "the `GIGACHAT_KEY` environment variable is set and the integration tests marked with `requires_key` are executed",
+                "then": "the MCP server and any GigaChat client configuration SHALL be able to access the API key via `os.getenv('GIGACHAT_KEY')` when a live test run is performed."
+              },
+              {
+                "name": "GigaChat not configured",
+                "when": "the `GIGACHAT_KEY` environment variable is not set and integration tests apply the `requires_key` skip marker",
+                "then": "test suites and runtime components SHALL detect that GigaChat is unavailable and skip or fail operations that require a valid key."
+              }
+            ],
+            "evidence": [
+              "src/sdd_trainer/config.py",
+              "tests/integration/test_mcp_live.py"
+            ]
+          }
+        ],
+        "design": "Configuration and runtime settings are centralized in `src/sdd_trainer/config.py`. The module computes `PROJECT_ROOT` by walking three levels up from the file location and immediately calls `dotenv.load_dotenv` on a `.env` file in that root, ensuring environment variables are available before any config dataclasses are instantiated. Configuration is modeled with `@dataclass` classes: `GigaChatConfig` (partially visible), a Tavily-related config class (partially visible), and `TrainerConfig` for application-wide paths and runtime settings. These classes rely on `os.getenv` for credentials and log level, and on `pathlib.Path` for filesystem locations, using deterministic defaults under the project root (e.g. `data`, `prompts`, `checkpoints.sqlite`). TrainerConfig also hardcodes a default `thread_id` and carries a `log_level` string read from `LOG_LEVEL`. The module-level comment indicates a module-level singleton pattern following the referenced rag_GigaChat sample, though the singleton instances themselves are not fully visible in the snippet. Other files (`src/sdd_trainer/__init__.py`, logging-related modules, and tests) are referenced but their contents are not shown, so only behavior directly evident in `config.py` and the integration test commentary can be asserted.",
+        "tasks": [
+          {
+            "text": "Document the configuration dataclasses (`GigaChatConfig`, Tavily config, `TrainerConfig`) in spec.md, including their fields, default values, and environment variable dependencies, mirroring the patterns visible in `config.py`.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/config.py"
+            ]
+          },
+          {
+            "text": "Implement or confirm module-level singleton instances for the configuration dataclasses (e.g., a shared `trainer_config` object) following the rag_GigaChat convention hinted by the comment in `config.py`.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/config.py"
+            ]
+          },
+          {
+            "text": "Align MCP server startup code to use `TrainerConfig.checkpoint_path` (`data/checkpoints.sqlite`) and verify via integration tests that this path is indeed used for SqliteSaver persistence.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/config.py",
+              "tests/integration/test_mcp_live.py"
+            ]
+          },
+          {
+            "text": "Add unit tests for the Tavily config’s `is_configured()` behavior, asserting True/False outcomes under different `TAVILY_API_KEY` environment setups.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/config.py"
+            ]
+          },
+          {
+            "text": "Add unit tests for `TrainerConfig` ensuring that `data_dir`, `prompts_dir`, `training_state_path`, `checkpoint_path`, `thread_id`, and `log_level` defaults match the paths and environment-driven values defined in `config.py`.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/config.py"
+            ]
+          },
+          {
+            "text": "Survey `__init__.py` and `logging_utils.py` to document and, if needed, standardize global logging setup (e.g., log level usage) so it is driven consistently by `TrainerConfig.log_level` and reflected in the configuration-and-runtime spec.",
+            "done": false,
+            "evidence": [
+              "src/sdd_trainer/__init__.py",
+              "src/sdd_trainer/logging_utils.py"
+            ]
+          }
+        ]
+      },
+      {
+        "domain": "test-harness",
+        "purpose": "The test-harness domain validates configuration, LLM/MCP integration, and system behavior through unit and integration tests, and wires these checks into CI with coverage settings. It ensures live GigaChat and MCP interactions are exercised when secrets are present while enabling fast, isolated unit testing without network access.",
+        "requirements": [
+          {
+            "name": "GigaChat configuration defaults and env-based API key",
+            "text": "The test harness SHALL verify that GigaChatConfig exposes the expected default base_url and model identifiers and that its api_key is derived from the GIGACHAT_KEY environment variable rather than being hardcoded.",
+            "scenarios": [
+              {
+                "name": "Default base URL and model IDs",
+                "when": "WHEN GigaChatConfig is instantiated without arguments in a unit test context",
+                "then": "THEN default instances of GigaChatConfig have the expected base_url, model, and fallback_model values."
+              },
+              {
+                "name": "API key comes from environment",
+                "when": "WHEN the unit test modifies the GIGACHAT_KEY environment variable via monkeypatch and instantiates GigaChatConfig",
+                "then": "THEN GigaChatConfig.api_key reflects the current GIGACHAT_KEY environment variable and is empty when the variable is unset."
+              }
+            ],
+            "evidence": [
+              "tests/unit/test_config.py"
+            ]
+          },
+          {
+            "name": "Configuration is_configured semantics",
+            "text": "The test harness SHALL assert that GigaChatConfig.is_configured() returns False for an empty api_key and True for a non-empty api_key.",
+            "scenarios": [
+              {
+                "name": "Empty key is not configured",
+                "when": "WHEN GigaChatConfig is instantiated with api_key=\"\" in a unit test",
+                "then": "THEN is_configured() returns False for an empty api_key."
+              },
+              {
+                "name": "Non-empty key is configured",
+                "when": "WHEN GigaChatConfig is instantiated with a non-empty api_key such as \"test-key\" in a unit test",
+                "then": "THEN is_configured() returns True."
+              }
+            ],
+            "evidence": [
+              "tests/unit/test_config.py"
+            ]
+          },
+          {
+            "name": "Live GigaChat integration via LLMManager",
+            "text": "The test harness SHALL provide an integration test that exercises the live GigaChat API through LLMManager configured with GigaChatConfig, conditionally skipping execution when GIGACHAT_KEY is not set.",
+            "scenarios": [
+              {
+                "name": "Skip when GIGACHAT_KEY is missing",
+                "when": "WHEN tests/integration/test_gigachat_live.py runs and the GIGACHAT_KEY environment variable is absent",
+                "then": "THEN the integration test is marked as skipped with the reason indicating GIGACHAT_KEY is not set."
+              },
+              {
+                "name": "Assess knowledgeable answer via live API",
+                "when": "WHEN test_assessment_structured_output_live executes with GIGACHAT_KEY set and uses LLMManager to assess KNOWLEDGEABLE_ANSWER",
+                "then": "THEN the live GigaChat endpoint is called through LLMManager configured with GigaChatConfig and returns a valid Assessment object."
+              }
+            ],
+            "evidence": [
+              "tests/integration/test_gigachat_live.py",
+              "tests/unit/test_config.py"
+            ]
+          },
+          {
+            "name": "MCP server unit testing over in-memory transport",
+            "text": "The test harness SHALL unit-test the MCP server using the MCP SDK's in-memory transport and a fake OpenAI-compatible client so that tool calls exercise the full server stack without external network dependencies.",
+            "scenarios": [
+              {
+                "name": "Server created with fake OpenAI client",
+                "when": "WHEN create_server is invoked in tests/unit/test_mcp_server.py with LLMManager wired to a fake OpenAI-like client and the MCP SDK's in-memory transport is used",
+                "then": "THEN tool calls traverse FastMCP dispatch, the step engine, graph execution, checkpointer, and payload handling without real network I/O."
+              },
+              {
+                "name": "MCP protocol exercised in memory",
+                "when": "WHEN create_connected_server_and_client_session is used in the unit tests to connect the server and client session",
+                "then": "THEN MCP tool invocations are carried over the SDK's in-memory transport to validate protocol handling."
+              }
+            ],
+            "evidence": [
+              "tests/unit/test_mcp_server.py"
+            ]
+          },
+          {
+            "name": "MCP stdio integration and environment-based skipping",
+            "text": "The test harness SHALL include integration tests that spawn the real MCP server subprocess over stdio via the MCP SDK client, with conditional skipping based on required environment variables to avoid unintended live failures in unsupported environments.",
+            "scenarios": [
+              {
+                "name": "Skip live MCP tests when secrets are missing",
+                "when": "WHEN tests/integration/test_mcp_live.py is run without required environment variables such as GIGACHAT_KEY or TAVILY_API_KEY",
+                "then": "THEN the live MCP integration tests are marked as skipped instead of failing."
+              },
+              {
+                "name": "Spawn MCP server over stdio",
+                "when": "WHEN the integration test starts the MCP server using \"python -m sdd_trainer.mcp\" with appropriate secrets configured",
+                "then": "THEN the test uses stdio_client and StdioServerParameters to drive an end-to-end MCP session and tools against the real server subprocess."
+              }
+            ],
+            "evidence": [
+              "tests/integration/test_mcp_live.py"
+            ]
+          }
+        ],
+        "design": "The test-harness domain is implemented as a pytest-based test suite with explicit separation between unit and integration layers and CI wiring for automated execution.\n\nUnit tests live under `tests/unit/` and are marked with `pytestmark = pytest.mark.unit` to allow selective runs. For example, `tests/unit/test_config.py` exercises `GigaChatConfig`, `TavilyConfig`, and `TrainerConfig` without performing any network calls, validating default values and environment-variable-based configuration. The MCP server unit tests (`tests/unit/test_mcp_server.py`) use the MCP SDK's in-memory transport (`create_connected_server_and_client_session`) and a fake OpenAI client to exercise the full server stack without hitting real services.\n\nIntegration tests live under `tests/integration/` and are marked with `pytestmark = pytest.mark.integration`. Live GigaChat tests (`tests/integration/test_gigachat_live.py`) construct a real `LLMManager` wired with `GigaChatConfig` and call the live cloud.ru API; they are guarded by `pytest.mark.skipif` based on the `GIGACHAT_KEY` environment variable. MCP integration tests (`tests/integration/test_mcp_live.py`) spawn the real MCP server subprocess (`python -m sdd_trainer.mcp`) over stdio and use the MCP SDK client (`stdio_client`, `ClientSession`) to drive end-to-end sessions and tools, with conditional skipping if required secrets (e.g., `GIGACHAT_KEY`, `TAVILY_API_KEY`) are absent.\n\nShared pytest configuration resides in `tests/conftest.py` (fixtures/global marks, not shown) and `pytest.ini` (test discovery and marker configuration). Coverage behavior is controlled by `.coveragerc`, and test-related make targets in `Makefile` (not shown) provide developer shortcuts for running unit, integration, and possibly performance test subsets. The GitHub Actions workflow `.github/workflows/tests.yml` (not shown) ties the test suite into CI, likely running pytest, honoring environment-based skips, and collecting coverage. A placeholder file `tests/fixtures/.gitkeep` ensures the fixtures directory is tracked in version control, ready for data or helper fixtures. AGENTS.md may document test agents used in MCP or LLM-related tests but is informative rather than executable.",
+        "tasks": [
+          {
+            "text": "Add or maintain pytest configuration (markers, test paths) so that unit tests like tests/unit/test_config.py are correctly discovered and can be selected via the \"unit\" marker.",
+            "done": false,
+            "evidence": [
+              "tests/unit/test_config.py",
+              "pytest.ini"
+            ]
+          },
+          {
+            "text": "Wire live GigaChat integration tests into the developer workflow and CI, ensuring that Makefile targets and the tests GitHub Actions workflow run tests/integration/test_gigachat_live.py with GIGACHAT_KEY provided or respect its skip-if behavior.",
+            "done": false,
+            "evidence": [
+              "tests/integration/test_gigachat_live.py",
+              ".github/workflows/tests.yml",
+              "Makefile"
+            ]
+          },
+          {
+            "text": "Implement and maintain MCP server unit and integration test coverage by using create_connected_server_and_client_session for in-memory tests and stdio_client against the real subprocess for live tests, both guarded by appropriate environment-based skips.",
+            "done": false,
+            "evidence": [
+              "tests/unit/test_mcp_server.py",
+              "tests/integration/test_mcp_live.py"
+            ]
+          },
+          {
+            "text": "Configure coverage collection via .coveragerc and ensure the CI workflow collects and reports coverage for both unit and integration tests.",
+            "done": false,
+            "evidence": [
+              ".coveragerc",
+              ".github/workflows/tests.yml"
+            ]
+          },
+          {
+            "text": "Populate the tests/fixtures directory and shared pytest fixtures in tests/conftest.py to support richer test scenarios while keeping fixture data version-controlled.",
+            "done": false,
+            "evidence": [
+              "tests/fixtures/.gitkeep",
+              "tests/conftest.py"
+            ]
+          },
+          {
+            "text": "Align MCP- and LLM-related tests with any documented testing agents or behaviors described in AGENTS.md, updating tests to reflect the intended agent usage where applicable.",
+            "done": false,
+            "evidence": [
+              "AGENTS.md",
+              "tests/unit/test_mcp_server.py",
+              "tests/integration/test_mcp_live.py"
+            ]
+          }
+        ]
+      }
+    ],
+    "summary": "Реконструировано доменов: 6; требований: 29"
+  },
+  "critique": {
+    "ok": false,
+    "fidelity_score": 0.78,
+    "coverage_score": 0.55,
+    "issues": [
+      {
+        "domain": "training-engine",
+        "kind": "unsupported",
+        "detail": "Requirement \"Single evolving trainer graph across phases\" claims a single LangGraph-based trainer graph reused across console, FastAPI, and MCP phases, backed by package-level docstrings in src/sdd_trainer/__init__.py and core/__init__.py. In the available candidate files, we only see src/sdd_trainer/__main__.py, tests/integration/test_mcp_live.py, and no core package files or explicit graph implementation. The multi-phase story and single graph are described in the reconstruction text but not verifiable against the provided code snapshot.",
+        "suggestion": "Restrict the spec to what is actually stated in the visible docstrings or concrete code; if the phases and single graph are only design intent and not yet implemented, mark them as future tasks rather than SHALL requirements."
+      },
+      {
+        "domain": "training-engine",
+        "kind": "unsupported",
+        "detail": "Requirement \"Core package groups trainer subsystems\" asserts that LLM client, graph, tools, and memory are organized under sdd_trainer.core per its docstring. sdd_trainer/core/__init__.py is not among the candidate files, so this structure cannot be confirmed. The spec also implies a LangGraph graph and specific subsystems that may or may not exist yet.",
+        "suggestion": "Downgrade this to a design note or TODO until the actual core package layout can be checked in src/sdd_trainer/core; avoid SHALL language about undocumented or unverified modules."
+      },
+      {
+        "domain": "training-engine",
+        "kind": "fabricated",
+        "detail": "Requirements about routing policy constants CLARIFICATION_THRESHOLD and MAX_CLARIFICATION_ROUNDS, RouteDecision and DocsDecision models, and their JSON schema behavior reference tests/unit/test_graph.py, which is not in the candidate list. There is no direct evidence in the available files that these constants or models exist or are exposed as described.",
+        "suggestion": "Remove or clearly tag these as speculative until test_graph.py and the corresponding graph module are available. Rewrite as implementation tasks rather than normative requirements for the current codebase."
+      },
+      {
+        "domain": "training-engine",
+        "kind": "unsupported",
+        "detail": "The training-engine design paragraph mentions quizzes, lessons, prompts, tools, LLM manager, memory, repo analysis, token counting, student history, JSON quizzes, and lesson prompts as subsystems inferred from tests. While some of those tests are present in the candidate list (test_tools.py, test_student_history.py, test_assessment_demo.py), many paths (e.g., src/sdd_trainer/core/quiz.py, prompts/lessons/openspec-basics.md, data/quizzes/openspec-basics.json) are not. The spec treats these as established architecture, but we cannot verify their presence or behavior.",
+        "suggestion": "Limit the design description to elements that can be seen in the repository snapshot (e.g., assessment demo, student history, tools) and mark other subsystems as planned, not as existing components."
+      },
+      {
+        "domain": "training-engine",
+        "kind": "unsupported",
+        "detail": "Training-engine tasks list concrete files and behaviors for quiz, prompts, llm_manager, tools, memory, student history, etc. Many referenced files under src/sdd_trainer/core/ and data/prompts are not in the candidate set, so the tasks mix verified test expectations with assumed file locations and module names.",
+        "suggestion": "Align tasks with the actual file layout in the repo; avoid prescribing specific module paths unless they already exist or are part of an agreed ADR."
+      },
+      {
+        "domain": "console-trainer",
+        "kind": "unsupported",
+        "detail": "For the console-trainer domain, the CLI requirements (flags --assess, --session, --student, --repo-path) are tied to src/sdd_trainer/__main__.py, which is in the candidate list. However, the provided JSON is truncated mid-requirement, so we cannot fully verify all claims (e.g., exact semantics of --repo-path, printing structured Assessment, and session flow details).",
+        "suggestion": "Once src/sdd_trainer/__main__.py is inspected, confirm which flags and behaviors are actually implemented and adjust the spec to match, avoiding over-specification of flows that live in the training engine rather than the console layer."
+      }
+    ],
+    "summary": "Many training-engine requirements and design details lean on files and tests that are not in the candidate set, especially the LangGraph trainer graph, core package layout, and specific routing/decision models. The console-trainer specs seem closer to the real code, given src/sdd_trainer/__main__.py is present, but the reconstruction is partially truncated and may overstate behaviors. At least one requirement (about CLARIFICATION_THRESHOLD, MAX_CLARIFICATION_ROUNDS, RouteDecision, DocsDecision) is clearly fabricated relative to the visible code, so the overall spec cannot be considered high-fidelity yet."
+  },
+  "a2a": [
+    {
+      "sender": "spec-author",
+      "receiver": "validator",
+      "performative": "inform",
+      "taskId": "770ce2739d1c",
+      "state": "working",
+      "payload": {
+        "domains": [
+          "training-engine",
+          "console-trainer",
+          "http-service",
+          "mcp-integration",
+          "config-and-runtime",
+          "test-harness"
+        ]
+      },
+      "ts": 1795153276.3406916
+    },
+    {
+      "sender": "validator",
+      "receiver": "spec-author",
+      "performative": "input-required",
+      "taskId": "770ce2739d1c",
+      "state": "input-required",
+      "payload": {
+        "need": "critique"
+      },
+      "ts": 1795153276.3406956
+    },
+    {
+      "sender": "spec-author",
+      "receiver": "validator",
+      "performative": "critique",
+      "taskId": "52497f90442e",
+      "state": "completed",
+      "payload": {
+        "ok": false,
+        "issues": 6
+      },
+      "ts": 1795153287.4816358
+    },
+    {
+      "sender": "spec-author",
+      "receiver": "validator",
+      "performative": "inform",
+      "taskId": "71e379d6237b",
+      "state": "working",
+      "payload": {
+        "domains": [
+          "training-engine",
+          "console-trainer",
+          "http-service",
+          "mcp-integration",
+          "config-and-runtime",
+          "test-harness"
+        ]
+      },
+      "ts": 1795153684.6030126
+    },
+    {
+      "sender": "validator",
+      "receiver": "spec-author",
+      "performative": "input-required",
+      "taskId": "71e379d6237b",
+      "state": "input-required",
+      "payload": {
+        "need": "critique"
+      },
+      "ts": 1795153684.6030357
+    },
+    {
+      "sender": "spec-author",
+      "receiver": "validator",
+      "performative": "critique",
+      "taskId": "5df73ab88a6d",
+      "state": "completed",
+      "payload": {
+        "ok": false,
+        "issues": 6
+      },
+      "ts": 1795153698.5238543
+    }
+  ],
+  "log": [
+    "[Explorer] 99 файлов, языки: .py, .md, .html, (none), .pdf, .css; точек входа ~4; тестов ~30",
+    "[Analyst] домены: training-engine, console-trainer, http-service, mcp-integration, config-and-runtime, test-harness, documentation-and-content",
+    "[SpecAuthor] Реконструировано доменов: 6; требований: 30 (A2A task 770ce2739d1c)",
+    "[Validator] ok=False fidelity=0.55 issues=6 (cycle 1/2)",
+    "[SpecAuthor] Реконструировано доменов: 6; требований: 29 (A2A task 71e379d6237b)",
+    "[Validator] ok=False fidelity=0.78 issues=6 (cycle 2/2)",
+    "[Curator] записано: eval/runs/sdd-trainer/openspec"
+  ],
+  "output_dir": "eval/runs/sdd-trainer/openspec"
+}
