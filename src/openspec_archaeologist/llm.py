@@ -1,12 +1,15 @@
 """LLM access — one OpenAI-compatible client, structured output via pydantic.
 
-Thin wrapper over ``langchain_openai.ChatOpenAI`` pointed at the Standard Data
-LiteLLM gateway (ADR-007). ``structured`` uses tool-calling under the hood
+Thin wrapper over ``langchain_openai.ChatOpenAI`` pointed at one of two
+OpenAI-compatible endpoints selected by ``LLM_PROVIDER`` (ADR-007): the Standard
+Data LiteLLM gateway (default) or GigaChat via Cloud.ru (second provider per the
+course's GigaChat material). ``structured`` uses tool-calling under the hood
 (course criterion 1: controlled generation). Deterministic by default
 (temperature 0) so evaluation is reproducible (ADR-012).
 """
 from __future__ import annotations
 
+import os
 from functools import lru_cache
 from typing import TypeVar
 
@@ -18,26 +21,49 @@ from .config import Settings
 
 T = TypeVar("T", bound=BaseModel)
 
+#: Providers the LLM layer can speak to (same interface for both — agents unaware).
+PROVIDERS = ("litellm", "gigachat")
 
-@lru_cache(maxsize=4)
-def _client(model: str, temperature: float) -> ChatOpenAI:
-    s = Settings.from_env()
+
+def active_provider() -> str:
+    """Return the selected provider (``litellm`` | ``gigachat``)."""
+    return Settings.from_env().provider
+
+
+def available_providers() -> list[str]:
+    """Providers that are configured *right now* (have a usable token).
+
+    Used to degrade gracefully: an agent can fall back to a configured provider
+    when the selected one has no token (course GigaChat scenario).
+    """
+    ok: list[str] = []
+    if os.environ.get("OPENAI_API_KEY", "").strip():
+        ok.append("litellm")
+    if os.environ.get("CLOUD_RU_API_KEY", "").strip():
+        ok.append("gigachat")
+    return ok
+
+
+@lru_cache(maxsize=8)
+def _client(provider: str, model: str, base_url: str, api_key: str, temperature: float) -> ChatOpenAI:
     return ChatOpenAI(
         model=model,
-        api_key=s.api_key,
-        base_url=s.base_url,
+        api_key=api_key,
+        base_url=base_url,
         temperature=temperature,
     )
 
 
 def strong(temperature: float = 0.0) -> ChatOpenAI:
     """Client for reasoning-heavy steps (Analyst, SpecAuthor, Validator)."""
-    return _client(Settings.from_env().model_strong, temperature)
+    s = Settings.from_env()
+    return _client(s.provider, s.model_strong, s.base_url, s.api_key, temperature)
 
 
 def fast(temperature: float = 0.0) -> ChatOpenAI:
     """Client for cheap steps (routing, extraction)."""
-    return _client(Settings.from_env().model_fast, temperature)
+    s = Settings.from_env()
+    return _client(s.provider, s.model_fast, s.base_url, s.api_key, temperature)
 
 
 def ask(system: str, user: str, *, model: str = "strong", temperature: float = 0.0) -> str:

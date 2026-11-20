@@ -1,8 +1,16 @@
-"""Runtime configuration — LLM access via Standard Data (litellm), OpenAI-compatible.
+"""Runtime configuration — LLM access behind one OpenAI-compatible interface.
 
-Values come from the local ``.env`` (gitignored): ``OPENAI_API_KEY`` (LiteLLM
-virtual key, ``sk-…``), ``OPENAI_BASE_URL`` (``https://litellm.standard-data.ru/v1``),
-model ids and an optional ``TAVILY_API_KEY``. See ADR-007.
+Two providers are supported, selected by ``LLM_PROVIDER`` (ADR-007, second
+provider per the course's GigaChat material):
+
+* ``litellm`` (default) — the Standard Data LiteLLM gateway:
+  ``OPENAI_API_KEY`` (``sk-…``), ``OPENAI_BASE_URL``.
+* ``gigachat`` — GigaChat via the Cloud.ru foundation-models endpoint
+  (OpenAI-compatible): ``CLOUD_RU_API_KEY``, ``GIGACHAT_BASE_URL``.
+
+Values come from the local ``.env`` (gitignored). The provider swap is invisible
+to the agents: they only see the same ``Settings`` fields and the same
+``llm.py`` interface. See ADR-007.
 """
 from __future__ import annotations
 
@@ -13,11 +21,15 @@ from dotenv import load_dotenv
 
 load_dotenv()  # reads .env from CWD or a parent dir
 
+LITELLM_BASE_URL = "https://litellm.standard-data.ru/v1"
+GIGACHAT_BASE_URL = "https://foundation-models.api.cloud.ru/v1"
+
 
 @dataclass(frozen=True)
 class Settings:
     """Immutable snapshot of the runtime configuration."""
 
+    provider: str
     api_key: str
     base_url: str
     model_strong: str
@@ -28,16 +40,36 @@ class Settings:
 
     @classmethod
     def from_env(cls) -> "Settings":
-        api_key = os.environ.get("OPENAI_API_KEY", "").strip()
-        if not api_key:
-            raise RuntimeError(
-                "OPENAI_API_KEY не задан — заполните .env (см. .env.example, ADR-007)"
-            )
+        """Build settings for the active provider, failing fast and clearly."""
+        provider = os.environ.get("LLM_PROVIDER", "litellm").strip().lower() or "litellm"
+
+        if provider == "gigachat":
+            api_key = os.environ.get("CLOUD_RU_API_KEY", "").strip()
+            if not api_key:
+                raise RuntimeError(
+                    "CLOUD_RU_API_KEY не задан (LLM_PROVIDER=gigachat) — заполните .env; "
+                    "без токена GigaChat система работает на провайдере по умолчанию "
+                    "(LLM_PROVIDER=litellm). См. .env.example, ADR-007."
+                )
+            base_url = os.environ.get("GIGACHAT_BASE_URL", GIGACHAT_BASE_URL)
+            model_strong = os.environ.get("GIGACHAT_MODEL_STRONG", "GigaChat/GigaChat-3-Pro")
+            model_fast = os.environ.get("GIGACHAT_MODEL_FAST", "GigaChat/GigaChat-3-Pro")
+        else:
+            api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+            if not api_key:
+                raise RuntimeError(
+                    "OPENAI_API_KEY не задан — заполните .env (см. .env.example, ADR-007)"
+                )
+            base_url = os.environ.get("OPENAI_BASE_URL", LITELLM_BASE_URL)
+            model_strong = os.environ.get("MODEL_STRONG", "gpt-5.1")
+            model_fast = os.environ.get("MODEL_FAST", "gpt-5-mini")
+
         return cls(
+            provider=provider,
             api_key=api_key,
-            base_url=os.environ.get("OPENAI_BASE_URL", "https://litellm.standard-data.ru/v1"),
-            model_strong=os.environ.get("MODEL_STRONG", "gpt-5.1"),
-            model_fast=os.environ.get("MODEL_FAST", "gpt-5-mini"),
+            base_url=base_url,
+            model_strong=model_strong,
+            model_fast=model_fast,
             embedding_model=os.environ.get("EMBEDDING_MODEL", "text-embedding-3-small"),
             tavily_api_key=os.environ.get("TAVILY_API_KEY") or None,
         )
