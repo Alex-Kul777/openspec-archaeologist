@@ -15,6 +15,7 @@ import time
 from pathlib import Path
 
 from . import __version__
+from .diagram import render_domain_svg
 from .graph import run
 from .tools import CodeIndex, clone_repo
 
@@ -52,6 +53,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     elapsed = time.time() - t0
 
+    # Multimodal artefact: architecture diagram of the reconstructed domains.
+    diagram_path = ""
+    if final.get("domains"):
+        target_dir = Path(args.out) if args.out else Path(".")
+        diagram_path = str(render_domain_svg(final["domains"], target_dir / "architecture.svg"))
+        print(f"Диаграмма: {diagram_path}")
+
     print("\n".join(final.get("log", [])))
     critique = final.get("critique")
     if critique:
@@ -71,6 +79,7 @@ def main(argv: list[str] | None = None) -> int:
         "a2a": final.get("a2a", []),
         "log": final.get("log", []),
         "output_dir": final.get("output_dir", ""),
+        "diagram": diagram_path,
     }
     if args.report:
         Path(args.report).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

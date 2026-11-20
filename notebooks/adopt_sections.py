@@ -1833,6 +1833,130 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
             ("code", "print('курс пройден: З1–З8 + доп; продукт готов к сдаче')"),
         ],
     },
+    "ДопМульт": {
+        "Введение": [
+            ("md", "### Введение_adopted\n\n**Что это.** Доп. материал о мультимодальности LLM (vision/audio/video).\n\n**Зачем в продукте.** Закрывает требование «Мультимодальный артефакт»: по восстановленным спекам строится SVG-диаграмма архитектуры (`diagram.py`), отчёт получает визуальную схему доменов и их связей.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Мультимодальный артефакт`\n\n- **Код в продукте:** `src/openspec_archaeologist/diagram.py`, `cli.py`"),
+            ("code", "from openspec_archaeologist import diagram\nprint(diagram.__doc__.splitlines()[0])"),
+        ],
+        "Установка зависимостей": [
+            ("md", "### Установка зависимостей_adopted\n\n**Что это.** Зависимости для мультимодальных демо.\n\n**Зачем в продукте.** Наш артефакт — чистый SVG без внешних рендереров: генерируется офлайн, детерминированно, воспроизводимо.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Воспроизводимость ноутбуков курса`\n\n- **Код в продукте:** `pyproject.toml`"),
+            ("code", "import importlib.metadata as md\nprint('openspec-archaeologist', md.version('openspec-archaeologist'), '| langchain-core ok')"),
+        ],
+        "Зачем нужна мультимодальность": [
+            ("md", "### Зачем нужна мультимодальность_adopted\n\n**Что это.** Зачем MAS обрабатывать не только текст.\n\n**Зачем в продукте.** Один канал (текст) + один артефакт-изображение: SVG-диаграмма доменов — то, что человек читает глазами, а модель пишет кодом.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Мультимодальный артефакт`\n\n- **Код в продукте:** `src/openspec_archaeologist/diagram.py::render_domain_svg`"),
+            ("code", "import inspect\nfrom openspec_archaeologist.diagram import render_domain_svg\nprint('render_domain_svg', inspect.signature(render_domain_svg))"),
+        ],
+        "Coordinated Representation": [
+            ("md", "### Coordinated Representation_adopted\n\n**Что это.** Схема, где модальности имеют свои кодировки и координируются на уровне выхода.\n\n**Зачем в продукте.** Текст (спеки) и изображение (диаграмма) — координированные представления одного домена: `mermaid`-текст и SVG рисуют одно и то же.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Мультимодальный артефакт`\n\n- **Код в продукте:** `src/openspec_archaeologist/diagram.py::mermaid`"),
+            ("code", "from openspec_archaeologist.diagram import mermaid\nfrom openspec_archaeologist.models import DomainMap, DomainCandidate\ndm = DomainMap(domains=[DomainCandidate(name='memory', description='x', evidence=['src/memory.py']), DomainCandidate(name='mcp', description='y', evidence=['src/mcp_server.py'])])\nprint(mermaid(dm))"),
+        ],
+        "Концепции fusion: этапы интеграции": [
+            ("md", "### Концепции fusion: этапы интеграции_adopted\n\n**Что это.** Раннее/позднее слияние модальностей.\n\n**Зачем в продукте.** Поздний fusion: домены и связи (текст) собираются в модели `DomainMap`, рендер SVG — отдельный детерминированный шаг после LLM.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Мультимодальный артефакт`\n\n- **Код в продукте:** `src/openspec_archaeologist/diagram.py`"),
+            ("code", "from openspec_archaeologist.models import DomainMap\nimport inspect\nprint('DomainMap fields:', list(DomainMap.model_fields))"),
+        ],
+        "Примеры мультимодальных LLM": [
+            ("md", "### Примеры мультимодальных LLM_adopted\n\n**Что это.** Обзор VLM/SpeechLM-моделей.\n\n**Зачем в продукте.** Через OpenAI-совместимый шлюз доступны vision-вызовы (курсовой пример с фото ниже идёт на gpt-5-mini); product-артефакт не зависит от конкретной VLM.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n\n- **Код в продукте:** `src/openspec_archaeologist/llm.py`"),
+            ("code", "from openspec_archaeologist import llm\nprint('провайдеры:', llm.PROVIDERS, '| активен:', llm.active_provider())"),
+        ],
+        "Vision-модальность в мультиагентных системах": [
+            ("md", "### Vision-модальность в мультиагентных системах_adopted\n\n**Что это.** Где vision помогает агентам.\n\n**Зачем в продукте.** Наш агент-«глаз»: CLI после реконструкции рисует `architecture.svg` — артефакт для человека; сценарий SHALL из spec выполняется кодом.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Мультимодальный артефакт`\n\n- **Код в продукте:** `src/openspec_archaeologist/cli.py` (архитектурная диаграмма в отчёте)"),
+            ("code", "import subprocess\nr = subprocess.run(['grep', '-n', 'render_domain_svg', 'src/openspec_archaeologist/cli.py'], capture_output=True, text=True)\nprint(r.stdout.strip())"),
+        ],
+        "Какие задачи решают VLM": [
+            ("md", "### Какие задачи решают VLM_adopted\n\n**Что это.** Классы vision-задач: описание, QA, локализация.\n\n**Зачем в продукте.** Наша «VLM-задача» — автоматическая: описать архитектуру по доменам; курсовой live-пример с фото кошки — ниже по тексту.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n\n- **Код в продукте:** `src/openspec_archaeologist/diagram.py`"),
+            ("code", "from pathlib import Path\nimport openspec_archaeologist, subprocess\nsrc = Path(openspec_archaeologist.__file__).parent\nr = subprocess.run(['grep', '-c', 'svg', str(src / 'diagram.py')], capture_output=True, text=True)\nprint('svg-упоминаний в diagram.py:', r.stdout.strip())"),
+        ],
+        "Преимущества и особенности SpeechLM": [
+            ("md", "### Преимущества и особенности SpeechLM_adopted\n\n**Что это.** Speech-модальности: транскрипция, TTS.\n\n**Зачем в продукте.** Не порождается: домен продукта — код и спеки; аудио-входа нет. Трассировка и отчёты — текстовые артефакты.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n\n- **Код в продукте:** не порождается (обоснование выше)"),
+            ("code", "print('audio в продукте: не порождается — домен: код/спеки')"),
+        ],
+        "Задачи, связанные с audio-модальностью": [
+            ("md", "### Задачи, связанные с audio-модальностью_adopted\n\n**Что это.** ASR/TTS/диалог со звуком.\n\n**Зачем в продукте.** Не порождается: тот же аргумент, что для SpeechLM выше.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n\n- **Код в продукте:** не порождается (обоснование выше)"),
+            ("code", "print('audio-задачи: не порождается')"),
+        ],
+        "Применение аудио-модальности и SpeechLM в мультиагентных системах": [
+            ("md", "### Применение аудио-модальности и SpeechLM в мультиагентных системах_adopted\n\n**Что это.** Голосовые интерфейсы MAS.\n\n**Зачем в продукте.** Не порождается: голосовой интерфейс вне скоупа археолога; интерфейсы — CLI/MCP.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n\n- **Код в продукте:** не порождается (обоснование выше)"),
+            ("code", "print('голосовой интерфейс: не порождается — интерфейсы: CLI/MCP')"),
+        ],
+        "Реализация video-модальности в LLM": [
+            ("md", "### Реализация video-модальности в LLM_adopted\n\n**Что это.** Видео как последовательность кадров.\n\n**Зачем в продукте.** Не порождается: видео-вход не нужен для реконструкции спек из кода.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Мультимодальный артефакт`\n\n- **Код в продукте:** не порождается (обоснование выше)"),
+            ("code", "print('video: не порождается')"),
+        ],
+        "Мультимодальность в LLM": [
+            ("md", "### Мультимодальность в LLM_adopted\n\n**Что это.** Вводная секция про несколько модальностей в одной модели.\n\n**Зачем в продукте.** Мостик к нашему артефакту: живая генерация SVG-диаграммы ниже демонстрирует «вторую модальность» продукта.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Мультимодальный артефакт`\n\n- **Код в продукте:** `src/openspec_archaeologist/diagram.py`"),
+            ("code", "from openspec_archaeologist.diagram import render_domain_svg\nfrom openspec_archaeologist.models import DomainMap, DomainCandidate\ndm = DomainMap(domains=[\n    DomainCandidate(name='memory', description='краткосрочная память', evidence=['src/memory.py']),\n    DomainCandidate(name='mcp', description='экспозиция инструментов', evidence=['src/mcp_server.py', 'src/memory.py']),\n    DomainCandidate(name='metrics', description='метрики и стоимость', evidence=['src/metrics.py']),\n    DomainCandidate(name='llm', description='доступ к моделям', evidence=['src/llm.py']),\n])\np = render_domain_svg(dm, 'eval/runs/z-mm-demo/architecture.svg')\nprint('SVG-артефакт:', p, '|', p.stat().st_size, 'bytes')\nimport pathlib\nprint('валидный XML:', p.read_text().startswith('<svg'))"),
+        ],
+    },
+
+    "ДопОшибки": {
+        "Введение": [
+            ("md", "### Введение_adopted\n\n**Что это.** Доп. материал об ошибках MAS: галлюцинации, конфликты, память, уязвимости, трассировка.\n\n**Зачем в продукте.** Требование «Обработка ошибок и трассировка»: evidence-grounding + fidelity-gate Validator'а, `with_retry` на LLM-вызовах, A2A-транскрипт и лог узлов в отчёте.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Обработка ошибок и трассировка`\n\n- **Код в продукте:** `src/openspec_archaeologist/llm.py`, `crew/validator.py`, `a2a.py`"),
+            ("code", "from openspec_archaeologist import llm\nimport inspect\nprint('with_retry', inspect.signature(llm.with_retry))"),
+        ],
+        "Установка зависимостей": [
+            ("md", "### Установка зависимостей_adopted\n\n**Что это.** Библиотеки демо: guardrails, langmem, langfuse.\n\n**Зачем в продукте.** Курсовые библиотеки стоят в venv для воспроизведения ноутбука; в продукте их роли закрывают собственные механизмы (retry/gate/транскрипт) без тяжёлых зависимостей.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Воспроизводимость ноутбуков курса`\n\n- **Код в продукте:** `pyproject.toml` (runtime без guardrails/langmem/langfuse)"),
+            ("code", "import importlib.metadata as md\nprint('openspec-archaeologist', md.version('openspec-archaeologist'), '| langgraph', md.version('langgraph'))"),
+        ],
+        "Галлюцинации LLM": [
+            ("md", "### Галлюцинации LLM_adopted\n\n**Что это.** Выдумывание фактов моделью и борьба с ними.\n\n**Зачем в продукте.** Наш анти-галлюцинационный барьер: каждое требование обязано иметь evidence из кода, Validator помечает неподтверждённое как `fabricated` и не выставляет `ok` (fidelity-gate).\n\n**→ Что идёт в OpenSpec.** `course-alignment → Обработка ошибок и трассировка`\n\n- **Код в продукте:** `src/openspec_archaeologist/crew/validator.py`"),
+            ("code", "import subprocess\nr = subprocess.run(['grep', '-n', 'fabricated', 'src/openspec_archaeologist/crew/validator.py'], capture_output=True, text=True)\nprint(r.stdout.strip() or 'fabricated не найдено')"),
+        ],
+        "Коллаборационные конфликты между агентами": [
+            ("md", "### Коллаборационные конфликты между агентами_adopted\n\n**Что это.** Агенты противоречат друг другу.\n\n**Зачем в продукте.** Конфликт разруливается координацией: Router выбирает следующий шаг, Reflector ограничивает циклы (max_cycles), Validator — арбитр качества.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Обработка ошибок и трассировка`\n\n- **Код в продукте:** `src/openspec_archaeologist/crew/router.py`, `graph.py`"),
+            ("code", "import subprocess\nr = subprocess.run(['grep', '-n', 'max_cycles', 'src/openspec_archaeologist/graph.py'], capture_output=True, text=True)\nprint(r.stdout.strip() or 'max_cycles не найдено')"),
+        ],
+        "Сложность модели несопоставима со сложностью задачи": [
+            ("md", "### Сложность модели несопоставима со сложностью задачи_adopted\n\n**Что это.** Weak/strong модели и fallback.\n\n**Зачем в продукте.** Две модели (strong/fast) + `with_retry`: transient-сбои шлюза (5xx) ретраятся с экспоненциальной задержкой, последняя ошибка поднимается наверх.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Обработка ошибок и трассировка`\n\n- **Код в продукте:** `src/openspec_archaeologist/llm.py::with_retry`"),
+            ("code", "from openspec_archaeologist.llm import with_retry\ncalls = {'n': 0}\ndef flaky():\n    calls['n'] += 1\n    if calls['n'] < 3:\n        raise RuntimeError('transient 502')\n    return 'ok'\nprint('результат:', with_retry(flaky, attempts=3, base_delay=0.0), '| вызовов:', calls['n'])"),
+        ],
+        "Некорректная работа с памятью и состоянием системы": [
+            ("md", "### Некорректная работа с памятью и состоянием системы_adopted\n\n**Что это.** Порча состояния/памяти в длинных диалогах.\n\n**Зачем в продукте.** Защита: тримминг лога (KEEP_LAST=8), бюджеты токенов, rolling summary (З3) — состояние не переполняется.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Состояние и краткосрочная память`\n\n- **Код в продукте:** `src/openspec_archaeologist/memory.py`"),
+            ("code", "from openspec_archaeologist.memory import KEEP_LAST, SCRATCH_BUDGET\nprint('KEEP_LAST =', KEEP_LAST, '| SCRATCH_BUDGET =', SCRATCH_BUDGET)"),
+        ],
+        "Легкая уязвимость и доступность взлома системы": [
+            ("md", "### Легкая уязвимость и доступность взлома системы_adopted\n\n**Что это.** Prompt injection и защита.\n\n**Зачем в продукте.** Вход агента — код репозитория; structured output (pydantic-контракты) не даёт свободному тексту менять логику; секреты не логируются (save/load_observations блокируют секретные ключи).\n\n**→ Что идёт в OpenSpec.** `course-alignment → Обработка ошибок и трассировка`\n\n- **Код в продукте:** `src/openspec_archaeologist/memory.py` (блокировка секретов)"),
+            ("code", "import subprocess\nr = subprocess.run(['grep', '-n', 'SECRET\\|secret', 'src/openspec_archaeologist/memory.py'], capture_output=True, text=True)\nprint(r.stdout.strip()[:200])"),
+        ],
+        "Инструменты для трассировки и мониторинга": [
+            ("md", "### Инструменты для трассировки и мониторинга_adopted\n\n**Что это.** LangFuse и аналоги.\n\n**Зачем в продукте.** Собственная трассировка без внешней платформы: лог узлов в финальном state, A2A-транскрипт, JSON-отчёт с метриками (ADR-012); LangFuse использовался на раннем прогоне (trace сохранён).\n\n**→ Что идёт в OpenSpec.** `course-alignment → Обработка ошибок и трассировка`\n\n- **Код в продукте:** `graph.py` (лог), `a2a.py` (транскрипт), отчёт CLI"),
+            ("code", "import json, pathlib\np = pathlib.Path('eval/runs/openspec-fw/report.json')\nr = json.loads(p.read_text()) if p.exists() else {}\nprint('артефакты трассировки в отчёте:', sorted(k for k in r if k in ('log', 'a2a', 'critique', 'elapsed_sec')) or 'см. eval/runs')"),
+        ],
+        "Итоги": [
+            ("md", "### Итоги_adopted\n\n**Что это.** Выводы доп. материала.\n\n**Зачем в продукте.** Все типы ошибок имеют продуктовый ответ: retry для transient, fidelity-gate для галлюцинаций, координация для конфликтов, тримминг для памяти, structured output для инъекций.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Обработка ошибок и трассировка`\n\n- **Код в продукте:** `src/openspec_archaeologist/`"),
+            ("code", "print('закрыто: retry + fidelity-gate + координация + тримминг + транскрипт')"),
+        ],
+    },
+
+    "ДопGigaChat": {
+        "Доп. материал: Работа с GigaChat": [
+            ("md", "### Доп. материал: Работа с GigaChat_adopted\n\n**Что это.** Работа со вторым провайдером LLM.\n\n**Зачем в продукте.** Требование «Второй провайдер LLM»: тот же `llm.py`-интерфейс поверх cloud.ru (OpenAI-совместимого) эндпоинта; агенты не меняются при смене `LLM_PROVIDER`.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Второй провайдер LLM`\n\n- **Код в продукте:** `src/openspec_archaeologist/llm.py` (PROVIDERS = litellm/gigachat)"),
+            ("code", "from openspec_archaeologist import llm\nprint('провайдеры:', llm.PROVIDERS, '| активен:', llm.active_provider(), '| доступны:', llm.available_providers())"),
+        ],
+        "Получение списка доступных моделей": [
+            ("md", "### Получение списка доступных моделей_adopted\n\n**Что это.** Список моделей провайдера.\n\n**Зачем в продукте.** `Settings.from_env()` читает `LLM_PROVIDER` из окружения: gigachat → `GigaChat/GigaChat-3-Pro`; переключение без правок агентов.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Второй провайдер LLM`\n\n- **Код в продукте:** `src/openspec_archaeologist/config.py::Settings`"),
+            ("code", "from openspec_archaeologist.config import Settings\ns = Settings.from_env()\nprint('provider:', s.provider, '| base_url:', s.base_url, '| strong:', s.model_strong)"),
+        ],
+        "Простое обращение к GigaChat": [
+            ("md", "### Простое обращение к GigaChat_adopted\n\n**Что это.** Живой вызов GigaChat.\n\n**Зачем в продукте.** `llm.ask()` под `LLM_PROVIDER=gigachat` — тот же вызов, что и для litellm; usage пишется в общий METER.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Второй провайдер LLM`\n\n- **Код в продукте:** `src/openspec_archaeologist/llm.py::ask`"),
+            ("code", "import os\nos.environ['LLM_PROVIDER'] = 'gigachat'\nfrom dotenv import load_dotenv; load_dotenv()\nfrom openspec_archaeologist import llm\nprint('giga ответ:', llm.ask('Отвечай одним словом.', 'Столица Франции?', model='fast').strip()[:40])"),
+        ],
+        "Диалоговый формат": [
+            ("md", "### Диалоговый формат_adopted\n\n**Что это.** Мультиходовый диалог с провайдером.\n\n**Зачем в продукте.** Диалог агентов — список сообщений в `ArchaeologistState` (add_messages); провайдер прозрачен для формата.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Состояние и краткосрочная память`\n\n- **Код в продукте:** `src/openspec_archaeologist/state.py`"),
+            ("code", "from openspec_archaeologist.state import ArchaeologistState\nprint('поля состояния:', sorted(ArchaeologistState.__annotations__))"),
+        ],
+        "Tool calling в GigaChat": [
+            ("md", "### Tool calling в GigaChat_adopted\n\n**Что это.** Вызов инструментов через GigaChat.\n\n**Зачем в продукте.** structured() строится на tool-calling; смена провайдера не меняет контракт pydantic-схем — контролируемая генерация на обоих провайдерах.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Структурированный вывод LLM`\n\n- **Код в продукте:** `src/openspec_archaeologist/llm.py::structured`"),
+            ("code", "import inspect\nfrom openspec_archaeologist import llm\nprint('structured', inspect.signature(llm.structured))"),
+        ],
+        "MCP-агент на GigaChat": [
+            ("md", "### MCP-агент на GigaChat_adopted\n\n**Что это.** MCP-стек поверх GigaChat.\n\n**Зачем в продукте.** MCP-сервер провайдер-агностичен (З6): инструменты археолога доступны любому хосту; полный стек — в Занятии 6.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Экспозиция инструментов через MCP`\n\n- **Код в продукте:** `src/openspec_archaeologist/mcp_server.py`"),
+            ("code", "from openspec_archaeologist import mcp_server\nimport asyncio\nfrom concurrent.futures import ThreadPoolExecutor\nwith ThreadPoolExecutor(1) as ex:\n    tools = ex.submit(lambda: asyncio.run(mcp_server.mcp.list_tools())).result()\nprint('MCP-инструменты:', sorted(t.name for t in tools))"),
+        ],
+        "Документация": [
+            ("md", "### Документация_adopted\n\n**Что это.** Ссылки на документацию GigaChat.\n\n**Зачем в продукте.** ADR-007 фиксирует оба провайдера и деградацию: при отсутствии токена провайдер исключается из `available_providers()`.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Второй провайдер LLM`\n\n- **Код в продукте:** `src/openspec_archaeologist/llm.py::available_providers`"),
+            ("code", "import os\nos.environ.pop('CLOUD_RU_API_KEY', None)\nfrom openspec_archaeologist import llm\nprint('без токена cloud.ru доступны:', llm.available_providers())"),
+        ],
+    },
 }
 
 HEAD_RE = re.compile(r"^(#{1,6})\s+(.*\S)\s*$")

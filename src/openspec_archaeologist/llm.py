@@ -10,8 +10,9 @@ course's GigaChat material). ``structured`` uses tool-calling under the hood
 from __future__ import annotations
 
 import os
+import time
 from functools import lru_cache
-from typing import TypeVar
+from typing import Callable, TypeVar
 
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
@@ -54,6 +55,25 @@ def _client(provider: str, model: str, base_url: str, api_key: str, temperature:
     )
 
 
+def with_retry(fn: Callable[[], T], *, attempts: int = 3, base_delay: float = 0.5) -> T:
+    """Run ``fn`` with bounded exponential-backoff retries (course: error handling).
+
+    Guards LLM calls against transient gateway failures (5xx/timeouts): the very
+    failure the adapted З8 run hit as a one-off ``502``. The last exception is
+    re-raised so real errors still surface (no silent swallowing).
+    """
+    last: Exception | None = None
+    for i in range(attempts):
+        try:
+            return fn()
+        except Exception as exc:  # noqa: BLE001 - deliberate broad retry
+            last = exc
+            if i < attempts - 1:
+                time.sleep(base_delay * (2 ** i))
+    assert last is not None
+    raise last
+
+
 def strong(temperature: float = 0.0) -> ChatOpenAI:
     """Client for reasoning-heavy steps (Analyst, SpecAuthor, Validator)."""
     s = Settings.from_env()
@@ -69,7 +89,7 @@ def fast(temperature: float = 0.0) -> ChatOpenAI:
 def ask(system: str, user: str, *, model: str = "strong", temperature: float = 0.0) -> str:
     """Plain text completion."""
     llm = strong(temperature) if model == "strong" else fast(temperature)
-    reply = llm.invoke([SystemMessage(content=system), HumanMessage(content=user)])
+    reply = with_retry(lambda: llm.invoke([SystemMessage(content=system), HumanMessage(content=user)]))
     from . import metrics
 
     metrics.METER.record(reply, getattr(llm, "model_name", "unknown"))
@@ -87,5 +107,4 @@ def structured(
     """Return a validated ``schema`` instance (structured/controlled generation)."""
     llm = strong(temperature) if model == "strong" else fast(temperature)
     runnable = llm.with_structured_output(schema)
-    out = runnable.invoke([SystemMessage(content=system), HumanMessage(content=user)])
-    return out
+    return with_retry(lambda: runnable.invoke([SystemMessage(content=system), HumanMessage(content=user)]))
