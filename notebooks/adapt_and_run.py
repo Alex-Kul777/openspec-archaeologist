@@ -45,6 +45,9 @@ COLAB_RE = re.compile(r"^\s*from google\.colab import userdata\s*$", re.MULTILIN
 USERDATA_RE = re.compile(r"userdata\.get\(\s*[\"']OPENAI_API_KEY[\"']\s*\)")
 KEYLINE_RE = re.compile(r"^\s*OPENAI_API_KEY\s*=\s*getpass\.getpass\([^\n]*\)\s*$", re.MULTILINE)
 PIP_RE = re.compile(r"^\s*!\s*(pip|apt|apt-get)\b.*$", re.MULTILINE)
+PIP_MAGIC_RE = re.compile(r"^\s*%{1,2}\s*(pip|conda)\b.*$", re.MULTILINE)
+APT_RE = re.compile(r"^\s*!\s*(apt|apt-get)\b.*$", re.MULTILINE)
+CAPTURE_RE = re.compile(r"^\s*%%capture\b.*$", re.MULTILINE)
 INPUT_RE = re.compile(r"(?<![\w.])input\s*\(")
 
 
@@ -63,8 +66,11 @@ def adapt(nb) -> int:
                 src = "import os\n" + src
             if src != orig:
                 changed += 1
-        if PIP_RE.search(src):
+        if PIP_RE.search(src) or PIP_MAGIC_RE.search(src) or APT_RE.search(src):
             src = PIP_RE.sub(lambda m: "# [adapted] skipped: " + m.group(0).strip(), src)
+            src = PIP_MAGIC_RE.sub(lambda m: "# [adapted] skipped: " + m.group(0).strip(), src)
+            src = APT_RE.sub(lambda m: "# [adapted] skipped: " + m.group(0).strip(), src)
+            src = CAPTURE_RE.sub("# [adapted] capture removed", src)
         if INPUT_RE.search(src):
             src = INPUT_RE.sub("_nb_input(", src)
         if src != orig:
