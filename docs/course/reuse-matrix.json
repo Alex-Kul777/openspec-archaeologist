@@ -1,0 +1,3029 @@
+[
+  {
+    "notebook": "Доп GigaChat.ipynb",
+    "cell": 6,
+    "section": "Получение списка доступных моделей",
+    "requirement": "Второй провайдер LLM",
+    "shall": "LLM-слой SHALL поддерживать второго провайдера (GigaChat) за тем же интерфейсом (доп. материал по GigaChat).",
+    "product_paths": [
+      "src/openspec_archaeologist/config.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.config import Settings"
+  },
+  {
+    "notebook": "Доп GigaChat.ipynb",
+    "cell": 10,
+    "section": "Простое обращение к GigaChat",
+    "requirement": "Второй провайдер LLM",
+    "shall": "LLM-слой SHALL поддерживать второго провайдера (GigaChat) за тем же интерфейсом (доп. материал по GigaChat).",
+    "product_paths": [
+      "src/openspec_archaeologist/llm.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import os"
+  },
+  {
+    "notebook": "Доп GigaChat.ipynb",
+    "cell": 14,
+    "section": "Диалоговый формат",
+    "requirement": "Состояние и краткосрочная память",
+    "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
+    "product_paths": [
+      "src/openspec_archaeologist/state.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.state import ArchaeologistState"
+  },
+  {
+    "notebook": "Доп GigaChat.ipynb",
+    "cell": 18,
+    "section": "Tool calling в GigaChat",
+    "requirement": "Структурированный вывод LLM",
+    "shall": "Каждый шаг LLM SHALL возвращать валидированный pydantic-объект (без парсинга свободного текста), как в занятии 1.",
+    "product_paths": [
+      "src/openspec_archaeologist/llm.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import inspect"
+  },
+  {
+    "notebook": "Доп GigaChat.ipynb",
+    "cell": 21,
+    "section": "MCP-агент на GigaChat",
+    "requirement": "Экспозиция инструментов через MCP",
+    "shall": "Инструменты крю SHALL быть доступны внешним хостам через MCP-сервер (занятие 6).",
+    "product_paths": [
+      "src/openspec_archaeologist/mcp_server.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import mcp_server"
+  },
+  {
+    "notebook": "Доп GigaChat.ipynb",
+    "cell": 23,
+    "section": "Доп. материал: Работа с GigaChat",
+    "requirement": "Второй провайдер LLM",
+    "shall": "LLM-слой SHALL поддерживать второго провайдера (GigaChat) за тем же интерфейсом (доп. материал по GigaChat).",
+    "product_paths": [
+      "src/openspec_archaeologist/llm.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import llm"
+  },
+  {
+    "notebook": "Доп Мультимодальность.ipynb",
+    "cell": 5,
+    "section": "Введение",
+    "requirement": "Мультимодальный артефакт",
+    "shall": "Система SHALL формировать хотя бы один мультимодальный артефакт — диаграмму архитектуры по восстановленным спекам (доп. материал по мультимодальности).",
+    "product_paths": [
+      "src/openspec_archaeologist/diagram.py",
+      "cli.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import diagram"
+  },
+  {
+    "notebook": "Доп Мультимодальность.ipynb",
+    "cell": 14,
+    "section": "Установка зависимостей",
+    "requirement": "Воспроизводимость ноутбуков курса",
+    "shall": "Ноутбуки курса SHALL быть адаптированы и прогнаны до рабочих выводов (без `google.colab`-зависимостей).",
+    "product_paths": [
+      "pyproject.toml"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "import importlib.metadata as md"
+  },
+  {
+    "notebook": "Доп Мультимодальность.ipynb",
+    "cell": 18,
+    "section": "Зачем нужна мультимодальность",
+    "requirement": "Мультимодальный артефакт",
+    "shall": "Система SHALL формировать хотя бы один мультимодальный артефакт — диаграмму архитектуры по восстановленным спекам (доп. материал по мультимодальности).",
+    "product_paths": [
+      "src/openspec_archaeologist/diagram.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import inspect"
+  },
+  {
+    "notebook": "Доп Мультимодальность.ipynb",
+    "cell": 29,
+    "section": "Coordinated Representation",
+    "requirement": "Мультимодальный артефакт",
+    "shall": "Система SHALL формировать хотя бы один мультимодальный артефакт — диаграмму архитектуры по восстановленным спекам (доп. материал по мультимодальности).",
+    "product_paths": [
+      "src/openspec_archaeologist/diagram.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.diagram import mermaid"
+  },
+  {
+    "notebook": "Доп Мультимодальность.ipynb",
+    "cell": 33,
+    "section": "Концепции fusion: этапы интеграции",
+    "requirement": "Мультимодальный артефакт",
+    "shall": "Система SHALL формировать хотя бы один мультимодальный артефакт — диаграмму архитектуры по восстановленным спекам (доп. материал по мультимодальности).",
+    "product_paths": [
+      "src/openspec_archaeologist/diagram.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.models import DomainMap"
+  },
+  {
+    "notebook": "Доп Мультимодальность.ipynb",
+    "cell": 37,
+    "section": "Примеры мультимодальных LLM",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/llm.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import llm"
+  },
+  {
+    "notebook": "Доп Мультимодальность.ipynb",
+    "cell": 39,
+    "section": "Мультимодальность в LLM",
+    "requirement": "Мультимодальный артефакт",
+    "shall": "Система SHALL формировать хотя бы один мультимодальный артефакт — диаграмму архитектуры по восстановленным спекам (доп. материал по мультимодальности).",
+    "product_paths": [
+      "src/openspec_archaeologist/diagram.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.diagram import render_domain_svg"
+  },
+  {
+    "notebook": "Доп Мультимодальность.ipynb",
+    "cell": 45,
+    "section": "Какие задачи решают VLM",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/diagram.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from pathlib import Path"
+  },
+  {
+    "notebook": "Доп Мультимодальность.ipynb",
+    "cell": 51,
+    "section": "Vision-модальность в мультиагентных системах",
+    "requirement": "Мультимодальный артефакт",
+    "shall": "",
+    "product_paths": [
+      "src/openspec_archaeologist/cli.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import subprocess"
+  },
+  {
+    "notebook": "Доп Мультимодальность.ipynb",
+    "cell": 56,
+    "section": "Преимущества и особенности SpeechLM",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [],
+    "product_api": [],
+    "product_ok": null,
+    "reuse": "concept",
+    "demo_uses_pkg": false,
+    "demo_api": "print('audio в продукте: не порождается — домен: код/спеки')"
+  },
+  {
+    "notebook": "Доп Мультимодальность.ipynb",
+    "cell": 59,
+    "section": "Задачи, связанные с audio-модальностью",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [],
+    "product_api": [],
+    "product_ok": null,
+    "reuse": "concept",
+    "demo_uses_pkg": false,
+    "demo_api": "print('audio-задачи: не порождается')"
+  },
+  {
+    "notebook": "Доп Мультимодальность.ipynb",
+    "cell": 62,
+    "section": "Применение аудио-модальности и SpeechLM в мультиагентных системах",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [],
+    "product_api": [],
+    "product_ok": null,
+    "reuse": "concept",
+    "demo_uses_pkg": false,
+    "demo_api": "print('голосовой интерфейс: не порождается — интерфейсы: CLI/MCP')"
+  },
+  {
+    "notebook": "Доп Мультимодальность.ipynb",
+    "cell": 66,
+    "section": "Реализация video-модальности в LLM",
+    "requirement": "Мультимодальный артефакт",
+    "shall": "Система SHALL формировать хотя бы один мультимодальный артефакт — диаграмму архитектуры по восстановленным спекам (доп. материал по мультимодальности).",
+    "product_paths": [],
+    "product_api": [],
+    "product_ok": null,
+    "reuse": "concept",
+    "demo_uses_pkg": false,
+    "demo_api": "print('video: не порождается')"
+  },
+  {
+    "notebook": "Доп Обработка ошибок.ipynb",
+    "cell": 5,
+    "section": "Введение",
+    "requirement": "Обработка ошибок и трассировка",
+    "shall": "Система SHALL защищаться от галлюцинаций (evidence + fidelity-gate) и вести трассировку (лог узлов + A2A-транскрипт + отчёт), как в доп. материале по обработке ошибок.",
+    "product_paths": [
+      "src/openspec_archaeologist/llm.py",
+      "src/openspec_archaeologist/crew/validator.py",
+      "src/openspec_archaeologist/a2a.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import llm"
+  },
+  {
+    "notebook": "Доп Обработка ошибок.ipynb",
+    "cell": 15,
+    "section": "Установка зависимостей",
+    "requirement": "Воспроизводимость ноутбуков курса",
+    "shall": "Ноутбуки курса SHALL быть адаптированы и прогнаны до рабочих выводов (без `google.colab`-зависимостей).",
+    "product_paths": [
+      "pyproject.toml"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "import importlib.metadata as md"
+  },
+  {
+    "notebook": "Доп Обработка ошибок.ipynb",
+    "cell": 25,
+    "section": "Галлюцинации LLM",
+    "requirement": "Обработка ошибок и трассировка",
+    "shall": "Система SHALL защищаться от галлюцинаций (evidence + fidelity-gate) и вести трассировку (лог узлов + A2A-транскрипт + отчёт), как в доп. материале по обработке ошибок.",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/validator.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import subprocess"
+  },
+  {
+    "notebook": "Доп Обработка ошибок.ipynb",
+    "cell": 28,
+    "section": "Коллаборационные конфликты между агентами",
+    "requirement": "Обработка ошибок и трассировка",
+    "shall": "Система SHALL защищаться от галлюцинаций (evidence + fidelity-gate) и вести трассировку (лог узлов + A2A-транскрипт + отчёт), как в доп. материале по обработке ошибок.",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/router.py",
+      "src/openspec_archaeologist/graph.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import subprocess"
+  },
+  {
+    "notebook": "Доп Обработка ошибок.ipynb",
+    "cell": 36,
+    "section": "Сложность модели несопоставима со сложностью задачи",
+    "requirement": "Обработка ошибок и трассировка",
+    "shall": "Система SHALL защищаться от галлюцинаций (evidence + fidelity-gate) и вести трассировку (лог узлов + A2A-транскрипт + отчёт), как в доп. материале по обработке ошибок.",
+    "product_paths": [
+      "src/openspec_archaeologist/llm.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.llm import with_retry"
+  },
+  {
+    "notebook": "Доп Обработка ошибок.ipynb",
+    "cell": 47,
+    "section": "Некорректная работа с памятью и состоянием системы",
+    "requirement": "Состояние и краткосрочная память",
+    "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
+    "product_paths": [
+      "src/openspec_archaeologist/memory.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.memory import KEEP_LAST, SCRATCH_BUDGET"
+  },
+  {
+    "notebook": "Доп Обработка ошибок.ipynb",
+    "cell": 50,
+    "section": "Легкая уязвимость и доступность взлома системы",
+    "requirement": "Обработка ошибок и трассировка",
+    "shall": "Система SHALL защищаться от галлюцинаций (evidence + fidelity-gate) и вести трассировку (лог узлов + A2A-транскрипт + отчёт), как в доп. материале по обработке ошибок.",
+    "product_paths": [
+      "src/openspec_archaeologist/memory.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import subprocess"
+  },
+  {
+    "notebook": "Доп Обработка ошибок.ipynb",
+    "cell": 55,
+    "section": "Инструменты для трассировки и мониторинга",
+    "requirement": "Обработка ошибок и трассировка",
+    "shall": "Система SHALL защищаться от галлюцинаций (evidence + fidelity-gate) и вести трассировку (лог узлов + A2A-транскрипт + отчёт), как в доп. материале по обработке ошибок.",
+    "product_paths": [
+      "src/openspec_archaeologist/graph.py",
+      "src/openspec_archaeologist/a2a.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "import json, pathlib"
+  },
+  {
+    "notebook": "Доп Обработка ошибок.ipynb",
+    "cell": 58,
+    "section": "Итоги",
+    "requirement": "Обработка ошибок и трассировка",
+    "shall": "Система SHALL защищаться от галлюцинаций (evidence + fidelity-gate) и вести трассировку (лог узлов + A2A-транскрипт + отчёт), как в доп. материале по обработке ошибок.",
+    "product_paths": [
+      "src/openspec_archaeologist/"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "print('закрыто: retry + fidelity-gate + координация + тримминг + транскрипт')"
+  },
+  {
+    "notebook": "З1 Базовые механизмы.ipynb",
+    "cell": 4,
+    "section": "Введение",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/__init__.py",
+      "src/openspec_archaeologist/graph.py",
+      "src/openspec_archaeologist/llm.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import openspec_archaeologist as oa"
+  },
+  {
+    "notebook": "З1 Базовые механизмы.ipynb",
+    "cell": 12,
+    "section": "Установка зависимостей",
+    "requirement": "Воспроизводимость ноутбуков курса",
+    "shall": "Ноутбуки SHALL быть адаптированы и прогнаны до рабочих выводов (без `google.colab`-зависимостей)",
+    "product_paths": [
+      "pyproject.toml"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "# В продукте:  pip install -e .   (весь стек зафиксирован в pyproject.toml)"
+  },
+  {
+    "notebook": "З1 Базовые механизмы.ipynb",
+    "cell": 26,
+    "section": "Инструктивная LLM",
+    "requirement": "Структурированный вывод LLM",
+    "shall": "Каждый шаг LLM SHALL возвращать валидированный pydantic-объект (без парсинга свободного текста), как в занятии 1.",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/analyst.py",
+      "src/openspec_archaeologist/crew/spec_author.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from pydantic import BaseModel, Field"
+  },
+  {
+    "notebook": "З1 Базовые механизмы.ipynb",
+    "cell": 39,
+    "section": "API Open AI",
+    "requirement": "Второй провайдер LLM",
+    "shall": "LLM-слой SHALL поддерживать второго провайдера (GigaChat) за тем же интерфейсом (доп. материал по GigaChat).",
+    "product_paths": [
+      "src/openspec_archaeologist/config.py",
+      "src/openspec_archaeologist/llm.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.config import Settings"
+  },
+  {
+    "notebook": "З1 Базовые механизмы.ipynb",
+    "cell": 48,
+    "section": "Диалоговый режим",
+    "requirement": "Состояние и краткосрочная память",
+    "shall": "Система SHALL хранить состояние в графе и управлять краткосрочной памятью через обрезку/суммаризацию",
+    "product_paths": [
+      "src/openspec_archaeologist/state.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from langchain_core.messages import HumanMessage, AIMessage"
+  },
+  {
+    "notebook": "З1 Базовые механизмы.ipynb",
+    "cell": 50,
+    "section": "Как работают LLM",
+    "requirement": "Структурированный вывод LLM",
+    "shall": "Каждый шаг LLM SHALL возвращать валидированный pydantic-объект (без парсинга свободного текста), как в занятии 1.",
+    "product_paths": [
+      "src/openspec_archaeologist/llm.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from pydantic import BaseModel, Field"
+  },
+  {
+    "notebook": "З1 Базовые механизмы.ipynb",
+    "cell": 68,
+    "section": "Контролируемая генерация",
+    "requirement": "Структурированный вывод LLM",
+    "shall": "Каждый шаг LLM SHALL возвращать валидированный pydantic-объект (без парсинга свободного текста), как в занятии 1.",
+    "product_paths": [
+      "src/openspec_archaeologist/llm.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from pydantic import BaseModel, Field"
+  },
+  {
+    "notebook": "З1 Базовые механизмы.ipynb",
+    "cell": 70,
+    "section": "Структурированная генерация LLM",
+    "requirement": "Структурированный вывод LLM",
+    "shall": "Каждый шаг LLM SHALL возвращать валидированный pydantic-объект (без парсинга свободного текста), как в занятии 1.",
+    "product_paths": [
+      "src/openspec_archaeologist/models.py",
+      "src/openspec_archaeologist/llm.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import models"
+  },
+  {
+    "notebook": "З1 Базовые механизмы.ipynb",
+    "cell": 73,
+    "section": "Итоги",
+    "requirement": "Структурированный вывод LLM",
+    "shall": "Каждый шаг LLM SHALL возвращать валидированный pydantic-объект (без парсинга свободного текста), как в занятии 1.",
+    "product_paths": [
+      "src/openspec_archaeologist/llm.py",
+      "src/openspec_archaeologist/models.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import llm, models"
+  },
+  {
+    "notebook": "З2 Архитектурные паттерны.ipynb",
+    "cell": 4,
+    "section": "Введение",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть графом LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector",
+    "product_paths": [
+      "src/openspec_archaeologist/graph.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.graph import build_graph"
+  },
+  {
+    "notebook": "З2 Архитектурные паттерны.ipynb",
+    "cell": 12,
+    "section": "Установка зависимостей",
+    "requirement": "Воспроизводимость ноутбуков курса",
+    "shall": "Ноутбуки курса SHALL быть адаптированы и прогнаны до рабочих выводов (без `google.colab`-зависимостей).",
+    "product_paths": [
+      "pyproject.toml"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "import importlib.metadata as md"
+  },
+  {
+    "notebook": "З2 Архитектурные паттерны.ipynb",
+    "cell": 16,
+    "section": "Ключевые понятия",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/graph.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.graph import build_graph"
+  },
+  {
+    "notebook": "З2 Архитектурные паттерны.ipynb",
+    "cell": 19,
+    "section": "State",
+    "requirement": "Состояние и краткосрочная память",
+    "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
+    "product_paths": [
+      "src/openspec_archaeologist/state.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from langchain_core.messages import HumanMessage, AIMessage"
+  },
+  {
+    "notebook": "З2 Архитектурные паттерны.ipynb",
+    "cell": 22,
+    "section": "Узлы (Nodes)",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/*.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.crew import analyst, curator, explorer, spec_author, validator"
+  },
+  {
+    "notebook": "З2 Архитектурные паттерны.ipynb",
+    "cell": 24,
+    "section": "LangGraph",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/graph.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.graph import build_graph"
+  },
+  {
+    "notebook": "З2 Архитектурные паттерны.ipynb",
+    "cell": 28,
+    "section": "Специальные узлы",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/graph.py"
+    ],
+    "product_api": [
+      "add_edge(START",
+      "...)",
+      "add_edge(",
+      "END)"
+    ],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "from langgraph.graph import START, END"
+  },
+  {
+    "notebook": "З2 Архитектурные паттерны.ipynb",
+    "cell": 39,
+    "section": "Ребра (Edges)",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/graph.py",
+      "src/openspec_archaeologist/crew/router.py"
+    ],
+    "product_api": [
+      "add_conditional_edges"
+    ],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.graph import build_graph"
+  },
+  {
+    "notebook": "З2 Архитектурные паттерны.ipynb",
+    "cell": 52,
+    "section": "Генератор запроса (Query generator)",
+    "requirement": "Структурированный вывод LLM",
+    "shall": "Каждый шаг LLM SHALL возвращать валидированный pydantic-объект (без парсинга свободного текста), как в занятии 1.",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/analyst.py"
+    ],
+    "product_api": [
+      "DomainMap"
+    ],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.models import DomainMap, DomainCandidate"
+  },
+  {
+    "notebook": "З2 Архитектурные паттерны.ipynb",
+    "cell": 63,
+    "section": "Роутер (Router)",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/router.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.crew import router"
+  },
+  {
+    "notebook": "З2 Архитектурные паттерны.ipynb",
+    "cell": 73,
+    "section": "Chain-of-thought-запрос (CoT quering)",
+    "requirement": "Структурированный вывод LLM",
+    "shall": "Каждый шаг LLM SHALL возвращать валидированный pydantic-объект (без парсинга свободного текста), как в занятии 1.",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/analyst.py",
+      "src/openspec_archaeologist/crew/spec_author.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from pydantic import BaseModel, Field"
+  },
+  {
+    "notebook": "З2 Архитектурные паттерны.ipynb",
+    "cell": 82,
+    "section": "Рефлектор (Reflector)",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/router.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.crew import router"
+  },
+  {
+    "notebook": "З2 Архитектурные паттерны.ipynb",
+    "cell": 91,
+    "section": "Human-in-the-loop (HITL)",
+    "requirement": "—",
+    "shall": "вне скоупа v1",
+    "product_paths": [],
+    "product_api": [],
+    "product_ok": null,
+    "reuse": "concept",
+    "demo_uses_pkg": true,
+    "demo_api": "import pathlib, openspec_archaeologist as oa"
+  },
+  {
+    "notebook": "З2 Архитектурные паттерны.ipynb",
+    "cell": 100,
+    "section": "Cамосогласованность (Self-consistency)",
+    "requirement": "—",
+    "shall": "",
+    "product_paths": [],
+    "product_api": [],
+    "product_ok": null,
+    "reuse": "concept",
+    "demo_uses_pkg": true,
+    "demo_api": "import pathlib, openspec_archaeologist as oa"
+  },
+  {
+    "notebook": "З2 Архитектурные паттерны.ipynb",
+    "cell": 108,
+    "section": "Фильтр (Guardrails)",
+    "requirement": "Обработка ошибок и трассировка",
+    "shall": "Система SHALL защищаться от галлюцинаций (evidence + fidelity-gate) и вести трассировку (лог узлов + A2A-транскрипт + отчёт), как в доп. материале по обработке ошибок.",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/validator.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.models import Critique, CritiqueIssue"
+  },
+  {
+    "notebook": "З2 Архитектурные паттерны.ipynb",
+    "cell": 111,
+    "section": "Итоги",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/graph.py",
+      "src/openspec_archaeologist/crew/router.py",
+      "src/openspec_archaeologist/crew/validator.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.graph import build_graph"
+  },
+  {
+    "notebook": "З2 Архитектурные паттерны.ipynb",
+    "cell": 114,
+    "section": "Заключение",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/graph.py",
+      "src/openspec_archaeologist/crew/router.py",
+      "src/openspec_archaeologist/crew/validator.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "covered = ['Структурированный вывод LLM',"
+  },
+  {
+    "notebook": "З3 Память и состояние.ipynb",
+    "cell": 4,
+    "section": "Введение",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/memory.py",
+      "src/openspec_archaeologist/state.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import openspec_archaeologist as oa"
+  },
+  {
+    "notebook": "З3 Память и состояние.ipynb",
+    "cell": 13,
+    "section": "Установка зависимостей",
+    "requirement": "Воспроизводимость ноутбуков курса",
+    "shall": "Ноутбуки курса SHALL быть адаптированы и прогнаны до рабочих выводов (без `google.colab`-зависимостей).",
+    "product_paths": [
+      "pyproject.toml"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "import importlib.metadata as md"
+  },
+  {
+    "notebook": "З3 Память и состояние.ipynb",
+    "cell": 24,
+    "section": "Для чего нужна память в MAS",
+    "requirement": "Долгосрочная память персон",
+    "shall": "Система SHALL хранить долгосрочную память в файловом сторе (`memory/`), переносимом между сессиями (занятие 3).",
+    "product_paths": [
+      "src/openspec_archaeologist/memory.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import tempfile"
+  },
+  {
+    "notebook": "З3 Память и состояние.ipynb",
+    "cell": 27,
+    "section": "Какой должна быть память в мультиагентных системах",
+    "requirement": "Состояние и краткосрочная память",
+    "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
+    "product_paths": [
+      "src/openspec_archaeologist/memory.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.memory import approx_tokens, rolling_summary"
+  },
+  {
+    "notebook": "З3 Память и состояние.ipynb",
+    "cell": 29,
+    "section": "Понятия памяти и состояния в мультиагентных системах",
+    "requirement": "Состояние и краткосрочная память",
+    "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
+    "product_paths": [
+      "src/openspec_archaeologist/state.py",
+      "memory.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.state import ArchaeologistState"
+  },
+  {
+    "notebook": "З3 Память и состояние.ipynb",
+    "cell": 41,
+    "section": "Trimming messages",
+    "requirement": "Состояние и краткосрочная память",
+    "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
+    "product_paths": [
+      "src/openspec_archaeologist/memory.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from langchain_core.messages import HumanMessage"
+  },
+  {
+    "notebook": "З3 Память и состояние.ipynb",
+    "cell": 49,
+    "section": "Trimming by tokens",
+    "requirement": "Состояние и краткосрочная память",
+    "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
+    "product_paths": [
+      "src/openspec_archaeologist/memory.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.memory import approx_tokens, trim_by_tokens"
+  },
+  {
+    "notebook": "З3 Память и состояние.ipynb",
+    "cell": 55,
+    "section": "Messages summarization",
+    "requirement": "Состояние и краткосрочная память",
+    "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
+    "product_paths": [
+      "src/openspec_archaeologist/memory.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.memory import rolling_summary"
+  },
+  {
+    "notebook": "З3 Память и состояние.ipynb",
+    "cell": 57,
+    "section": "Управление краткосрочной памятью",
+    "requirement": "Состояние и краткосрочная память",
+    "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
+    "product_paths": [
+      "src/openspec_archaeologist/memory.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.memory import trim_log"
+  },
+  {
+    "notebook": "З3 Память и состояние.ipynb",
+    "cell": 61,
+    "section": "Управление долгосрочной памятью",
+    "requirement": "Долгосрочная память персон",
+    "shall": "Система SHALL хранить долгосрочную память в файловом сторе (`memory/`), переносимом между сессиями (занятие 3).",
+    "product_paths": [
+      "src/openspec_archaeologist/memory.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import tempfile"
+  },
+  {
+    "notebook": "З3 Память и состояние.ipynb",
+    "cell": 63,
+    "section": "Основные виды памяти",
+    "requirement": "Состояние и краткосрочная память",
+    "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
+    "product_paths": [
+      "src/openspec_archaeologist/state.py",
+      "memory.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.memory import MEMORY_DIR"
+  },
+  {
+    "notebook": "З3 Память и состояние.ipynb",
+    "cell": 67,
+    "section": "Особенности управления состоянием",
+    "requirement": "Состояние и краткосрочная память",
+    "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/explorer.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import pathlib"
+  },
+  {
+    "notebook": "З3 Память и состояние.ipynb",
+    "cell": 70,
+    "section": "Виды состояний",
+    "requirement": "Состояние и краткосрочная память",
+    "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
+    "product_paths": [
+      "src/openspec_archaeologist/state.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.state import ArchaeologistState"
+  },
+  {
+    "notebook": "З3 Память и состояние.ipynb",
+    "cell": 74,
+    "section": "Практическая реализация состояния через LangGraph",
+    "requirement": "Состояние и краткосрочная память",
+    "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
+    "product_paths": [
+      "src/openspec_archaeologist/graph.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.graph import build_graph"
+  },
+  {
+    "notebook": "З3 Память и состояние.ipynb",
+    "cell": 76,
+    "section": "Состояние в мультиагентных системах",
+    "requirement": "Состояние и краткосрочная память",
+    "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
+    "product_paths": [
+      "src/openspec_archaeologist/state.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.state import ArchaeologistState"
+  },
+  {
+    "notebook": "З3 Память и состояние.ipynb",
+    "cell": 79,
+    "section": "Итоги",
+    "requirement": "Состояние и краткосрочная память",
+    "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
+    "product_paths": [
+      "src/openspec_archaeologist/memory.py",
+      "src/openspec_archaeologist/state.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import memory as M"
+  },
+  {
+    "notebook": "З3 Память и состояние.ipynb",
+    "cell": 82,
+    "section": "Дополнительные материалы",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "openspec/specs/course-alignment/spec.md"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.memory import MEMORY_DIR"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 4,
+    "section": "Введение",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/a2a.py",
+      "crew/"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import a2a"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 13,
+    "section": "Установка зависимостей",
+    "requirement": "Воспроизводимость ноутбуков курса",
+    "shall": "Ноутбуки курса SHALL быть адаптированы и прогнаны до рабочих выводов (без `google.colab`-зависимостей).",
+    "product_paths": [
+      "pyproject.toml"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "import importlib.metadata as md"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 18,
+    "section": "Чем важна координация ИИ-агентов",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/router.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import types"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 23,
+    "section": "1. Централизованная координация",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/router.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.graph import build_graph"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 27,
+    "section": "2. Децентрализованная координация",
+    "requirement": "Протокол межагентного взаимодействия",
+    "shall": "Два или более агента SHALL взаимодействовать по протоколу (A2A) с явным жизненным циклом задачи (занятие 4).",
+    "product_paths": [
+      "src/openspec_archaeologist/a2a.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.a2a import A2ATask"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 31,
+    "section": "3. Иерархическая координация",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/state.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.state import ArchaeologistState"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 33,
+    "section": "Виды координации",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/graph.py",
+      "a2a.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import types"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 35,
+    "section": "Координация агентов",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/graph.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.graph import build_graph"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 39,
+    "section": "Преимущества определения ролей",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/spec_author.py",
+      "validator.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.crew import spec_author, validator"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 42,
+    "section": "Способы определения ролей",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import subprocess"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 49,
+    "section": "1. Сотрудничество",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/explorer.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import pathlib, openspec_archaeologist"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 55,
+    "section": "2. Конкуренция",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [],
+    "product_api": [
+      "src/openspec_archaeologist/crew/validator.py (критик)"
+    ],
+    "product_ok": null,
+    "reuse": "concept",
+    "demo_uses_pkg": true,
+    "demo_api": "import subprocess"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 62,
+    "section": "3. Кооперация",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/router.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import types"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 64,
+    "section": "Типы коллаборации",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/graph.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import subprocess"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 66,
+    "section": "Роли агентов в мультиагентной системе",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import pathlib, openspec_archaeologist"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 74,
+    "section": "Преимущества протоколов при создании мультиагентных систем",
+    "requirement": "Протокол межагентного взаимодействия",
+    "shall": "Два или более агента SHALL взаимодействовать по протоколу (A2A) с явным жизненным циклом задачи (занятие 4).",
+    "product_paths": [
+      "src/openspec_archaeologist/a2a.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.a2a import A2ATask"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 82,
+    "section": "FIPA-ACL",
+    "requirement": "Протокол межагентного взаимодействия",
+    "shall": "Два или более агента SHALL взаимодействовать по протоколу (A2A) с явным жизненным циклом задачи (занятие 4).",
+    "product_paths": [
+      "src/openspec_archaeologist/a2a.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import subprocess"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 93,
+    "section": "Agent-to-Agent Protocol (A2A)",
+    "requirement": "Протокол межагентного взаимодействия",
+    "shall": "Два или более агента SHALL взаимодействовать по протоколу (A2A) с явным жизненным циклом задачи (занятие 4).",
+    "product_paths": [
+      "src/openspec_archaeologist/a2a.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.a2a import A2ATask"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 103,
+    "section": "Agent Connect Protocol (ACP)",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "docs/adr/ADR.md"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import subprocess"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 105,
+    "section": "Современные протоколы",
+    "requirement": "Протокол межагентного взаимодействия",
+    "shall": "Два или более агента SHALL взаимодействовать по протоколу (A2A) с явным жизненным циклом задачи (занятие 4).",
+    "product_paths": [
+      "src/openspec_archaeologist/a2a.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import a2a"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 107,
+    "section": "Протоколы взаимодействия агентов",
+    "requirement": "Протокол межагентного взаимодействия",
+    "shall": "Два или более агента SHALL взаимодействовать по протоколу (A2A) с явным жизненным циклом задачи (занятие 4).",
+    "product_paths": [
+      "src/openspec_archaeologist/a2a.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.a2a import A2ATask"
+  },
+  {
+    "notebook": "З4 Протоколы и координация.ipynb",
+    "cell": 110,
+    "section": "Итоги",
+    "requirement": "Протокол межагентного взаимодействия",
+    "shall": "Два или более агента SHALL взаимодействовать по протоколу (A2A) с явным жизненным циклом задачи (занятие 4).",
+    "product_paths": [
+      "src/openspec_archaeologist/a2a.py",
+      "crew/router.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import a2a"
+  },
+  {
+    "notebook": "З4доп Протоколы (доп).ipynb",
+    "cell": 4,
+    "section": "Введение",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/a2a.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import a2a"
+  },
+  {
+    "notebook": "З4доп Протоколы (доп).ipynb",
+    "cell": 13,
+    "section": "Установка зависимостей",
+    "requirement": "Воспроизводимость ноутбуков курса",
+    "shall": "Ноутбуки курса SHALL быть адаптированы и прогнаны до рабочих выводов (без `google.colab`-зависимостей).",
+    "product_paths": [
+      "pyproject.toml"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "import importlib.metadata as md"
+  },
+  {
+    "notebook": "З4доп Протоколы (доп).ipynb",
+    "cell": 22,
+    "section": "KQML (Knowledge Query and Manipulation Language)",
+    "requirement": "Протокол межагентного взаимодействия",
+    "shall": "Два или более агента SHALL взаимодействовать по протоколу (A2A) с явным жизненным циклом задачи (занятие 4).",
+    "product_paths": [
+      "src/openspec_archaeologist/a2a.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.a2a import A2AMessage"
+  },
+  {
+    "notebook": "З4доп Протоколы (доп).ipynb",
+    "cell": 28,
+    "section": "Agent Network Protocol (ANP)",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "docs/adr/ADR.md"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import subprocess"
+  },
+  {
+    "notebook": "З4доп Протоколы (доп).ipynb",
+    "cell": 30,
+    "section": "Протоколы взаимодействия агентов",
+    "requirement": "Протокол межагентного взаимодействия",
+    "shall": "Два или более агента SHALL взаимодействовать по протоколу (A2A) с явным жизненным циклом задачи (занятие 4).",
+    "product_paths": [
+      "src/openspec_archaeologist/a2a.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.a2a import A2ATask"
+  },
+  {
+    "notebook": "З4доп Протоколы (доп).ipynb",
+    "cell": 34,
+    "section": "Способы определения ролей",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/",
+      "tools.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import tools"
+  },
+  {
+    "notebook": "З4доп Протоколы (доп).ipynb",
+    "cell": 39,
+    "section": "1. Системные инструкции (промпты)",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/spec_author.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.crew import spec_author"
+  },
+  {
+    "notebook": "З4доп Протоколы (доп).ipynb",
+    "cell": 42,
+    "section": "2. Дообучение LLM-агента для конкретной роли",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/llm.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import subprocess"
+  },
+  {
+    "notebook": "З4доп Протоколы (доп).ipynb",
+    "cell": 52,
+    "section": "3. Доступ к определенным инструментам",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/tools.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import tools"
+  },
+  {
+    "notebook": "З4доп Протоколы (доп).ipynb",
+    "cell": 54,
+    "section": "Методы создания ролей",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import subprocess"
+  },
+  {
+    "notebook": "З4доп Протоколы (доп).ipynb",
+    "cell": 57,
+    "section": "Риски и потенциальные проблемы",
+    "requirement": "Обработка ошибок и трассировка",
+    "shall": "Система SHALL защищаться от галлюцинаций (evidence + fidelity-gate) и вести трассировку (лог узлов + A2A-транскрипт + отчёт), как в доп. материале по обработке ошибок.",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/validator.py",
+      "a2a.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.crew import validator"
+  },
+  {
+    "notebook": "З4доп Протоколы (доп).ipynb",
+    "cell": 59,
+    "section": "Роли агентов в мультиагентной системе",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import pathlib, openspec_archaeologist"
+  },
+  {
+    "notebook": "З5 Инструменты и RAG.ipynb",
+    "cell": 4,
+    "section": "Введение",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/tools.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import tools"
+  },
+  {
+    "notebook": "З5 Инструменты и RAG.ipynb",
+    "cell": 13,
+    "section": "Установка зависимостей",
+    "requirement": "Воспроизводимость ноутбуков курса",
+    "shall": "Ноутбуки курса SHALL быть адаптированы и прогнаны до рабочих выводов (без `google.colab`-зависимостей).",
+    "product_paths": [
+      "pyproject.toml"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "import importlib.metadata as md"
+  },
+  {
+    "notebook": "З5 Инструменты и RAG.ipynb",
+    "cell": 21,
+    "section": "Общая схема работы инструментов",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/explorer.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import tools"
+  },
+  {
+    "notebook": "З5 Инструменты и RAG.ipynb",
+    "cell": 29,
+    "section": "Инструменты Open AI в Python",
+    "requirement": "Структурированный вывод LLM",
+    "shall": "Каждый шаг LLM SHALL возвращать валидированный pydantic-объект (без парсинга свободного текста), как в занятии 1.",
+    "product_paths": [
+      "src/openspec_archaeologist/llm.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import llm"
+  },
+  {
+    "notebook": "З5 Инструменты и RAG.ipynb",
+    "cell": 47,
+    "section": "Вызов LLM с инструментом",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/spec_author.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import pathlib, openspec_archaeologist, re"
+  },
+  {
+    "notebook": "З5 Инструменты и RAG.ipynb",
+    "cell": 58,
+    "section": "Вызов LLM с несколькими инструментами (multi-tool call)",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/explorer.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import pathlib, openspec_archaeologist"
+  },
+  {
+    "notebook": "З5 Инструменты и RAG.ipynb",
+    "cell": 66,
+    "section": "Паттерн Tool executor (multi-turn call)",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/graph.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import subprocess"
+  },
+  {
+    "notebook": "З5 Инструменты и RAG.ipynb",
+    "cell": 71,
+    "section": "Сколько инструментов передавать?",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/tools.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import tools"
+  },
+  {
+    "notebook": "З5 Инструменты и RAG.ipynb",
+    "cell": 75,
+    "section": "Представление инструментов в LLM",
+    "requirement": "Структурированный вывод LLM",
+    "shall": "Каждый шаг LLM SHALL возвращать валидированный pydantic-объект (без парсинга свободного текста), как в занятии 1.",
+    "product_paths": [
+      "src/openspec_archaeologist/models.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.models import RepoAnalysis"
+  },
+  {
+    "notebook": "З5 Инструменты и RAG.ipynb",
+    "cell": 77,
+    "section": "Инструменты для LLM",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/tools.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import tools"
+  },
+  {
+    "notebook": "З5 Инструменты и RAG.ipynb",
+    "cell": 82,
+    "section": "Tools",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/tools.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import tools"
+  },
+  {
+    "notebook": "З5 Инструменты и RAG.ipynb",
+    "cell": 92,
+    "section": "Общая идея Augmented Generation",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/spec_author.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.crew import spec_author"
+  },
+  {
+    "notebook": "З5 Инструменты и RAG.ipynb",
+    "cell": 96,
+    "section": "Общая идея Retrieval",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/tools.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "import numpy as np"
+  },
+  {
+    "notebook": "З5 Инструменты и RAG.ipynb",
+    "cell": 121,
+    "section": "Реализация простейшего RAG",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/tools.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import pathlib, openspec_archaeologist"
+  },
+  {
+    "notebook": "З5 Инструменты и RAG.ipynb",
+    "cell": 127,
+    "section": "Векторные базы данных",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/tools.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "import subprocess"
+  },
+  {
+    "notebook": "З5 Инструменты и RAG.ipynb",
+    "cell": 143,
+    "section": "RAG как инструмент",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/spec_author.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import pathlib, openspec_archaeologist"
+  },
+  {
+    "notebook": "З5 Инструменты и RAG.ipynb",
+    "cell": 145,
+    "section": "RAG",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/tools.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import pathlib, openspec_archaeologist"
+  },
+  {
+    "notebook": "З5 Инструменты и RAG.ipynb",
+    "cell": 148,
+    "section": "Итоги",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/tools.py",
+      "crew/spec_author.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import tools"
+  },
+  {
+    "notebook": "З5 Инструменты и RAG.ipynb",
+    "cell": 151,
+    "section": "Заключение",
+    "requirement": "Воспроизводимость ноутбуков курса",
+    "shall": "Ноутбуки курса SHALL быть адаптированы и прогнаны до рабочих выводов (без `google.colab`-зависимостей).",
+    "product_paths": [
+      "notebooks/adapted/"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "import pathlib"
+  },
+  {
+    "notebook": "З5доп RAG (доп).ipynb",
+    "cell": 4,
+    "section": "Введение",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "openspec/specs/course-alignment/spec.md"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import tools"
+  },
+  {
+    "notebook": "З5доп RAG (доп).ipynb",
+    "cell": 13,
+    "section": "Установка зависимостей",
+    "requirement": "Воспроизводимость ноутбуков курса",
+    "shall": "Ноутбуки курса SHALL быть адаптированы и прогнаны до рабочих выводов (без `google.colab`-зависимостей).",
+    "product_paths": [
+      "pyproject.toml"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "import numpy, importlib.metadata as md"
+  },
+  {
+    "notebook": "З5доп RAG (доп).ipynb",
+    "cell": 24,
+    "section": "LLM как RL-агент",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/router.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import subprocess"
+  },
+  {
+    "notebook": "З5доп RAG (доп).ipynb",
+    "cell": 36,
+    "section": "Пример работы ChromaDB",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/tools.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import subprocess, pathlib, openspec_archaeologist"
+  },
+  {
+    "notebook": "З6 MCP.ipynb",
+    "cell": 4,
+    "section": "Введение",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/mcp_server.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import mcp_server"
+  },
+  {
+    "notebook": "З6 MCP.ipynb",
+    "cell": 12,
+    "section": "Установка зависимостей",
+    "requirement": "Воспроизводимость ноутбуков курса",
+    "shall": "Ноутбуки курса SHALL быть адаптированы и прогнаны до рабочих выводов (без `google.colab`-зависимостей).",
+    "product_paths": [
+      "pyproject.toml"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "import importlib.metadata as md"
+  },
+  {
+    "notebook": "З6 MCP.ipynb",
+    "cell": 20,
+    "section": "Что такое MCP",
+    "requirement": "Экспозиция инструментов через MCP",
+    "shall": "Инструменты крю SHALL быть доступны внешним хостам через MCP-сервер (занятие 6).",
+    "product_paths": [
+      "src/openspec_archaeologist/mcp_server.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import asyncio"
+  },
+  {
+    "notebook": "З6 MCP.ipynb",
+    "cell": 30,
+    "section": "Устанавливаем зависимости",
+    "requirement": "Воспроизводимость ноутбуков курса",
+    "shall": "Ноутбуки курса SHALL быть адаптированы и прогнаны до рабочих выводов (без `google.colab`-зависимостей).",
+    "product_paths": [
+      "pyproject.toml"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "from importlib import metadata"
+  },
+  {
+    "notebook": "З6 MCP.ipynb",
+    "cell": 36,
+    "section": "Создаем тестовую базу данных",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/tools.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import pathlib, openspec_archaeologist"
+  },
+  {
+    "notebook": "З6 MCP.ipynb",
+    "cell": 42,
+    "section": "Загружаем таблицу",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/tools.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import pathlib, openspec_archaeologist"
+  },
+  {
+    "notebook": "З6 MCP.ipynb",
+    "cell": 44,
+    "section": "Postgre БД сервер",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/mcp_server.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "import subprocess"
+  },
+  {
+    "notebook": "З6 MCP.ipynb",
+    "cell": 54,
+    "section": "Проверяем работоспособность клиента БД",
+    "requirement": "Экспозиция инструментов через MCP",
+    "shall": "Инструменты крю SHALL быть доступны внешним хостам через MCP-сервер (занятие 6).",
+    "product_paths": [
+      "tests/test_mcp_server.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "import pathlib"
+  },
+  {
+    "notebook": "З6 MCP.ipynb",
+    "cell": 56,
+    "section": "Мини-клиент БД",
+    "requirement": "Экспозиция инструментов через MCP",
+    "shall": "Инструменты крю SHALL быть доступны внешним хостам через MCP-сервер (занятие 6).",
+    "product_paths": [
+      "src/openspec_archaeologist/mcp_server.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import asyncio, pathlib, openspec_archaeologist"
+  },
+  {
+    "notebook": "З6 MCP.ipynb",
+    "cell": 77,
+    "section": "MCP-сервер",
+    "requirement": "Экспозиция инструментов через MCP",
+    "shall": "Инструменты крю SHALL быть доступны внешним хостам через MCP-сервер (занятие 6).",
+    "product_paths": [
+      "src/openspec_archaeologist/mcp_server.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import pathlib"
+  },
+  {
+    "notebook": "З6 MCP.ipynb",
+    "cell": 93,
+    "section": "Код клиента",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/mcp_server.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import asyncio, pathlib, openspec_archaeologist"
+  },
+  {
+    "notebook": "З6 MCP.ipynb",
+    "cell": 101,
+    "section": "MCP tool в Open AI tool",
+    "requirement": "Структурированный вывод LLM",
+    "shall": "Каждый шаг LLM SHALL возвращать валидированный pydantic-объект (без парсинга свободного текста), как в занятии 1.",
+    "product_paths": [
+      "src/openspec_archaeologist/models.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import asyncio"
+  },
+  {
+    "notebook": "З6 MCP.ipynb",
+    "cell": 118,
+    "section": "MCP Tool Caller",
+    "requirement": "Экспозиция инструментов через MCP",
+    "shall": "Инструменты крю SHALL быть доступны внешним хостам через MCP-сервер (занятие 6).",
+    "product_paths": [
+      "src/openspec_archaeologist/mcp_server.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import mcp_server"
+  },
+  {
+    "notebook": "З6 MCP.ipynb",
+    "cell": 120,
+    "section": "MCP-клиент (ручной)",
+    "requirement": "Экспозиция инструментов через MCP",
+    "shall": "Инструменты крю SHALL быть доступны внешним хостам через MCP-сервер (занятие 6).",
+    "product_paths": [
+      "src/openspec_archaeologist/mcp_server.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import asyncio, json"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 4,
+    "section": "Введение",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import metrics"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 12,
+    "section": "Установка зависимостей",
+    "requirement": "Воспроизводимость ноутбуков курса",
+    "shall": "Ноутбуки курса SHALL быть адаптированы и прогнаны до рабочих выводов (без `google.colab`-зависимостей).",
+    "product_paths": [
+      "pyproject.toml"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "import importlib.metadata as md"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 30,
+    "section": "Библиотека tiktoken",
+    "requirement": "Метрика эффективности",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике эффективности — токенах и/или стоимости вызова (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.metrics import count_tokens"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 38,
+    "section": "Токены в reasoning-моделях",
+    "requirement": "Метрика эффективности",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике эффективности — токенах и/или стоимости вызова (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "class R:"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 40,
+    "section": "Количество токенов и стоимость вызова LLM",
+    "requirement": "Метрика эффективности",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике эффективности — токенах и/или стоимости вызова (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.metrics import PRICES, price_for"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 57,
+    "section": "Подсчет токенов и цены работы LLM-агента",
+    "requirement": "Метрика эффективности",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике эффективности — токенах и/или стоимости вызова (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/llm.py"
+    ],
+    "product_api": [
+      "metrics.METER"
+    ],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import llm, metrics"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 59,
+    "section": "Метрики эффективности",
+    "requirement": "Метрика эффективности",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике эффективности — токенах и/или стоимости вызова (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.metrics import TokenMeter"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 68,
+    "section": "Проведение экспериментов",
+    "requirement": "Метрика эффективности",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике эффективности — токенах и/или стоимости вызова (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import llm, metrics"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 74,
+    "section": "Основные метрики качества работы MAS",
+    "requirement": "Метрика качества",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py",
+      "eval/"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import subprocess"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 85,
+    "section": "Пример: автоматическая награда (симуляция)",
+    "requirement": "Метрика качества",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.metrics import reward_simulation"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 93,
+    "section": "Пример: награда через LLM-as-a-judge",
+    "requirement": "Метрика качества",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import metrics as M"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 95,
+    "section": "Reward (score)",
+    "requirement": "Метрика качества",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import inspect"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 106,
+    "section": "Пример: автоматический Error Rate (ER)",
+    "requirement": "Метрика качества",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import llm"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 108,
+    "section": "Success/Error rate",
+    "requirement": "Метрика качества",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.metrics import success_rate, error_rate"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 116,
+    "section": "Пример: SbS-оценка через LLM-as-a-judge",
+    "requirement": "Метрика качества",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import metrics as M"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 134,
+    "section": "Агент для SbS-оценки",
+    "requirement": "Метрика качества",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import metrics as M"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 138,
+    "section": "Win Rate-оценка",
+    "requirement": "Метрика качества",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.metrics import win_rate"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 143,
+    "section": "Side-by-side-оценка",
+    "requirement": "Метрика качества",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import json"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 148,
+    "section": "Elo-рейтинг",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [],
+    "product_api": [],
+    "product_ok": null,
+    "reuse": "concept",
+    "demo_uses_pkg": false,
+    "demo_api": "import subprocess"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 150,
+    "section": "Оценка SbS/WR",
+    "requirement": "Метрика качества",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import inspect"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 159,
+    "section": "Прочие метрики качества",
+    "requirement": "Метрика качества",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
+    "product_paths": [
+      "eval/"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "import json, pathlib"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 161,
+    "section": "Метрики качества",
+    "requirement": "Метрика качества",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import metrics as M"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 167,
+    "section": "Проведение экспериментов (2)",
+    "requirement": "Метрика эффективности",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике эффективности — токенах и/или стоимости вызова (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import json, pathlib"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 170,
+    "section": "Заключение",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "print('закрыто: эффективность + качество; артефакт: eval/runs/z7-demo/metrics.json')"
+  },
+  {
+    "notebook": "З7 Метрики.ipynb",
+    "cell": 173,
+    "section": "Итоги",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py",
+      "tests/test_metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "print('требования закрыты: Метрика эффективности, Метрика качества')"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 4,
+    "section": "Введение",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/graph.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import graph"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 11,
+    "section": "Установка зависимостей",
+    "requirement": "Воспроизводимость ноутбуков курса",
+    "shall": "Ноутбуки курса SHALL быть адаптированы и прогнаны до рабочих выводов (без `google.colab`-зависимостей).",
+    "product_paths": [
+      "pyproject.toml"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "import importlib.metadata as md"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 16,
+    "section": "Архитектура мультиагентной системы",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/graph.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import graph"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 23,
+    "section": "Гиперпараметры",
+    "requirement": "Воспроизводимость ноутбуков курса",
+    "shall": "Ноутбуки курса SHALL быть адаптированы и прогнаны до рабочих выводов (без `google.colab`-зависимостей).",
+    "product_paths": [
+      "src/openspec_archaeologist/config.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.config import Settings"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 27,
+    "section": "Вспомогательные функции для метрик",
+    "requirement": "Метрика эффективности",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике эффективности — токенах и/или стоимости вызова (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import metrics"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 31,
+    "section": "Обертки над LLM и embeddings",
+    "requirement": "Структурированный вывод LLM",
+    "shall": "Каждый шаг LLM SHALL возвращать валидированный pydantic-объект (без парсинга свободного текста), как в занятии 1.",
+    "product_paths": [
+      "src/openspec_archaeologist/llm.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import llm"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 36,
+    "section": "ACL-сообщения между графами",
+    "requirement": "Протокол межагентного взаимодействия",
+    "shall": "Два или более агента SHALL взаимодействовать по протоколу (A2A) с явным жизненным циклом задачи (занятие 4).",
+    "product_paths": [
+      "src/openspec_archaeologist/a2a.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import a2a"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 41,
+    "section": "Подготовка Markdown-документов для RAG",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/tools.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import pathlib, openspec_archaeologist"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 46,
+    "section": "Разбиение документов на чанки",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/tools.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import pathlib, openspec_archaeologist"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 51,
+    "section": "Построение in-memory vector store",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/tools.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "print('store:', type(idx).__name__, '| чанков:', len(idx.chunks))"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 56,
+    "section": "Поиск по векторному индексу",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/tools.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "rs = idx.search('токены и стоимость вызова', k=3)"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 69,
+    "section": "Создание таблиц",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [],
+    "product_api": [],
+    "product_ok": null,
+    "reuse": "concept",
+    "demo_uses_pkg": false,
+    "demo_api": "import subprocess"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 74,
+    "section": "Инструменты для agentic-подграфа",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/tools.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import tools"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 78,
+    "section": "Cхемы инструментов",
+    "requirement": "Структурированный вывод LLM",
+    "shall": "Каждый шаг LLM SHALL возвращать валидированный pydantic-объект (без парсинга свободного текста), как в занятии 1.",
+    "product_paths": [
+      "src/openspec_archaeologist/models.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import models"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 84,
+    "section": "Состояния графов",
+    "requirement": "Состояние и краткосрочная память",
+    "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
+    "product_paths": [
+      "src/openspec_archaeologist/state.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.state import ArchaeologistState"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 89,
+    "section": "Ноды графа",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import pkgutil"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 94,
+    "section": "Компиляция RAG-подграфа",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/graph.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import graph"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 99,
+    "section": "Примеры работы RAG-агента",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/tools.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "rs = idx.search('память агента и тримминг сообщений', k=2)"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 101,
+    "section": "RAG-агент",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/explorer.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.crew import explorer"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 107,
+    "section": "Ноды графа",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import pkgutil"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 112,
+    "section": "Компиляция agentic-подграфа",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/graph.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import graph"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 116,
+    "section": "Примеры работы agentic-подграфа",
+    "requirement": "Воспроизводимость ноутбуков курса",
+    "shall": "Ноутбуки курса SHALL быть адаптированы и прогнаны до рабочих выводов (без `google.colab`-зависимостей).",
+    "product_paths": [
+      "eval/runs/openspec-fw/report.json"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "import json, pathlib"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 118,
+    "section": "Tool-calling агент",
+    "requirement": "Инструменты и RAG в одном вызове",
+    "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/explorer.py",
+      "tools.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import inspect"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 125,
+    "section": "Роутер основного графа",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/router.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.crew import router"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 129,
+    "section": "Ноды  графа",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/graph.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import graph"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 133,
+    "section": "Финальный guardrail",
+    "requirement": "Метрика качества",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/crew/validator.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist.crew import validator"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 138,
+    "section": "Компиляция основного графа",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/graph.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import graph"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 140,
+    "section": "Основной агент",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/graph.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import graph"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 145,
+    "section": "Функция запуска полного ассистента",
+    "requirement": "Оркестрация на LangGraph с паттернами MAS",
+    "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
+    "product_paths": [
+      "src/openspec_archaeologist/cli.py"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import inspect"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 150,
+    "section": "Примеры работы полного графа",
+    "requirement": "Воспроизводимость ноутбуков курса",
+    "shall": "Ноутбуки курса SHALL быть адаптированы и прогнаны до рабочих выводов (без `google.colab`-зависимостей).",
+    "product_paths": [
+      "eval/runs/"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "import pathlib"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 156,
+    "section": "Отдельный отчет по метрикам",
+    "requirement": "Метрика эффективности",
+    "shall": "Система SHALL измерять и отчитываться минимум об одной метрике эффективности — токенах и/или стоимости вызова (занятие 7).",
+    "product_paths": [
+      "src/openspec_archaeologist/metrics.py",
+      "eval/"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "from openspec_archaeologist import metrics"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 159,
+    "section": "Итоги",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": true,
+    "demo_api": "import pkgutil, openspec_archaeologist as oa"
+  },
+  {
+    "notebook": "З8 Практикум.ipynb",
+    "cell": 162,
+    "section": "Заключение",
+    "requirement": "Матрица соответствия разделам",
+    "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
+    "product_paths": [
+      "src/openspec_archaeologist/"
+    ],
+    "product_api": [],
+    "product_ok": true,
+    "reuse": "code",
+    "demo_uses_pkg": false,
+    "demo_api": "print('курс пройден: З1–З8 + доп; продукт готов к сдаче')"
+  }
+]

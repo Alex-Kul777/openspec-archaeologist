@@ -1,6 +1,8 @@
 # Матрица: ноутбуки курса → итоговый проект (openspec-archaeologist)
 
 **Дата:** 2026-11-20 · **Статус:** рабочий документ (основа для OpenSpec-change)
+
+> **Переиспользование кода:** подробная построчная матрица «ноутбук → раздел → блок `_adopted` → файл продукта» — в [`reuse-matrix.md`](reuse-matrix.md) (авто-генерация `notebooks/build_reuse_matrix.py`, страж — `tests/test_reuse_matrix.py`).
 **Проект:** `/home/kap/.openclaw/workspace/projects/openspec-archaeologist/`
 **Материалы:** все 13 ноутбуков скачаны (`results/day2/`, `results/materials/`), разделы извлечены (`notes/notebooks_dump/`, `notes/notebooks_dump2/`).
 
