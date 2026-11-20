@@ -6,8 +6,7 @@ Source: SberUniversity course «Разработка мультиагентны�
 - `adapt_and_run.py` — adapter: replaces `google.colab`/`getpass` key bootstrap with
   `.env`, neutralizes `!pip install`, makes `input()`/`getpass` non-interactive, and
   executes the notebook with `nbclient`, writing an executed copy.
-- `adapted/*.ipynb` — executed notebooks (10 of 13; the remaining 3 need external
-  Postgres / Langfuse / GigaChat credentials).
+- `adapted/*.ipynb` — executed notebooks (**13 of 13**, all run locally, 0 error outputs).
 
 Run:
 ```bash

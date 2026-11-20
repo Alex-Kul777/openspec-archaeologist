@@ -562,7 +562,7 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
                    "**Что это.** Ссылки на дополнительные материалы занятия.\n\n"
                    "**Зачем в продукте.** Соответствие доп. материалам фиксируется отдельными требованиями change (GigaChat, ошибки, мультимодальность).\n\n"
                    "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`.\n\n"
-                   "- **Код в продукте:** `openspec/changes/add-course-alignment/specs/course-alignment/spec.md`"),
+                   "- **Код в продукте:** `openspec/specs/course-alignment/spec.md`"),
             ("code", "from openspec_archaeologist.memory import MEMORY_DIR\n"
                      "print('долгосрочная память крю живёт в', MEMORY_DIR.resolve())"),
         ],
@@ -871,7 +871,7 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
                    "\n"
                    "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
                    "\n"
-                   "- **Код в продукте:** `docs/adr/ADR-006-a2a-protocol.md`"),
+                   "- **Код в продукте:** `docs/adr/ADR.md`"),
             ("code", "import subprocess\n"
                      "r = subprocess.run([\"grep\", \"-rli\", \"acp\", \"src/openspec_archaeologist/\"], capture_output=True, text=True)\n"
                      "print(\"ACP в коде:\", r.stdout.strip() or \"не найдено — не порождается (см. ADR-006)\")"),
@@ -955,7 +955,7 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
                    "\n"
                    "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
                    "\n"
-                   "- **Код в продукте:** `docs/adr/ADR-006-a2a-protocol.md`"),
+                   "- **Код в продукте:** `docs/adr/ADR.md`"),
             ("code", "import subprocess\n"
                      "r = subprocess.run([\"grep\", \"-rliE\", \"anp|agent.network\", \"src/openspec_archaeologist/\"], capture_output=True, text=True)\n"
                      "print(\"ANP в коде:\", r.stdout.strip() or \"не найдено — не порождается\")"),
@@ -1348,7 +1348,7 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
                    "\n"
                    "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
                    "\n"
-                   "- **Код в продукте:** `openspec/changes/add-course-alignment/specs/course-alignment/spec.md`"),
+                   "- **Код в продукте:** `openspec/specs/course-alignment/spec.md`"),
             ("code", "from openspec_archaeologist import tools\n"
                      "print(\"инструменты пакета:\", [n for n in dir(tools) if not n.startswith(\"_\") and callable(getattr(tools, n))])"),
         ],
@@ -1963,7 +1963,7 @@ HEAD_RE = re.compile(r"^(#{1,6})\s+(.*\S)\s*$")
 REQ_REF_RE = re.compile(r"`course-alignment → ([^`]+)`")
 
 #: spec.md is the single source of truth for SHALL / WHEN-THEN texts.
-SPEC_PATH = "openspec/changes/add-course-alignment/specs/course-alignment/spec.md"
+SPEC_PATH = "openspec/specs/course-alignment/spec.md"
 
 #: bare module mentions -> canonical repo paths (unified path style).
 PATH_FIXES = (

@@ -7,6 +7,7 @@ address them. Communicates with the Validator over the A2A protocol (ADR-006).
 from __future__ import annotations
 
 from .. import llm
+from .. import tools as tools_mod
 from ..a2a import A2ATask
 from ..models import Critique, DomainMap, Reconstruction, SpecDraft
 from ..state import ArchaeologistState
@@ -35,11 +36,29 @@ def _feedback(critique: Critique | None) -> str:
     return "\n\nЗамечания Validator'а, которые НАДО исправить:\n" + "\n".join(lines)
 
 
+def _evidence_tools(repo_path: str, index: CodeIndex | None) -> dict:
+    """Two grounded tools for one LLM step (course criterion 5: ≥2 tools, incl. RAG)."""
+
+    def search_code(query: str) -> str:
+        """RAG-поиск по коду репозитория; query — символ, домен или поведение."""
+        if index is None:
+            return "RAG-индекс недоступен"
+        hits = index.search(query, k=3)
+        return "\n\n".join(f"### {h['path']}\n{h['text'][:800]}" for h in hits)
+
+    def read_file(rel_path: str) -> str:
+        """Прочитать текстовый файл репозитория по относительному пути."""
+        return tools_mod.read_file(repo_path, rel_path)
+
+    return {"search_code": search_code, "read_file": read_file}
+
+
 def spec_author(state: ArchaeologistState) -> dict:
     """Node: produce ``reconstruction`` (Reconstruction) for all domains."""
     domains: DomainMap = state["domains"]
     critique = state.get("critique")
     index = state.get("_index")  # injected by the runner (optional)
+    scratch = (state.get("scratch") or "")[:800]  # short-term memory into the prompt
 
     specs: list[SpecDraft] = []
     for d in domains.domains[:6]:
@@ -49,10 +68,28 @@ def spec_author(state: ArchaeologistState) -> dict:
             evidence = "\n\n".join(
                 f"### {h['path']}\n{h['text'][:1500]}" for h in hits
             )
+        # Real tool-calling step: the model itself calls ≥2 tools (RAG + file read).
+        tool_evidence = ""
+        if index is not None:
+            try:
+                invocations, _ = llm.call_tools(
+                    "Собери доказательства из кода домена: сделай 1–2 вызова инструментов — "
+                    "RAG-поиск (search_code) и/или чтение файла (read_file).",
+                    f"Домен {d.name}: {d.description}. Файлы: {', '.join(d.evidence)}",
+                    _evidence_tools(state["repo_path"], index),
+                )
+                tool_evidence = "\n\n".join(
+                    f"### tool:{i['tool']}({i['args']})\n{i['result']}" for i in invocations
+                )
+            except Exception as exc:  # noqa: BLE001 - tool loop is best-effort
+                tool_evidence = f"(tool-loop пропущен: {exc})"
+        mem = f"\n\nКраткосрочная память (scratch):\n{scratch}" if scratch else ""
         user = (
             f"Домен: {d.name}\nОписание: {d.description}\n"
             f"Файлы: {', '.join(d.evidence)}\n\n"
-            f"Фрагменты кода:\n{evidence}{_feedback(critique)}"
+            f"Фрагменты кода (RAG):\n{evidence}\n\n"
+            f"Инструменты (tool-calling):\n{tool_evidence}"
+            f"{_feedback(critique)}{mem}"
         )
         draft = llm.structured(SYSTEM, user, SpecDraft)
         draft.domain = d.name

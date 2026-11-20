@@ -46,8 +46,9 @@ def test_token_meter_record_usage_metadata():
     m = TokenMeter()
     m.record(FakeReply(), "gpt-5.1")
     u = m.snapshot()["models"]["gpt-5.1"]
+    # reasoning_tokens is a subset of completion_tokens -> total = prompt+completion
     assert u == {"calls": 1, "prompt_tokens": 10, "completion_tokens": 5,
-                 "reasoning_tokens": 3, "total_tokens": 18}
+                 "reasoning_tokens": 3, "total_tokens": 15}
 
 
 def test_rates():

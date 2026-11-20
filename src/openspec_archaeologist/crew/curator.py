@@ -77,7 +77,13 @@ def render_tasks(recon: Reconstruction) -> str:
 
 def curate(state: ArchaeologistState) -> dict:
     """Node: write the reconstructed ``openspec/`` tree; finalise ``final_specs``."""
-    recon: Reconstruction = state["reconstruction"]
+    # Router short-circuits here when the Analyst found no domains (route()
+    # "curator" branch) — in that path ``spec_author`` never ran and
+    # ``reconstruction`` is absent. Guard instead of KeyError-ing (spec: Router
+    # "маршрутизирует … к сборке (если домены пусты)").
+    recon: Reconstruction = state.get("reconstruction") or Reconstruction(
+        specs=[], summary="домены не найдены — спецификации не порождаются"
+    )
     out = Path(state.get("output_dir") or (Path(state["repo_path"]) / "openspec-reconstructed"))
     (out / "specs").mkdir(parents=True, exist_ok=True)
     change = out / "changes" / CHANGE_NAME

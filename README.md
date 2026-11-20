@@ -95,11 +95,11 @@ A2A-протокол · git · OpenSpec CLI (валидация).
 ## Соответствие материалам курса
 
 Проект построен по материалам курса «Разработка мультиагентных систем» (19–20 ноября 2026):
-каждый раздел ноутбуков учтён — отражён в матрице, обоснован и покрыт требованием; текущий статус реализации разделов ведётся в change [`add-course-alignment`](openspec/changes/add-course-alignment/tasks.md) (часть пунктов ещё в работе: токены/стоимость, MCP-сервер, GigaChat-провайдер, мультимодальный артефакт).
+каждый раздел ноутбуков учтён — отражён в матрице, обоснован и покрыт требованием; итоговые требования синхронизированы в [`openspec/specs/course-alignment/spec.md`](openspec/specs/course-alignment/spec.md) (change `add-course-alignment` завершён и лежит в [`changes/archive/`](openspec/changes/archive/2026-11-20-add-course-alignment/)).
 
 - **Матрица «раздел → как у нас → обоснование → критерий»:** [`docs/course/alignment-matrix.md`](docs/course/alignment-matrix.md).
 - **Статус прогона ноутбуков:** [`docs/course/notebook-runs.md`](docs/course/notebook-runs.md) — **13 из 13** ноутбуков прогнаны локально (0 ошибок); адаптер — [`notebooks/adapt_and_run.py`](notebooks/adapt_and_run.py).
-- **Требования (OpenSpec):** change [`openspec/changes/add-course-alignment/`](openspec/changes/add-course-alignment/) — 14 требований (проходит `openspec validate`).
+- **Требования (OpenSpec):** [`openspec/specs/course-alignment/spec.md`](openspec/specs/course-alignment/spec.md) — 14 требований (проходит `openspec validate`).
 
 Источники по занятиям: З1 — LLM/структурированная генерация; З2 — LangGraph + Router/Reflector;
 З3 — память и состояние; З4 — протоколы (A2A) и роли; З5 — инструменты и RAG; З6 — MCP;

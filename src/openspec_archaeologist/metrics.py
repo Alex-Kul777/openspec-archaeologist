@@ -70,7 +70,10 @@ class _ModelUsage:
 
     @property
     def total_tokens(self) -> int:
-        return self.prompt_tokens + self.completion_tokens + self.reasoning_tokens
+        # ``reasoning_tokens`` is a *breakdown* of ``completion_tokens`` (OpenAI/
+        # LangChain report it as ``output_tokens_details.reasoning_tokens``, a
+        # subset of ``output_tokens``) — do not add it again here (no double count).
+        return self.prompt_tokens + self.completion_tokens
 
 
 class TokenMeter:
@@ -102,7 +105,8 @@ class TokenMeter:
         total = 0.0
         for model, u in self._by_model.items():
             pin, pout = price_for(model)
-            total += u.prompt_tokens * pin / 1e6 + (u.completion_tokens + u.reasoning_tokens) * pout / 1e6
+            # reasoning is already inside completion_tokens → charge it once.
+            total += u.prompt_tokens * pin / 1e6 + u.completion_tokens * pout / 1e6
         return round(total, 6)
 
     def snapshot(self) -> dict:

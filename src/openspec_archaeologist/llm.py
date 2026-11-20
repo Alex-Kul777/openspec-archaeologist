@@ -55,18 +55,42 @@ def _client(provider: str, model: str, base_url: str, api_key: str, temperature:
     )
 
 
-def with_retry(fn: Callable[[], T], *, attempts: int = 3, base_delay: float = 0.5) -> T:
+#: Obvious permanent client errors that must NOT be retried (bad keys, 4xx, schema errors).
+_PERMANENT_HINTS = (
+    "401", "403", "400", "unauthorized", "forbidden", "invalid api key",
+    "invalid_api_key", "authentication", "permission denied", "validation error",
+    "bad request",
+)
+
+
+def _retryable(exc: Exception) -> bool:
+    """Retry transient failures only; skip permanent client/schema errors (N1)."""
+    msg = f"{type(exc).__name__}: {exc}".lower()
+    return not any(h in msg for h in _PERMANENT_HINTS)
+
+
+def with_retry(
+    fn: Callable[[], T],
+    *,
+    attempts: int = 3,
+    base_delay: float = 0.5,
+    retryable: Callable[[Exception], bool] | None = _retryable,
+) -> T:
     """Run ``fn`` with bounded exponential-backoff retries (course: error handling).
 
     Guards LLM calls against transient gateway failures (5xx/timeouts): the very
-    failure the adapted З8 run hit as a one-off ``502``. The last exception is
-    re-raised so real errors still surface (no silent swallowing).
+    failure the adapted З8 run hit as a one-off ``502``. Obvious permanent errors
+    (auth/4xx/pydantic validation) are re-raised immediately — retrying them just
+    wastes calls. The last exception is re-raised so real errors still surface.
+    Pass ``retryable=None`` to retry on any exception.
     """
     last: Exception | None = None
     for i in range(attempts):
         try:
             return fn()
         except Exception as exc:  # noqa: BLE001 - deliberate broad retry
+            if retryable is not None and not retryable(exc):
+                raise
             last = exc
             if i < attempts - 1:
                 time.sleep(base_delay * (2 ** i))
@@ -104,7 +128,69 @@ def structured(
     model: str = "strong",
     temperature: float = 0.0,
 ) -> T:
-    """Return a validated ``schema`` instance (structured/controlled generation)."""
+    """Return a validated ``schema`` instance (structured/controlled generation).
+
+    Uses ``include_raw=True`` so the underlying ``AIMessage`` is still available:
+    this is what lets ``structured`` feed the efficiency meter (``METER``), which
+    is the path every crew node actually takes (fix M1 — previously only ``ask``
+    metered, so the headline token/cost metric read zero on real runs).
+    """
     llm = strong(temperature) if model == "strong" else fast(temperature)
-    runnable = llm.with_structured_output(schema)
-    return with_retry(lambda: runnable.invoke([SystemMessage(content=system), HumanMessage(content=user)]))
+    runnable = llm.with_structured_output(schema, include_raw=True)
+    result = with_retry(
+        lambda: runnable.invoke([SystemMessage(content=system), HumanMessage(content=user)])
+    )
+    from . import metrics
+
+    raw = result.get("raw") if isinstance(result, dict) else None
+    if raw is not None:
+        metrics.METER.record(raw, getattr(llm, "model_name", "unknown"))
+    parsed = result.get("parsed") if isinstance(result, dict) else result
+    if parsed is None:
+        err = result.get("parsing_error") if isinstance(result, dict) else None
+        raise ValueError(f"structured() не вернул объект схемы {schema.__name__}: {err}")
+    return parsed
+
+
+def call_tools(
+    system: str,
+    user: str,
+    tool_map: dict[str, Callable[..., object]],
+    *,
+    model: str = "strong",
+    max_steps: int = 3,
+) -> tuple[list[dict], str]:
+    """Bounded tool-calling loop (course criterion 5: ≥2 tools in one LLM step).
+
+    The model itself decides which tools to call; each call is executed and fed
+    back as a ``ToolMessage``. Returns ``(invocations, final_text)`` where each
+    invocation is ``{tool, args, result}``. This makes "≥2 tools incl. RAG in one
+    call" a real tool-calling turn, not just prompt pre-injection.
+    """
+    from langchain_core.messages import ToolMessage
+
+    llm = strong() if model == "strong" else fast()
+    bound = llm.bind_tools(list(tool_map.values()))
+    messages: list = [SystemMessage(content=system), HumanMessage(content=user)]
+    invocations: list[dict] = []
+    for _ in range(max_steps):
+        reply = with_retry(lambda: bound.invoke(messages))
+        from . import metrics
+
+        metrics.METER.record(reply, getattr(llm, "model_name", "unknown"))
+        calls = getattr(reply, "tool_calls", None) or []
+        if not calls:
+            text = reply.content if isinstance(reply.content, str) else str(reply.content)
+            return invocations, text
+        messages.append(reply)
+        for c in calls:
+            name = c.get("name", "")
+            args = c.get("args") or {}
+            fn = tool_map.get(name)
+            try:
+                out = fn(**args) if fn else f"неизвестный инструмент: {name}"
+            except Exception as exc:  # noqa: BLE001 - a tool error must not kill the step
+                out = f"ошибка инструмента {name}: {exc}"
+            invocations.append({"tool": name, "args": args, "result": str(out)[:2000]})
+            messages.append(ToolMessage(content=str(out)[:6000], tool_call_id=c.get("id", "")))
+    return invocations, ""
