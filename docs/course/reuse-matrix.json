@@ -6,10 +6,14 @@
     "requirement": "Второй провайдер LLM",
     "shall": "LLM-слой SHALL поддерживать второго провайдера (GigaChat) за тем же интерфейсом (доп. материал по GigaChat).",
     "product_paths": [
-      "src/openspec_archaeologist/config.py"
+      "src/openspec_archaeologist/config.py::Settings"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/config.py::Settings:29",
+      "src/openspec_archaeologist/config.py::Settings.from_env"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.config import Settings"
@@ -21,10 +25,13 @@
     "requirement": "Второй провайдер LLM",
     "shall": "LLM-слой SHALL поддерживать второго провайдера (GigaChat) за тем же интерфейсом (доп. материал по GigaChat).",
     "product_paths": [
-      "src/openspec_archaeologist/llm.py"
+      "src/openspec_archaeologist/llm.py::ask"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/llm.py::ask:113"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import os"
@@ -40,6 +47,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/state.py::ArchaeologistState:17",
+      "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.state import ArchaeologistState"
@@ -51,10 +62,13 @@
     "requirement": "Структурированный вывод LLM",
     "shall": "Каждый шаг LLM SHALL возвращать валидированный pydantic-объект (без парсинга свободного текста), как в занятии 1.",
     "product_paths": [
-      "src/openspec_archaeologist/llm.py"
+      "src/openspec_archaeologist/llm.py::structured"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/llm.py::structured:123"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import inspect"
@@ -70,6 +84,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/mcp_server.py::mcp:19"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import mcp_server"
@@ -85,6 +102,11 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/llm.py::PROVIDERS:26",
+      "src/openspec_archaeologist/llm.py::active_provider:29",
+      "src/openspec_archaeologist/llm.py::available_providers:34"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import llm"
@@ -101,6 +123,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import diagram"
@@ -116,6 +139,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "import importlib.metadata as md"
@@ -127,10 +151,13 @@
     "requirement": "Мультимодальный артефакт",
     "shall": "Система SHALL формировать хотя бы один мультимодальный артефакт — диаграмму архитектуры по восстановленным спекам (доп. материал по мультимодальности).",
     "product_paths": [
-      "src/openspec_archaeologist/diagram.py"
+      "src/openspec_archaeologist/diagram.py::render_domain_svg"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/diagram.py::render_domain_svg:47"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import inspect"
@@ -142,10 +169,15 @@
     "requirement": "Мультимодальный артефакт",
     "shall": "Система SHALL формировать хотя бы один мультимодальный артефакт — диаграмму архитектуры по восстановленным спекам (доп. материал по мультимодальности).",
     "product_paths": [
-      "src/openspec_archaeologist/diagram.py"
+      "src/openspec_archaeologist/diagram.py::mermaid"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/diagram.py::mermaid:37",
+      "src/openspec_archaeologist/models.py::DomainMap:56",
+      "src/openspec_archaeologist/models.py::DomainCandidate:46"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.diagram import mermaid"
@@ -161,6 +193,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/models.py::DomainMap:56",
+      "src/openspec_archaeologist/models.py::DomainMap.model_fields"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.models import DomainMap"
@@ -176,6 +212,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/llm.py::PROVIDERS:26",
+      "src/openspec_archaeologist/llm.py::active_provider:29"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import llm"
@@ -191,6 +231,11 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/diagram.py::render_domain_svg:47",
+      "src/openspec_archaeologist/models.py::DomainMap:56",
+      "src/openspec_archaeologist/models.py::DomainCandidate:46"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.diagram import render_domain_svg"
@@ -206,6 +251,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from pathlib import Path"
@@ -221,6 +267,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import subprocess"
@@ -234,6 +281,7 @@
     "product_paths": [],
     "product_api": [],
     "product_ok": null,
+    "symbols": [],
     "reuse": "concept",
     "demo_uses_pkg": false,
     "demo_api": "print('audio в продукте: не порождается — домен: код/спеки')"
@@ -247,6 +295,7 @@
     "product_paths": [],
     "product_api": [],
     "product_ok": null,
+    "symbols": [],
     "reuse": "concept",
     "demo_uses_pkg": false,
     "demo_api": "print('audio-задачи: не порождается')"
@@ -260,6 +309,7 @@
     "product_paths": [],
     "product_api": [],
     "product_ok": null,
+    "symbols": [],
     "reuse": "concept",
     "demo_uses_pkg": false,
     "demo_api": "print('голосовой интерфейс: не порождается — интерфейсы: CLI/MCP')"
@@ -273,6 +323,7 @@
     "product_paths": [],
     "product_api": [],
     "product_ok": null,
+    "symbols": [],
     "reuse": "concept",
     "demo_uses_pkg": false,
     "demo_api": "print('video: не порождается')"
@@ -290,6 +341,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/llm.py::with_retry:72"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import llm"
@@ -305,6 +359,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "import importlib.metadata as md"
@@ -320,6 +375,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import subprocess"
@@ -336,6 +392,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import subprocess"
@@ -347,10 +404,13 @@
     "requirement": "Обработка ошибок и трассировка",
     "shall": "Система SHALL защищаться от галлюцинаций (evidence + fidelity-gate) и вести трассировку (лог узлов + A2A-транскрипт + отчёт), как в доп. материале по обработке ошибок.",
     "product_paths": [
-      "src/openspec_archaeologist/llm.py"
+      "src/openspec_archaeologist/llm.py::with_retry"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/llm.py::with_retry:72"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.llm import with_retry"
@@ -366,6 +426,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/memory.py::KEEP_LAST:21",
+      "src/openspec_archaeologist/memory.py::SCRATCH_BUDGET:24"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.memory import KEEP_LAST, SCRATCH_BUDGET"
@@ -381,6 +445,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import subprocess"
@@ -397,6 +462,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "import json, pathlib"
@@ -412,6 +478,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "print('закрыто: retry + fidelity-gate + координация + тримминг + транскрипт')"
@@ -429,6 +496,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import openspec_archaeologist as oa"
@@ -444,6 +512,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "# В продукте:  pip install -e .   (весь стек зафиксирован в pyproject.toml)"
@@ -460,6 +529,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/llm.py::structured:123"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from pydantic import BaseModel, Field"
@@ -476,6 +548,11 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/config.py::Settings:29",
+      "src/openspec_archaeologist/config.py::Settings.from_env",
+      "src/openspec_archaeologist/llm.py::available_providers:34"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.config import Settings"
@@ -491,6 +568,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/state.py::ArchaeologistState:17",
+      "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from langchain_core.messages import HumanMessage, AIMessage"
@@ -502,10 +583,14 @@
     "requirement": "Структурированный вывод LLM",
     "shall": "Каждый шаг LLM SHALL возвращать валидированный pydantic-объект (без парсинга свободного текста), как в занятии 1.",
     "product_paths": [
-      "src/openspec_archaeologist/llm.py"
+      "src/openspec_archaeologist/llm.py::ask"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/llm.py::ask:113",
+      "src/openspec_archaeologist/llm.py::structured:123"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from pydantic import BaseModel, Field"
@@ -517,10 +602,13 @@
     "requirement": "Структурированный вывод LLM",
     "shall": "Каждый шаг LLM SHALL возвращать валидированный pydantic-объект (без парсинга свободного текста), как в занятии 1.",
     "product_paths": [
-      "src/openspec_archaeologist/llm.py"
+      "src/openspec_archaeologist/llm.py::structured"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/llm.py::structured:123"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from pydantic import BaseModel, Field"
@@ -533,10 +621,14 @@
     "shall": "Каждый шаг LLM SHALL возвращать валидированный pydantic-объект (без парсинга свободного текста), как в занятии 1.",
     "product_paths": [
       "src/openspec_archaeologist/models.py",
-      "src/openspec_archaeologist/llm.py"
+      "src/openspec_archaeologist/llm.py::structured"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/llm.py::structured:123",
+      "src/openspec_archaeologist/models.py::DomainCandidate:46"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import models"
@@ -553,6 +645,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import llm, models"
@@ -568,6 +661,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/graph.py::build_graph:19"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.graph import build_graph"
@@ -583,6 +679,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "import importlib.metadata as md"
@@ -598,6 +695,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/graph.py::build_graph:19"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.graph import build_graph"
@@ -613,6 +713,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/state.py::ArchaeologistState:17",
+      "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from langchain_core.messages import HumanMessage, AIMessage"
@@ -628,6 +732,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.crew import analyst, curator, explorer, spec_author, validator"
@@ -639,10 +744,13 @@
     "requirement": "Оркестрация на LangGraph с паттернами MAS",
     "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
     "product_paths": [
-      "src/openspec_archaeologist/graph.py"
+      "src/openspec_archaeologist/graph.py::build_graph"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/graph.py::build_graph:19"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.graph import build_graph"
@@ -659,10 +767,11 @@
     "product_api": [
       "add_edge(START",
       "...)",
-      "add_edge(",
+      "add_edge(...",
       "END)"
     ],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "from langgraph.graph import START, END"
@@ -681,6 +790,9 @@
       "add_conditional_edges"
     ],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/graph.py::build_graph:19"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.graph import build_graph"
@@ -698,6 +810,10 @@
       "DomainMap"
     ],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/models.py::DomainMap:56",
+      "src/openspec_archaeologist/models.py::DomainCandidate:46"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.models import DomainMap, DomainCandidate"
@@ -709,10 +825,15 @@
     "requirement": "Оркестрация на LangGraph с паттернами MAS",
     "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
     "product_paths": [
-      "src/openspec_archaeologist/crew/router.py"
+      "src/openspec_archaeologist/crew/router.py::route"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/crew/router.py::route:13",
+      "src/openspec_archaeologist/models.py::DomainMap:56",
+      "src/openspec_archaeologist/models.py::DomainCandidate:46"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.crew import router"
@@ -729,6 +850,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/llm.py::structured:123"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from pydantic import BaseModel, Field"
@@ -740,10 +864,14 @@
     "requirement": "Оркестрация на LangGraph с паттернами MAS",
     "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
     "product_paths": [
-      "src/openspec_archaeologist/crew/router.py"
+      "src/openspec_archaeologist/crew/router.py::reflect"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/crew/router.py::reflect:21",
+      "src/openspec_archaeologist/models.py::Critique:124"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.crew import router"
@@ -757,6 +885,7 @@
     "product_paths": [],
     "product_api": [],
     "product_ok": null,
+    "symbols": [],
     "reuse": "concept",
     "demo_uses_pkg": true,
     "demo_api": "import pathlib, openspec_archaeologist as oa"
@@ -770,6 +899,7 @@
     "product_paths": [],
     "product_api": [],
     "product_ok": null,
+    "symbols": [],
     "reuse": "concept",
     "demo_uses_pkg": true,
     "demo_api": "import pathlib, openspec_archaeologist as oa"
@@ -785,6 +915,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/models.py::Critique:124",
+      "src/openspec_archaeologist/models.py::CritiqueIssue:113"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.models import Critique, CritiqueIssue"
@@ -802,6 +936,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/graph.py::build_graph:19"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.graph import build_graph"
@@ -819,6 +956,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "covered = ['Структурированный вывод LLM',"
@@ -835,6 +973,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import openspec_archaeologist as oa"
@@ -850,6 +989,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "import importlib.metadata as md"
@@ -861,10 +1001,14 @@
     "requirement": "Долгосрочная память персон",
     "shall": "Система SHALL хранить долгосрочную память в файловом сторе (`memory/`), переносимом между сессиями (занятие 3).",
     "product_paths": [
-      "src/openspec_archaeologist/memory.py"
+      "src/openspec_archaeologist/memory.py::save_observation"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/memory.py::save_observation:81",
+      "src/openspec_archaeologist/memory.py::load_observations:99"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import tempfile"
@@ -876,10 +1020,14 @@
     "requirement": "Состояние и краткосрочная память",
     "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
     "product_paths": [
-      "src/openspec_archaeologist/memory.py"
+      "src/openspec_archaeologist/memory.py::rolling_summary"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/memory.py::rolling_summary:55",
+      "src/openspec_archaeologist/memory.py::approx_tokens:42"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.memory import approx_tokens, rolling_summary"
@@ -896,6 +1044,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/state.py::ArchaeologistState:17",
+      "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.state import ArchaeologistState"
@@ -907,10 +1059,13 @@
     "requirement": "Состояние и краткосрочная память",
     "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
     "product_paths": [
-      "src/openspec_archaeologist/memory.py"
+      "src/openspec_archaeologist/memory.py::trim_messages"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/memory.py::trim_messages:37"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from langchain_core.messages import HumanMessage"
@@ -922,10 +1077,14 @@
     "requirement": "Состояние и краткосрочная память",
     "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
     "product_paths": [
-      "src/openspec_archaeologist/memory.py"
+      "src/openspec_archaeologist/memory.py::trim_by_tokens"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/memory.py::trim_by_tokens:47",
+      "src/openspec_archaeologist/memory.py::approx_tokens:42"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.memory import approx_tokens, trim_by_tokens"
@@ -937,10 +1096,13 @@
     "requirement": "Состояние и краткосрочная память",
     "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
     "product_paths": [
-      "src/openspec_archaeologist/memory.py"
+      "src/openspec_archaeologist/memory.py::rolling_summary"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/memory.py::rolling_summary:55"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.memory import rolling_summary"
@@ -952,10 +1114,13 @@
     "requirement": "Состояние и краткосрочная память",
     "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
     "product_paths": [
-      "src/openspec_archaeologist/memory.py"
+      "src/openspec_archaeologist/memory.py::trim_log"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/memory.py::trim_log:32"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.memory import trim_log"
@@ -967,10 +1132,14 @@
     "requirement": "Долгосрочная память персон",
     "shall": "Система SHALL хранить долгосрочную память в файловом сторе (`memory/`), переносимом между сессиями (занятие 3).",
     "product_paths": [
-      "src/openspec_archaeologist/memory.py"
+      "src/openspec_archaeologist/memory.py::save_observation"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/memory.py::save_observation:81",
+      "src/openspec_archaeologist/memory.py::load_observations:99"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import tempfile"
@@ -987,6 +1156,11 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/memory.py::MEMORY_DIR:27",
+      "src/openspec_archaeologist/state.py::ArchaeologistState:17",
+      "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.memory import MEMORY_DIR"
@@ -1002,6 +1176,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/crew/explorer.py::explore:30"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import pathlib"
@@ -1017,6 +1194,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/state.py::ArchaeologistState:17",
+      "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.state import ArchaeologistState"
@@ -1028,10 +1209,13 @@
     "requirement": "Состояние и краткосрочная память",
     "shall": "Система SHALL хранить состояние в графе и SHALL управлять краткосрочной памятью через обрезку/суммаризацию истории (занятие 3).",
     "product_paths": [
-      "src/openspec_archaeologist/graph.py"
+      "src/openspec_archaeologist/graph.py::build_graph"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/graph.py::build_graph:19"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.graph import build_graph"
@@ -1047,6 +1231,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/state.py::ArchaeologistState:17",
+      "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.state import ArchaeologistState"
@@ -1063,6 +1251,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import memory as M"
@@ -1078,6 +1267,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/memory.py::MEMORY_DIR:27",
+      "src/openspec_archaeologist/memory.py::MEMORY_DIR.resolve"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.memory import MEMORY_DIR"
@@ -1094,6 +1287,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import a2a"
@@ -1109,6 +1303,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "import importlib.metadata as md"
@@ -1124,6 +1319,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/crew/router.py::route:13"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import types"
@@ -1135,10 +1333,14 @@
     "requirement": "Оркестрация на LangGraph с паттернами MAS",
     "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
     "product_paths": [
-      "src/openspec_archaeologist/crew/router.py"
+      "src/openspec_archaeologist/crew/router.py::route"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/crew/router.py::route:13",
+      "src/openspec_archaeologist/graph.py::build_graph:19"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.graph import build_graph"
@@ -1154,6 +1356,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/a2a.py::A2ATask:45"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.a2a import A2ATask"
@@ -1169,6 +1374,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/state.py::ArchaeologistState:17",
+      "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.state import ArchaeologistState"
@@ -1185,6 +1394,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/crew/router.py::reflect:21"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import types"
@@ -1200,6 +1412,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/graph.py::build_graph:19"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.graph import build_graph"
@@ -1216,6 +1431,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:16"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.crew import spec_author, validator"
@@ -1231,6 +1449,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import subprocess"
@@ -1246,6 +1465,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/crew/explorer.py::explore:30"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import pathlib, openspec_archaeologist"
@@ -1261,6 +1483,7 @@
       "src/openspec_archaeologist/crew/validator.py (критик)"
     ],
     "product_ok": null,
+    "symbols": [],
     "reuse": "concept",
     "demo_uses_pkg": true,
     "demo_api": "import subprocess"
@@ -1272,10 +1495,13 @@
     "requirement": "Оркестрация на LangGraph с паттернами MAS",
     "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
     "product_paths": [
-      "src/openspec_archaeologist/crew/router.py"
+      "src/openspec_archaeologist/crew/router.py::reflect"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/crew/router.py::reflect:21"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import types"
@@ -1291,6 +1517,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import subprocess"
@@ -1306,6 +1533,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import pathlib, openspec_archaeologist"
@@ -1317,10 +1545,14 @@
     "requirement": "Протокол межагентного взаимодействия",
     "shall": "Два или более агента SHALL взаимодействовать по протоколу (A2A) с явным жизненным циклом задачи (занятие 4).",
     "product_paths": [
-      "src/openspec_archaeologist/a2a.py"
+      "src/openspec_archaeologist/a2a.py::A2ATask.transcript"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/a2a.py::A2ATask.transcript",
+      "src/openspec_archaeologist/a2a.py::A2ATask:45"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.a2a import A2ATask"
@@ -1332,10 +1564,13 @@
     "requirement": "Протокол межагентного взаимодействия",
     "shall": "Два или более агента SHALL взаимодействовать по протоколу (A2A) с явным жизненным циклом задачи (занятие 4).",
     "product_paths": [
-      "src/openspec_archaeologist/a2a.py"
+      "src/openspec_archaeologist/a2a.py::A2AMessage.performative"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/a2a.py::A2AMessage.performative"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import subprocess"
@@ -1351,6 +1586,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/a2a.py::A2ATask:45"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.a2a import A2ATask"
@@ -1366,6 +1604,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import subprocess"
@@ -1381,6 +1620,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import a2a"
@@ -1396,6 +1636,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/a2a.py::A2ATask:45"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.a2a import A2ATask"
@@ -1412,6 +1655,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import a2a"
@@ -1427,6 +1671,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import a2a"
@@ -1442,6 +1687,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "import importlib.metadata as md"
@@ -1453,10 +1699,16 @@
     "requirement": "Протокол межагентного взаимодействия",
     "shall": "Два или более агента SHALL взаимодействовать по протоколу (A2A) с явным жизненным циклом задачи (занятие 4).",
     "product_paths": [
-      "src/openspec_archaeologist/a2a.py"
+      "src/openspec_archaeologist/a2a.py::A2AMessage.performative"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/a2a.py::A2AMessage.performative",
+      "src/openspec_archaeologist/a2a.py::A2AMessage:22",
+      "src/openspec_archaeologist/a2a.py::A2AMessage.__dataclass_fields__",
+      "src/openspec_archaeologist/a2a.py::A2AMessage.__doc__"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.a2a import A2AMessage"
@@ -1472,6 +1724,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import subprocess"
@@ -1487,6 +1740,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/a2a.py::A2ATask:45"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.a2a import A2ATask"
@@ -1503,6 +1759,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import tools"
@@ -1518,6 +1775,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:16"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.crew import spec_author"
@@ -1533,6 +1793,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import subprocess"
@@ -1548,6 +1809,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import tools"
@@ -1563,6 +1825,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import subprocess"
@@ -1579,6 +1842,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/a2a.py::A2ATask:45",
+      "src/openspec_archaeologist/crew/validator.py::SYSTEM:18"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.crew import validator"
@@ -1594,6 +1861,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import pathlib, openspec_archaeologist"
@@ -1609,6 +1877,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import tools"
@@ -1624,6 +1893,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "import importlib.metadata as md"
@@ -1639,6 +1909,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/tools.py::analyze_repo:43"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import tools"
@@ -1654,6 +1927,11 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/llm.py::available_providers:34",
+      "src/openspec_archaeologist/llm.py::active_provider:29",
+      "src/openspec_archaeologist/llm.py::structured:123"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import llm"
@@ -1669,6 +1947,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import pathlib, openspec_archaeologist, re"
@@ -1684,6 +1963,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/crew/explorer.py::explore:30"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import pathlib, openspec_archaeologist"
@@ -1699,6 +1981,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import subprocess"
@@ -1714,6 +1997,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import tools"
@@ -1729,6 +2013,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/models.py::RepoAnalysis:18",
+      "src/openspec_archaeologist/models.py::RepoAnalysis.model_fields"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.models import RepoAnalysis"
@@ -1744,6 +2032,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import tools"
@@ -1759,6 +2048,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import tools"
@@ -1774,6 +2064,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:16"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.crew import spec_author"
@@ -1785,10 +2078,13 @@
     "requirement": "Инструменты и RAG в одном вызове",
     "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
     "product_paths": [
-      "src/openspec_archaeologist/tools.py"
+      "src/openspec_archaeologist/tools.py::CodeIndex.search"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/tools.py::CodeIndex.search"
+    ],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "import numpy as np"
@@ -1800,10 +2096,13 @@
     "requirement": "Инструменты и RAG в одном вызове",
     "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
     "product_paths": [
-      "src/openspec_archaeologist/tools.py"
+      "src/openspec_archaeologist/tools.py::CodeIndex"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/tools.py::CodeIndex:122"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import pathlib, openspec_archaeologist"
@@ -1819,6 +2118,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "import subprocess"
@@ -1834,6 +2134,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import pathlib, openspec_archaeologist"
@@ -1845,10 +2146,13 @@
     "requirement": "Инструменты и RAG в одном вызове",
     "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
     "product_paths": [
-      "src/openspec_archaeologist/tools.py"
+      "src/openspec_archaeologist/tools.py::CodeIndex"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/tools.py::CodeIndex:122"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import pathlib, openspec_archaeologist"
@@ -1865,6 +2169,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/tools.py::CodeIndex:122",
+      "src/openspec_archaeologist/tools.py::CodeIndex.__name__"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import tools"
@@ -1880,6 +2188,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "import pathlib"
@@ -1895,6 +2204,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import tools"
@@ -1910,6 +2220,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "import numpy, importlib.metadata as md"
@@ -1921,10 +2232,13 @@
     "requirement": "Матрица соответствия разделам",
     "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
     "product_paths": [
-      "src/openspec_archaeologist/crew/router.py"
+      "src/openspec_archaeologist/crew/router.py::reflect"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/crew/router.py::reflect:21"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import subprocess"
@@ -1936,10 +2250,13 @@
     "requirement": "Матрица соответствия разделам",
     "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
     "product_paths": [
-      "src/openspec_archaeologist/tools.py"
+      "src/openspec_archaeologist/tools.py::CodeIndex"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/tools.py::CodeIndex:122"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import subprocess, pathlib, openspec_archaeologist"
@@ -1955,6 +2272,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import mcp_server"
@@ -1970,6 +2288,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "import importlib.metadata as md"
@@ -1985,6 +2304,11 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/mcp_server.py::mcp:19",
+      "src/openspec_archaeologist/mcp_server.py::mcp.list_tools",
+      "src/openspec_archaeologist/mcp_server.py::mcp.name"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import asyncio"
@@ -2000,6 +2324,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "from importlib import metadata"
@@ -2011,10 +2336,13 @@
     "requirement": "Матрица соответствия разделам",
     "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
     "product_paths": [
-      "src/openspec_archaeologist/tools.py"
+      "src/openspec_archaeologist/tools.py::analyze_repo"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/tools.py::analyze_repo:43"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import pathlib, openspec_archaeologist"
@@ -2026,10 +2354,13 @@
     "requirement": "Матрица соответствия разделам",
     "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
     "product_paths": [
-      "src/openspec_archaeologist/tools.py"
+      "src/openspec_archaeologist/tools.py::list_tree"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/tools.py::list_tree:106"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import pathlib, openspec_archaeologist"
@@ -2045,6 +2376,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "import subprocess"
@@ -2060,6 +2392,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "import pathlib"
@@ -2075,6 +2408,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/mcp_server.py::mcp:19",
+      "src/openspec_archaeologist/mcp_server.py::mcp.call_tool"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import asyncio, pathlib, openspec_archaeologist"
@@ -2090,6 +2427,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import pathlib"
@@ -2105,6 +2443,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/mcp_server.py::mcp:19",
+      "src/openspec_archaeologist/mcp_server.py::mcp.call_tool"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import asyncio, pathlib, openspec_archaeologist"
@@ -2120,6 +2462,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/mcp_server.py::mcp:19",
+      "src/openspec_archaeologist/mcp_server.py::mcp.list_tools"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import asyncio"
@@ -2135,6 +2481,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import mcp_server"
@@ -2150,6 +2497,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/mcp_server.py::mcp:19",
+      "src/openspec_archaeologist/mcp_server.py::mcp.list_tools"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import asyncio, json"
@@ -2165,6 +2516,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import metrics"
@@ -2180,6 +2532,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "import importlib.metadata as md"
@@ -2191,10 +2544,14 @@
     "requirement": "Метрика эффективности",
     "shall": "Система SHALL измерять и отчитываться минимум об одной метрике эффективности — токенах и/или стоимости вызова (занятие 7).",
     "product_paths": [
-      "src/openspec_archaeologist/metrics.py"
+      "src/openspec_archaeologist/metrics.py::count_tokens"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/metrics.py::count_tokens:48",
+      "src/openspec_archaeologist/memory.py::approx_tokens:42"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.metrics import count_tokens"
@@ -2206,10 +2563,14 @@
     "requirement": "Метрика эффективности",
     "shall": "Система SHALL измерять и отчитываться минимум об одной метрике эффективности — токенах и/или стоимости вызова (занятие 7).",
     "product_paths": [
-      "src/openspec_archaeologist/metrics.py"
+      "src/openspec_archaeologist/metrics.py::TokenMeter.record"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/metrics.py::TokenMeter.record",
+      "src/openspec_archaeologist/metrics.py::TokenMeter:79"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "class R:"
@@ -2221,10 +2582,14 @@
     "requirement": "Метрика эффективности",
     "shall": "Система SHALL измерять и отчитываться минимум об одной метрике эффективности — токенах и/или стоимости вызова (занятие 7).",
     "product_paths": [
-      "src/openspec_archaeologist/metrics.py"
+      "src/openspec_archaeologist/metrics.py::price_for"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/metrics.py::price_for:36",
+      "src/openspec_archaeologist/metrics.py::PRICES:27"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.metrics import PRICES, price_for"
@@ -2236,12 +2601,16 @@
     "requirement": "Метрика эффективности",
     "shall": "Система SHALL измерять и отчитываться минимум об одной метрике эффективности — токенах и/или стоимости вызова (занятие 7).",
     "product_paths": [
-      "src/openspec_archaeologist/llm.py"
+      "src/openspec_archaeologist/llm.py::ask"
     ],
     "product_api": [
       "metrics.METER"
     ],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/llm.py::ask:113",
+      "src/openspec_archaeologist/metrics.py::METER:129"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import llm, metrics"
@@ -2253,10 +2622,13 @@
     "requirement": "Метрика эффективности",
     "shall": "Система SHALL измерять и отчитываться минимум об одной метрике эффективности — токенах и/или стоимости вызова (занятие 7).",
     "product_paths": [
-      "src/openspec_archaeologist/metrics.py"
+      "src/openspec_archaeologist/metrics.py::TokenMeter"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/metrics.py::TokenMeter:79"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.metrics import TokenMeter"
@@ -2268,10 +2640,15 @@
     "requirement": "Метрика эффективности",
     "shall": "Система SHALL измерять и отчитываться минимум об одной метрике эффективности — токенах и/или стоимости вызова (занятие 7).",
     "product_paths": [
-      "src/openspec_archaeologist/metrics.py"
+      "src/openspec_archaeologist/metrics.py::TokenMeter.snapshot"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/metrics.py::TokenMeter.snapshot",
+      "src/openspec_archaeologist/llm.py::ask:113",
+      "src/openspec_archaeologist/metrics.py::METER:129"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import llm, metrics"
@@ -2288,6 +2665,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import subprocess"
@@ -2299,10 +2677,13 @@
     "requirement": "Метрика качества",
     "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
     "product_paths": [
-      "src/openspec_archaeologist/metrics.py"
+      "src/openspec_archaeologist/metrics.py::reward_simulation"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/metrics.py::reward_simulation:148"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.metrics import reward_simulation"
@@ -2314,10 +2695,13 @@
     "requirement": "Метрика качества",
     "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
     "product_paths": [
-      "src/openspec_archaeologist/metrics.py"
+      "src/openspec_archaeologist/metrics.py::llm_judge_reward"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/metrics.py::llm_judge_reward:168"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import metrics as M"
@@ -2329,10 +2713,15 @@
     "requirement": "Метрика качества",
     "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
     "product_paths": [
-      "src/openspec_archaeologist/metrics.py"
+      "src/openspec_archaeologist/metrics.py::reward_simulation/llm_judge_reward"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/metrics.py::reward_simulation/llm_judge_reward",
+      "src/openspec_archaeologist/metrics.py::reward_simulation:148",
+      "src/openspec_archaeologist/metrics.py::llm_judge_reward:168"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import inspect"
@@ -2344,10 +2733,14 @@
     "requirement": "Метрика качества",
     "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
     "product_paths": [
-      "src/openspec_archaeologist/metrics.py"
+      "src/openspec_archaeologist/metrics.py::error_rate"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/metrics.py::error_rate:139",
+      "src/openspec_archaeologist/llm.py::ask:113"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import llm"
@@ -2359,10 +2752,15 @@
     "requirement": "Метрика качества",
     "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
     "product_paths": [
-      "src/openspec_archaeologist/metrics.py"
+      "src/openspec_archaeologist/metrics.py::success_rate/error_rate"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/metrics.py::success_rate/error_rate",
+      "src/openspec_archaeologist/metrics.py::success_rate:134",
+      "src/openspec_archaeologist/metrics.py::error_rate:139"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.metrics import success_rate, error_rate"
@@ -2374,10 +2772,13 @@
     "requirement": "Метрика качества",
     "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
     "product_paths": [
-      "src/openspec_archaeologist/metrics.py"
+      "src/openspec_archaeologist/metrics.py::sbs_judge"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/metrics.py::sbs_judge:180"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import metrics as M"
@@ -2389,10 +2790,13 @@
     "requirement": "Метрика качества",
     "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
     "product_paths": [
-      "src/openspec_archaeologist/metrics.py"
+      "src/openspec_archaeologist/metrics.py::sbs_judge"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/metrics.py::sbs_judge:180"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import metrics as M"
@@ -2404,10 +2808,13 @@
     "requirement": "Метрика качества",
     "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
     "product_paths": [
-      "src/openspec_archaeologist/metrics.py"
+      "src/openspec_archaeologist/metrics.py::win_rate"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/metrics.py::win_rate:192"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.metrics import win_rate"
@@ -2423,6 +2830,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/metrics.py::win_rate:192"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import json"
@@ -2436,6 +2846,7 @@
     "product_paths": [],
     "product_api": [],
     "product_ok": null,
+    "symbols": [],
     "reuse": "concept",
     "demo_uses_pkg": false,
     "demo_api": "import subprocess"
@@ -2447,10 +2858,15 @@
     "requirement": "Метрика качества",
     "shall": "Система SHALL измерять и отчитываться минимум об одной метрике качества — fidelity/coverage или precision/recall относительно ground truth (занятие 7).",
     "product_paths": [
-      "src/openspec_archaeologist/metrics.py"
+      "src/openspec_archaeologist/metrics.py::sbs_judge/win_rate"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/metrics.py::sbs_judge/win_rate",
+      "src/openspec_archaeologist/metrics.py::sbs_judge:180",
+      "src/openspec_archaeologist/metrics.py::win_rate:192"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import inspect"
@@ -2466,6 +2882,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "import json, pathlib"
@@ -2481,6 +2898,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import metrics as M"
@@ -2492,10 +2910,15 @@
     "requirement": "Метрика эффективности",
     "shall": "Система SHALL измерять и отчитываться минимум об одной метрике эффективности — токенах и/или стоимости вызова (занятие 7).",
     "product_paths": [
-      "src/openspec_archaeologist/metrics.py"
+      "src/openspec_archaeologist/metrics.py::TokenMeter.snapshot"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/metrics.py::TokenMeter.snapshot",
+      "src/openspec_archaeologist/metrics.py::METER:129",
+      "src/openspec_archaeologist/metrics.py::json"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import json, pathlib"
@@ -2511,6 +2934,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "print('закрыто: эффективность + качество; артефакт: eval/runs/z7-demo/metrics.json')"
@@ -2527,6 +2951,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "print('требования закрыты: Метрика эффективности, Метрика качества')"
@@ -2542,6 +2967,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import graph"
@@ -2557,6 +2983,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "import importlib.metadata as md"
@@ -2572,6 +2999,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/graph.py::build_graph:19"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import graph"
@@ -2583,10 +3013,14 @@
     "requirement": "Воспроизводимость ноутбуков курса",
     "shall": "Ноутбуки курса SHALL быть адаптированы и прогнаны до рабочих выводов (без `google.colab`-зависимостей).",
     "product_paths": [
-      "src/openspec_archaeologist/config.py"
+      "src/openspec_archaeologist/config.py::Settings"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/config.py::Settings:29",
+      "src/openspec_archaeologist/config.py::Settings.from_env"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.config import Settings"
@@ -2602,6 +3036,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/metrics.py::METER:129"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import metrics"
@@ -2617,6 +3054,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/llm.py::PROVIDERS:26",
+      "src/openspec_archaeologist/llm.py::active_provider:29"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import llm"
@@ -2632,6 +3073,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import a2a"
@@ -2643,10 +3085,13 @@
     "requirement": "Инструменты и RAG в одном вызове",
     "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
     "product_paths": [
-      "src/openspec_archaeologist/tools.py"
+      "src/openspec_archaeologist/tools.py::CodeIndex"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/tools.py::CodeIndex:122"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import pathlib, openspec_archaeologist"
@@ -2658,10 +3103,14 @@
     "requirement": "Инструменты и RAG в одном вызове",
     "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
     "product_paths": [
-      "src/openspec_archaeologist/tools.py"
+      "src/openspec_archaeologist/tools.py::CodeIndex.build"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/tools.py::CodeIndex.build",
+      "src/openspec_archaeologist/tools.py::CodeIndex:122"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import pathlib, openspec_archaeologist"
@@ -2673,10 +3122,13 @@
     "requirement": "Инструменты и RAG в одном вызове",
     "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
     "product_paths": [
-      "src/openspec_archaeologist/tools.py"
+      "src/openspec_archaeologist/tools.py::CodeIndex"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/tools.py::CodeIndex:122"
+    ],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "print('store:', type(idx).__name__, '| чанков:', len(idx.chunks))"
@@ -2688,10 +3140,13 @@
     "requirement": "Инструменты и RAG в одном вызове",
     "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
     "product_paths": [
-      "src/openspec_archaeologist/tools.py"
+      "src/openspec_archaeologist/tools.py::CodeIndex.search"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/tools.py::CodeIndex.search"
+    ],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "rs = idx.search('токены и стоимость вызова', k=3)"
@@ -2705,6 +3160,7 @@
     "product_paths": [],
     "product_api": [],
     "product_ok": null,
+    "symbols": [],
     "reuse": "concept",
     "demo_uses_pkg": false,
     "demo_api": "import subprocess"
@@ -2720,6 +3176,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import tools"
@@ -2735,6 +3192,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import models"
@@ -2750,6 +3208,10 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/state.py::ArchaeologistState:17",
+      "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.state import ArchaeologistState"
@@ -2765,6 +3227,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import pkgutil"
@@ -2776,10 +3239,13 @@
     "requirement": "Оркестрация на LangGraph с паттернами MAS",
     "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
     "product_paths": [
-      "src/openspec_archaeologist/graph.py"
+      "src/openspec_archaeologist/graph.py::build_graph"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/graph.py::build_graph:19"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import graph"
@@ -2791,10 +3257,13 @@
     "requirement": "Инструменты и RAG в одном вызове",
     "shall": "Не менее одного вызова LLM SHALL использовать два и более инструмента, включая RAG-поиск по коду (занятие 5).",
     "product_paths": [
-      "src/openspec_archaeologist/tools.py"
+      "src/openspec_archaeologist/tools.py::CodeIndex.search"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/tools.py::CodeIndex.search"
+    ],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "rs = idx.search('память агента и тримминг сообщений', k=2)"
@@ -2810,6 +3279,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.crew import explorer"
@@ -2825,6 +3295,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import pkgutil"
@@ -2840,6 +3311,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/graph.py::build_graph:19"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import graph"
@@ -2855,6 +3329,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "import json, pathlib"
@@ -2871,6 +3346,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/tools.py::analyze_repo:43"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import inspect"
@@ -2886,6 +3364,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.crew import router"
@@ -2901,6 +3380,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/graph.py::build_graph:19"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import graph"
@@ -2916,6 +3398,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist.crew import validator"
@@ -2927,10 +3410,13 @@
     "requirement": "Оркестрация на LangGraph с паттернами MAS",
     "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
     "product_paths": [
-      "src/openspec_archaeologist/graph.py"
+      "src/openspec_archaeologist/graph.py::build_graph"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/graph.py::build_graph:19"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import graph"
@@ -2942,10 +3428,13 @@
     "requirement": "Оркестрация на LangGraph с паттернами MAS",
     "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
     "product_paths": [
-      "src/openspec_archaeologist/graph.py"
+      "src/openspec_archaeologist/graph.py::build_graph"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/graph.py::build_graph:19"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import graph"
@@ -2957,10 +3446,13 @@
     "requirement": "Оркестрация на LangGraph с паттернами MAS",
     "shall": "Система SHALL быть реализована как граф LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector (занятие 2).",
     "product_paths": [
-      "src/openspec_archaeologist/cli.py"
+      "src/openspec_archaeologist/cli.py::run"
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/cli.py::run"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import inspect"
@@ -2976,6 +3468,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "import pathlib"
@@ -2992,6 +3485,9 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [
+      "src/openspec_archaeologist/metrics.py::METER:129"
+    ],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "from openspec_archaeologist import metrics"
@@ -3007,6 +3503,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
     "demo_api": "import pkgutil, openspec_archaeologist as oa"
@@ -3022,6 +3519,7 @@
     ],
     "product_api": [],
     "product_ok": true,
+    "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
     "demo_api": "print('курс пройден: З1–З8 + доп; продукт готов к сдаче')"
