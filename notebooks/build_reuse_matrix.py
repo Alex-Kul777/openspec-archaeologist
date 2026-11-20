@@ -16,6 +16,7 @@ from __future__ import annotations
 import glob as globmod
 import json
 import re
+import ast
 import pathlib
 import sys
 
@@ -25,6 +26,8 @@ SRC_PKG = ROOT / "src" / "openspec_archaeologist"
 
 HEAD_RE = re.compile(r"^###\s+(.+?)_adopted\s*$", re.M)
 REQ_RE = re.compile(r"course-alignment\s*→\s*(.+?)(?:\s*—|$)", re.M)
+WHAT_RE = re.compile(r"\*\*Что это\.\*\*\s*(.+?)(?:\n\n|\n\*\*|$)", re.S)
+WHY_RE = re.compile(r"\*\*Зачем в продукте\.\*\*\s*(.+?)(?:\n\n|\n\*\*|$)", re.S)
 SHALL_RE = re.compile(r"«(.+?)»", re.S)
 PATHY = re.compile(r".+\.(py|md|toml|yaml|yml|json|csv|cfg|ini|txt)$", re.I)
 PKG_ATTR = re.compile(r"openspec_archaeologist\.([\w.]+)")
@@ -54,6 +57,56 @@ def build_index():
 
 
 MODULES, SYMS = build_index()
+
+NOTEBOOK_ORDER = [
+    "З1", "З2", "З3", "З4доп", "З4", "З5доп", "З5", "З6", "З7", "З8",
+    "Доп Мультимодальность", "Доп GigaChat", "Доп Обработка ошибок",
+]
+
+
+def notebook_rank(name: str) -> int:
+    for i, key in enumerate(NOTEBOOK_ORDER):
+        if name.startswith(key):
+            return i
+    return len(NOTEBOOK_ORDER)
+
+
+def symbol_doc(p: pathlib.Path, sym: str):
+    """First line of the docstring (or source) of the product symbol, if any."""
+    try:
+        tree = ast.parse(p.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    node = None
+    body = tree.body
+    for part in sym.split("."):
+        found = None
+        for n in body:
+            if getattr(n, "name", None) == part:
+                found = n
+                break
+            if isinstance(n, ast.Assign):
+                if any(isinstance(t, ast.Name) and t.id == part for t in n.targets):
+                    found = n
+                    break
+            if isinstance(n, ast.AnnAssign) and isinstance(n.target, ast.Name) and n.target.id == part:
+                found = n
+                break
+        if found is None:
+            return None
+        node, body = found, getattr(found, "body", [])
+    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+        doc = ast.get_docstring(node)
+        if doc:
+            return doc.strip().splitlines()[0]
+    if isinstance(node, (ast.Assign, ast.AnnAssign)):
+        return ast.unparse(node)[:90]
+    return None
+
+
+def _clip(t: str, n: int = 110) -> str:
+    t = re.sub(r"\s+", " ", (t or "")).strip()
+    return t if len(t) <= n else t[: n - 1].rstrip() + "…"
 
 
 def _split_module(dotted: str):
@@ -102,6 +155,10 @@ def parse_block(md: str):
     tail = md.split("OpenSpec", 1)[-1]
     s = SHALL_RE.search(tail)
     shall = re.sub(r"\s+", " ", s.group(1)).strip() if s else ""
+    mw = WHAT_RE.search(md)
+    what = _clip(mw.group(1)) if mw else ""
+    my = WHY_RE.search(md)
+    why = _clip(my.group(1)) if my else ""
     code_line = next((ln for ln in md.splitlines() if "Код в продукте" in ln), "")
     raw: list[str] = []
     for span in re.findall(r"`([^`]+)`", code_line):
@@ -109,7 +166,7 @@ def parse_block(md: str):
             tok = tok.strip().strip("`").strip()
             if tok:
                 raw.append(tok)
-    return section, req, shall, raw
+    return section, req, shall, raw, what, why
 
 
 def classify(tokens: list[str]):
@@ -169,38 +226,48 @@ def block_symbols(tokens: list[str], api: list[str], code: str):
     refs: list[str] = [t for t in tokens if "::" in t]      # explicit file::symbol
     refs += list(api)                                        # metrics.METER, DomainMap...
     refs += code_refs(code)
-    out, seen = [], set()
+    out, seen, docs = [], set(), []
     for r in refs:
         p, sym, line = resolve_symbol(r)
         if not sym or sym in seen or p is None or sym.startswith("__"):
             continue
         seen.add(sym)
         out.append(fmt(p, sym, line))
-    return out
+        if not docs:
+            d = symbol_doc(p, sym)
+            if d:
+                docs.append(_clip(d))
+    return out, docs
 
 
 def main() -> int:
     import nbformat as nbf
 
     rows, missing = [], []
-    for nb_path in sorted(ADAPTED.glob("*.ipynb")):
+    ordered = sorted(ADAPTED.glob("*.ipynb"), key=lambda p: (notebook_rank(p.name), p.name))
+    for nb_path in ordered:
         nb = nbf.read(str(nb_path), as_version=4)
         cells = nb.cells
+        m_idx = 0
         for i, c in enumerate(cells):
             if c.cell_type != "markdown" or "_adopted" not in (c.source or ""):
                 continue
-            section, req, shall, tokens = parse_block(c.source)
+            m_idx += 1
+            section, req, shall, tokens, what, why = parse_block(c.source)
             paths, api = classify(tokens)
             nxt = cells[i + 1] if i + 1 < len(cells) else None
             code = "".join(nxt.source).strip() if (nxt and nxt.cell_type == "code") else ""
             ok = (all(path_ok(p) for p in paths) if paths else None)
             if paths and not ok:
                 missing.append((nb_path.name, section, [p for p in paths if not path_ok(p)]))
+            symbols, docs = block_symbols(tokens, api, code)
             rows.append({
+                "no": f"{notebook_rank(nb_path.name) + 1}.{m_idx}",
                 "notebook": nb_path.name, "cell": i, "section": section,
                 "requirement": req, "shall": shall, "product_paths": paths,
                 "product_api": api, "product_ok": ok,
-                "symbols": block_symbols(tokens, api, code),
+                "original_does": what, "product_does": (docs[0] if docs else why),
+                "symbols": symbols,
                 "reuse": "code" if paths else "concept",
                 "demo_uses_pkg": ("openspec_archaeologist" in code),
                 "demo_api": (code.splitlines()[0] if code else ""),
@@ -213,21 +280,23 @@ def main() -> int:
            "Авто-генерация: `notebooks/build_reuse_matrix.py` (источник — блоки `_adopted`). "
            f"Всего блоков: **{len(rows)}**; ноутбуков: **{len({r['notebook'] for r in rows})}**.",
            "",
-           "Столбцы: раздел · требование OpenSpec · файл(ы) продукта · **символ продукта (строка)** · "
-           "файл есть ✅ · демо импортирует пакет.", ""]
+           "Столбцы: **№** (ноутбук.раздел) · раздел (блок) · требование OpenSpec · "
+           "**что делает оригинал** (суть кода в ноутбуке) · **что делает в продукте** (docstring символа) · "
+           "символ продукта (строка) · файл есть ✅ · демо импортирует пакет.", ""]
     by_nb: dict[str, list] = {}
     for r in rows:
         by_nb.setdefault(r["notebook"], []).append(r)
     for nb, rs in by_nb.items():
-        out += [f"## {nb}", "",
-                "| Раздел (блок) | Требование OpenSpec | Код в продукте | Символ продукта (строка) | Файл есть | Демо |",
-                "|---|---|---|---|---|---|"]
+        out += [f"## {rs[0]['no'].split('.')[0]}. {nb}", "",
+                "| № | Раздел (блок) | Требование OpenSpec | Что делает оригинал | Что делает в продукте | Символ продукта (строка) | Файл есть | Демо |",
+                "|---|---|---|---|---|---|---|---|"]
         for r in rs:
-            pc = ", ".join(f"`{p}`" for p in r["product_paths"]) or "концепт (без прямого кода)"
-            sy = ", ".join(f"`{s}`" for s in r["symbols"]) or "—"
+            sy = ", ".join(f"`{s}`" for s in r["symbols"]) or ("концепт" if r["reuse"] == "concept" else "—")
             flag = "✅" if r["product_ok"] else ("—" if r["product_ok"] is None else "❌")
             demo = "✅" if r["demo_uses_pkg"] else "—"
-            out.append(f"| {r['section']} | {r['requirement']} | {pc} | {sy} | {flag} | {demo} |")
+            od = r["original_does"] or "—"
+            pd = r["product_does"] or "—"
+            out.append(f"| {r['no']} | {r['section']} | {r['requirement']} | {od} | {pd} | {sy} | {flag} | {demo} |")
         out.append("")
     (ROOT / "docs" / "course" / "reuse-matrix.md").write_text("\n".join(out) + "\n", encoding="utf-8")
 
