@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Adapt a course notebook for local execution and run it (phase 3).
 
-- Replaces the Google-Colab / getpass key bootstrap with a `.env` loader.
-- Neutralizes `!pip install` / `!apt` shell cells (deps are managed via our venv).
-- Executes the notebook with nbclient and writes an executed copy.
+Adaptation (surgical, preserves the rest of the setup cell):
+- `from google.colab import userdata` → removed;
+- `userdata.get("OPENAI_API_KEY")` / `OPENAI_API_KEY = getpass.getpass(...)`
+  → `os.environ.get("OPENAI_API_KEY")` (loaded from `.env`);
+- `!pip install` / `!apt` shell cells neutralized (deps managed via our venv);
+- a preamble cell makes `input()`/`getpass` non-interactive (headless run).
 
 Usage:
     python notebooks/adapt_and_run.py <input.ipynb> <output.ipynb> [--timeout 600]
@@ -18,19 +21,31 @@ from pathlib import Path
 import nbformat
 from nbclient import NotebookClient
 
-ENV_BLOCK = """# [adapted] локальный запуск: ключ из .env вместо google.colab / getpass
-import os
+PREAMBLE = """# [adapted] headless preamble: non-interactive input/getpass + .env
+import os, builtins
 try:
     from dotenv import load_dotenv
     load_dotenv()
 except Exception:
     pass
 os.environ.setdefault("OPENAI_BASE_URL", "https://litellm.standard-data.ru/v1")
-assert os.environ.get("OPENAI_API_KEY"), "Задайте OPENAI_API_KEY в .env (см. .env.example)"
-print("OPENAI_BASE_URL =", os.environ["OPENAI_BASE_URL"])
+def _nb_input(prompt=""):
+    return os.environ.get("NB_INPUT_DEFAULT", "yes")
+builtins.input = _nb_input
+_builtins_input = _nb_input
+try:
+    import getpass as _gp
+    _gp.getpass = lambda *a, **k: os.environ.get("NB_INPUT_DEFAULT", "")
+except Exception:
+    pass
+print("[adapted] OPENAI_BASE_URL =", os.environ["OPENAI_BASE_URL"], "| key set:", bool(os.environ.get("OPENAI_API_KEY")))
 """
 
+COLAB_RE = re.compile(r"^\s*from google\.colab import userdata\s*$", re.MULTILINE)
+USERDATA_RE = re.compile(r"userdata\.get\(\s*[\"']OPENAI_API_KEY[\"']\s*\)")
+KEYLINE_RE = re.compile(r"^\s*OPENAI_API_KEY\s*=\s*getpass\.getpass\([^\n]*\)\s*$", re.MULTILINE)
 PIP_RE = re.compile(r"^\s*!\s*(pip|apt|apt-get)\b.*$", re.MULTILINE)
+INPUT_RE = re.compile(r"(?<![\w.])input\s*\(")
 
 
 def adapt(nb) -> int:
@@ -39,12 +54,22 @@ def adapt(nb) -> int:
         if cell.get("cell_type") != "code":
             continue
         src = "".join(cell.get("source", []))
-        if "OPENAI_API_KEY" in src and ("userdata" in src or "getpass" in src):
-            cell["source"] = ENV_BLOCK
-            changed += 1
-            continue
+        orig = src
+        if ("google.colab" in src) or ("userdata" in src) or ("getpass" in src and "OPENAI_API_KEY" in src):
+            src = COLAB_RE.sub("# [adapted] google.colab removed", src)
+            src = USERDATA_RE.sub('os.environ.get("OPENAI_API_KEY", "")', src)
+            src = KEYLINE_RE.sub('OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", "")', src)
+            if "import os" not in src:
+                src = "import os\n" + src
+            if src != orig:
+                changed += 1
         if PIP_RE.search(src):
-            cell["source"] = PIP_RE.sub(lambda m: "# [adapted] skipped: " + m.group(0).strip(), src)
+            src = PIP_RE.sub(lambda m: "# [adapted] skipped: " + m.group(0).strip(), src)
+        if INPUT_RE.search(src):
+            src = INPUT_RE.sub("_nb_input(", src)
+        if src != orig:
+            cell["source"] = src
+    nb.cells.insert(0, nbformat.v4.new_code_cell(PREAMBLE))
     return changed
 
 
@@ -58,13 +83,16 @@ def main(argv: list[str]) -> int:
 
     nb = nbformat.read(args.src, as_version=4)
     n = adapt(nb)
-    print(f"[adapt] patched {n} colab/getpass cell(s); pip cells neutralized")
+    print(f"[adapt] patched {n} key cell(s); pip cells neutralized")
 
-    client = NotebookClient(nb, timeout=args.timeout, kernel_name="python3", resources={"metadata": {"path": args.cwd}})
+    client = NotebookClient(
+        nb, timeout=args.timeout, kernel_name="python3",
+        resources={"metadata": {"path": args.cwd}}, allow_errors=False,
+    )
     client.execute()
     Path(args.dst).parent.mkdir(parents=True, exist_ok=True)
     nbformat.write(nb, args.dst)
-    print(f"[run] executed → {args.dst}")
+    print(f"[run] executed -> {args.dst}")
     return 0
 
 
