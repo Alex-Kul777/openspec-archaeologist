@@ -10,6 +10,7 @@ from pathlib import Path
 
 import re
 
+from ..memory import load_observations, save_observation
 from ..models import Reconstruction, SpecDraft
 from ..state import ArchaeologistState
 
@@ -101,4 +102,15 @@ def curate(state: ArchaeologistState) -> dict:
 
     log = list(state.get("log", []))
     log.append(f"[Curator] записано: {out}")
-    return {"final_specs": recon, "log": log, "output_dir": str(out)}
+
+    # Long-term persona memory: keep a durable observation about this repo
+    # (course Занятие 3 «Управление долгосрочной памятью»); file store, no secrets.
+    repo_name = Path(state["repo_path"]).name
+    try:
+        memo = save_observation(repo_name, recon.summary[:300])
+        log.append(f"[Curator] долгосрочная память: {memo}")
+    except Exception as exc:  # memory is auxiliary — reconstruction stays the deliverable
+        log.append(f"[Curator] долгосрочная память пропущена: {exc}")
+
+    prior = load_observations(repo_name)
+    return {"final_specs": recon, "log": log, "output_dir": str(out), "scratch": (state.get("scratch", "") + ("\n" + prior if prior else ""))[:2000]}

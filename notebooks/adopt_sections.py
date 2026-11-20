@@ -369,6 +369,204 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
                      "for r in covered: print(' -', r)"),
         ],
     },
+    "З3": {
+        "Введение": [
+            ("md", "### Введение_adopted\n\n"
+                   "**Что это.** Вводная о памяти и состоянии в мультиагентных системах.\n\n"
+                   "**Зачем в продукте.** Задаёт два контура памяти крю: краткосрочный (каналы `messages`/`scratch` в состоянии графа) "
+                   "и долгосрочный (файловый стор `memory/`).\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/memory.py`, `state.py`"),
+            ("code", "import openspec_archaeologist as oa\n"
+                     "from openspec_archaeologist import memory as M\n"
+                     "print('память крю:', [f for f in ('trim_log', 'trim_messages', 'rolling_summary',\n"
+                     "                              'save_observation') if hasattr(M, f)])"),
+        ],
+        "Установка зависимостей": [
+            ("md", "### Установка зависимостей_adopted\n\n"
+                   "**Что это.** Установка зависимостей ноутбука.\n\n"
+                   "**Зачем в продукте.** Модуль памяти — часть пакета; ставится тем же `pip install -e .`.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Воспроизводимость ноутбуков курса`.\n\n"
+                   "- **Код в продукте:** `pyproject.toml`"),
+            ("code", "import importlib.metadata as md\n"
+                     "print('openspec-archaeologist', md.version('openspec-archaeologist'))"),
+        ],
+        "Понятия памяти и состояния в мультиагентных системах": [
+            ("md", "### Понятия памяти и состояния в мультиагентных системах_adopted\n\n"
+                   "**Что это.** Память — накопление информации о взаимодействиях; состояние — текущий снимок графа.\n\n"
+                   "**Зачем в продукте.** Разделены физически: память — каналы `messages`/`scratch`/`log`, состояние — `ArchaeologistState`.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Состояние и краткосрочная память`.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/state.py`, `memory.py`"),
+            ("code", "from openspec_archaeologist.state import ArchaeologistState\n"
+                     "a = ArchaeologistState.__annotations__\n"
+                     "print('messages :', a['messages'])\n"
+                     "print('scratch  :', a['scratch'])\n"
+                     "print('log      :', a['log'])"),
+        ],
+        "Для чего нужна память в MAS": [
+            ("md", "### Для чего нужна память в MAS_adopted\n\n"
+                   "**Что это.** Координация, планирование, персонализация, экономия контекста.\n\n"
+                   "**Зачем в продукте.** Долгосрочная память: наблюдения о разобранных репозиториях переживают сессию — "
+                   "следующий разбор того же репо начинается с накопленного опыта.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Долгосрочная память персон`.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/memory.py::save_observation` (узел Curator)"),
+            ("code", "import tempfile\n"
+                     "from openspec_archaeologist.memory import load_observations, save_observation\n"
+                     "with tempfile.TemporaryDirectory() as td:\n"
+                     "    save_observation('astra_elite', 'demo: 6 доменов, fidelity 0.83', memory_dir=td)\n"
+                     "    print('прочитано обратно:', load_observations('astra_elite', memory_dir=td))"),
+        ],
+        "Какой должна быть память в мультиагентных системах": [
+            ("md", "### Какой должна быть память в мультиагентных системах_adopted\n\n"
+                   "**Что это.** Требования к памяти: контекст, ограниченность, переносимость.\n\n"
+                   "**Зачем в продукте.** `scratch` ограничен бюджетом токенов — память не растёт бесконтрольно.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Состояние и краткосрочная память`.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/memory.py::rolling_summary`"),
+            ("code", "from openspec_archaeologist.memory import approx_tokens, rolling_summary\n"
+                     "s = ''\n"
+                     "for i in range(15):\n"
+                     "    s = rolling_summary(s, f'шаг {i}: ' + 'длинное наблюдение о репозитории ' * 8)\n"
+                     "print('строк в scratch:', len(s.splitlines()),\n"
+                     "      '| ~токенов:', approx_tokens(s), '(бюджет 600)')"),
+        ],
+        "Основные виды памяти": [
+            ("md", "### Основные виды памяти_adopted\n\n"
+                   "**Что это.** Краткосрочная (в пределах сессии/конtext) и долгосрочная (между сессиями).\n\n"
+                   "**Зачем в продукте.** Краткосрочная — `messages` c редьюсером `add_messages`; долгосрочная — файлы `memory/*.md`.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Состояние и краткосрочная память`, `course-alignment → Долгосрочная память персон`.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/state.py`, `memory.py`"),
+            ("code", "from openspec_archaeologist.memory import MEMORY_DIR\n"
+                     "from openspec_archaeologist.state import ArchaeologistState\n"
+                     "print('краткосрочная: messages =', ArchaeologistState.__annotations__['messages'])\n"
+                     "print('долгосрочная : стор    =', MEMORY_DIR)"),
+        ],
+        "Управление краткосрочной памятью": [
+            ("md", "### Управление краткосрочной памятью_adopted\n\n"
+                   "**Что это.** Обрезка/суммаризация истории сообщений.\n\n"
+                   "**Зачем в продукте.** Узел Validator держит `log` ограниченным (`trim_log`), а в промпты идёт `scratch`, не весь лог.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Состояние и краткосрочная память`.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/memory.py::trim_log` (узел Validator)"),
+            ("code", "from openspec_archaeologist.memory import trim_log\n"
+                     "log = [f'[шаг {i}] наблюдение' for i in range(30)]\n"
+                     "print('до:', len(log), '| после trim_log:', len(trim_log(log)))"),
+        ],
+        "Trimming messages": [
+            ("md", "### Trimming messages_adopted\n\n"
+                   "**Что это.** Обрезка истории диалога до последних N сообщений.\n\n"
+                   "**Зачем в продукте.** `trim_messages` — тот же приём для канала `messages` графа.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Состояние и краткосрочная память`.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/memory.py::trim_messages`"),
+            ("code", "from langchain_core.messages import HumanMessage\n"
+                     "from openspec_archaeologist.memory import trim_messages\n"
+                     "msgs = [HumanMessage(f'запрос {i}') for i in range(20)]\n"
+                     "kept = trim_messages(msgs, keep_last=5)\n"
+                     "print('до:', len(msgs), '| после:', len(kept), '| последнее:', kept[-1].content)"),
+        ],
+        "Trimming by tokens": [
+            ("md", "### Trimming by tokens_adopted\n\n"
+                   "**Что это.** Обрезка истории по бюджету токенов.\n\n"
+                   "**Зачем в продукте.** `trim_by_tokens` + дешёвая оценка `approx_tokens` (~4 символа/токен, без токенизатора) — "
+                   "тот же принцип держит `scratch` в бюджете.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Состояние и краткосрочная память`.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/memory.py::trim_by_tokens`"),
+            ("code", "from openspec_archaeologist.memory import approx_tokens, trim_by_tokens\n"
+                     "text = 'сигнал кода. ' * 500\n"
+                     "print('полный    ~', approx_tokens(text), 'токенов')\n"
+                     "print('обрезанный~', approx_tokens(trim_by_tokens(text, budget=50)), 'токенов')"),
+        ],
+        "Messages summarization": [
+            ("md", "### Messages summarization_adopted\n\n"
+                   "**Что это.** Свёртка истории в краткое резюме.\n\n"
+                   "**Зачем в продукте.** `rolling_summary` — детерминированная свёртка заметок узлов в `scratch` "
+                   "(без LLM — воспроизводимость, ADR-012).\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Состояние и краткосрочная память`.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/memory.py::rolling_summary` (узлы Explorer/Validator)"),
+            ("code", "from openspec_archaeologist.memory import rolling_summary\n"
+                     "scratch = rolling_summary('', 'Explorer: 120 файлов, языки: python, ts')\n"
+                     "scratch = rolling_summary(scratch, 'Validator: ok=True fidelity=0.83')\n"
+                     "print(scratch)"),
+        ],
+        "Управление долгосрочной памятью": [
+            ("md", "### Управление долгосрочной памятью_adopted\n\n"
+                   "**Что это.** Хранение опыта между сессиями (файл/БД).\n\n"
+                   "**Зачем в продукте.** Curator дописывает наблюдение в `memory/<repo>.md`; секретоподобные заметки отвергаются.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Долгосрочная память персон`.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/memory.py::save_observation` (узел Curator)"),
+            ("code", "import tempfile\n"
+                     "from openspec_archaeologist.memory import load_observations, save_observation\n"
+                     "with tempfile.TemporaryDirectory() as td:\n"
+                     "    save_observation('sdd-trainer', 'ground truth: 44 домена', memory_dir=td)\n"
+                     "    try:\n"
+                     "        save_observation('sdd-trainer', 'api_key = sk-...', memory_dir=td)\n"
+                     "    except ValueError as e:\n"
+                     "        print('отказ:', e)\n"
+                     "    print('в сторе:', load_observations('sdd-trainer', memory_dir=td))"),
+        ],
+        "Состояние в мультиагентных системах": [
+            ("md", "### Состояние в мультиагентных системах_adopted\n\n"
+                   "**Что это.** Общее состояние, разделяемое агентами.\n\n"
+                   "**Зачем в продукте.** `ArchaeologistState` — единственный источник правды для всей крю.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Состояние и краткосрочная память`.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/state.py`"),
+            ("code", "from openspec_archaeologist.state import ArchaeologistState\n"
+                     "print('каналы:', list(ArchaeologistState.__annotations__))"),
+        ],
+        "Особенности управления состоянием": [
+            ("md", "### Особенности управления состоянием_adopted\n\n"
+                   "**Что это.** Узлы возвращают частичные обновления, рантайм мержит каналы.\n\n"
+                   "**Зачем в продукте.** Каждый узел (например Explorer) возвращает только свои каналы — LangGraph сливает их в состояние.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Состояние и краткосрочная память`.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/explorer.py`"),
+            ("code", "import pathlib\n"
+                     "import openspec_archaeologist as oa\n"
+                     "from openspec_archaeologist.crew.explorer import explore\n"
+                     "upd = explore({'repo_path': str(pathlib.Path(oa.__file__).parent), 'log': []})\n"
+                     "print('частичный апдейт узла:', sorted(upd))\n"
+                     "print('scratch:', upd['scratch'][:120])"),
+        ],
+        "Виды состояний": [
+            ("md", "### Виды состояний_adopted\n\n"
+                   "**Что это.** Общее/приватное, краткосрочное/долгосрочное состояние.\n\n"
+                   "**Зачем в продукте.** Каналы состояния разделены по роли: рабочие данные, память, трассировка.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Состояние и краткосрочная память`.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/state.py`"),
+            ("code", "from openspec_archaeologist.state import ArchaeologistState\n"
+                     "a = ArchaeologistState.__annotations__\n"
+                     "print('рабочие :', [k for k in a if k in ('analysis', 'domains', 'reconstruction', 'critique')])\n"
+                     "print('память  :', [k for k in a if k in ('messages', 'scratch', 'log')])\n"
+                     "print('трассировка:', a['a2a'])"),
+        ],
+        "Практическая реализация состояния через LangGraph": [
+            ("md", "### Практическая реализация состояния через LangGraph_adopted\n\n"
+                   "**Что это.** TypedDict-состояние + StateGraph.\n\n"
+                   "**Зачем в продукте.** `build_graph()` собирает граф поверх `ArchaeologistState`; память — часть того же состояния.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Состояние и краткосрочная память`, `course-alignment → Оркестрация на LangGraph с паттернами MAS`.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/graph.py::build_graph`"),
+            ("code", "from openspec_archaeologist.graph import build_graph\n"
+                     "g = build_graph()\n"
+                     "print('compiled:', type(g).__name__)\n"
+                     "print('nodes:', sorted(n for n in g.get_graph().nodes if not str(n).startswith('__')))"),
+        ],
+        "Итоги": [
+            ("md", "### Итоги_adopted\n\n"
+                   "**Что это.** Итоги занятия 3.\n\n"
+                   "**Зачем в продукте.** Оба контура памяти реализованы: обрезка/суммаризация + файловый стор.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Состояние и краткосрочная память`, `course-alignment → Долгосрочная память персон`.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/memory.py`, `state.py`, узлы Explorer/Validator/Curator"),
+            ("code", "from openspec_archaeologist import memory as M\n"
+                     "api = [f for f in dir(M) if not f.startswith('_') and callable(getattr(M, f))]\n"
+                     "print('memory API:', api)"),
+        ],
+        "Дополнительные материалы": [
+            ("md", "### Дополнительные материалы_adopted\n\n"
+                   "**Что это.** Ссылки на дополнительные материалы занятия.\n\n"
+                   "**Зачем в продукте.** Соответствие доп. материалам фиксируется отдельными требованиями change (GigaChat, ошибки, мультимодальность).\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`.\n\n"
+                   "- **Код в продукте:** `openspec/changes/add-course-alignment/specs/course-alignment/spec.md`"),
+            ("code", "from openspec_archaeologist.memory import MEMORY_DIR\n"
+                     "print('долгосрочная память крю живёт в', MEMORY_DIR.resolve())"),
+        ],
+    },
 }
 
 HEAD_RE = re.compile(r"^(#{1,6})\s+(.*\S)\s*$")

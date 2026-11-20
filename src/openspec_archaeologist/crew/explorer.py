@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from ..memory import rolling_summary
 from ..models import CodeMap
 from ..state import ArchaeologistState
 from ..tools import detect_languages, iter_files
@@ -57,4 +58,5 @@ def explore(state: ArchaeologistState) -> dict:
     )
     log = list(state.get("log", []))
     log.append(f"[Explorer] {code_map.summary}")
-    return {"code_map": code_map, "log": log, "cycles": state.get("cycles", 0) or 0}
+    scratch = rolling_summary(state.get("scratch", ""), f"Explorer: {code_map.summary}")
+    return {"code_map": code_map, "log": log, "scratch": scratch, "cycles": state.get("cycles", 0) or 0}

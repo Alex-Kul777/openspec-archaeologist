@@ -10,6 +10,7 @@ import json
 
 from .. import llm
 from ..a2a import A2ATask
+from ..memory import rolling_summary, trim_log
 from ..models import Critique, Reconstruction
 from ..state import ArchaeologistState
 from ..tools import CodeIndex
@@ -53,9 +54,10 @@ def validate(state: ArchaeologistState) -> dict:
     a2a = list(state.get("a2a", [])) + task.transcript()
 
     cycles = int(state.get("cycles", 0)) + 1
-    log = list(state.get("log", []))
-    log.append(
-        f"[Validator] ok={critique.ok} fidelity={critique.fidelity_score:.2f} "
+    note = (
+        f"Validator: ok={critique.ok} fidelity={critique.fidelity_score:.2f} "
         f"issues={len(critique.issues)} (cycle {cycles}/{state.get('max_cycles', 2)})"
     )
-    return {"critique": critique, "a2a": a2a, "cycles": cycles, "log": log}
+    log = trim_log(list(state.get("log", [])) + [f"[{note.split(':')[0]}] {note.split(': ', 1)[1]}"])
+    scratch = rolling_summary(state.get("scratch", ""), note)
+    return {"critique": critique, "a2a": a2a, "cycles": cycles, "log": log, "scratch": scratch}
