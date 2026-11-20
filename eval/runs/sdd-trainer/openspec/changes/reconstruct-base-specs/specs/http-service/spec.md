@@ -3,7 +3,7 @@
 ## Purpose
 Provide a FastAPI-based HTTP interface that exposes the trainer’s functionality over REST and Server-Sent Events (SSE) in a single process, while also mounting the MCP Streamable HTTP endpoint at `/mcp`. Support human-in-the-loop quiz workflows and local development/usage via a simple entrypoint script.
 
-## Requirements
+## ADDED Requirements
 
 ### Requirement: Single-process FastAPI app with REST, SSE, and MCP
 The HTTP service SHALL run REST, SSE, and the MCP Streamable HTTP endpoint together within a single FastAPI process, with the MCP app mounted at `/mcp`.

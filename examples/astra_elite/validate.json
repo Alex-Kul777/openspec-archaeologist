@@ -1,0 +1,77 @@
+{
+  "items": [
+    {
+      "id": "audio-music-and-effects",
+      "type": "spec",
+      "valid": true,
+      "issues": [],
+      "durationMs": 18
+    },
+    {
+      "id": "gameplay-core",
+      "type": "spec",
+      "valid": true,
+      "issues": [],
+      "durationMs": 5
+    },
+    {
+      "id": "graphics-3d-and-rendering",
+      "type": "spec",
+      "valid": true,
+      "issues": [],
+      "durationMs": 3
+    },
+    {
+      "id": "platform-bootstrap",
+      "type": "spec",
+      "valid": true,
+      "issues": [],
+      "durationMs": 2
+    },
+    {
+      "id": "reconstruct-base-specs",
+      "type": "change",
+      "valid": true,
+      "issues": [],
+      "durationMs": 81
+    },
+    {
+      "id": "space-combat",
+      "type": "spec",
+      "valid": true,
+      "issues": [],
+      "durationMs": 2
+    },
+    {
+      "id": "trade-and-star-systems",
+      "type": "spec",
+      "valid": true,
+      "issues": [],
+      "durationMs": 1
+    }
+  ],
+  "summary": {
+    "totals": {
+      "items": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    "byType": {
+      "change": {
+        "items": 1,
+        "passed": 1,
+        "failed": 0
+      },
+      "spec": {
+        "items": 6,
+        "passed": 6,
+        "failed": 0
+      }
+    }
+  },
+  "version": "1.0",
+  "root": {
+    "path": "/home/kap/.openclaw/workspace/projects/openspec-archaeologist/examples/astra_elite",
+    "source": "nearest"
+  }
+}

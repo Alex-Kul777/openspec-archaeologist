@@ -46,6 +46,12 @@ def test_render_strips_duplicate_keywords() -> None:
     assert "THEN THEN" not in md
 
 
+def test_render_delta_heading() -> None:
+    spec = SpecDraft(domain="d", purpose="p", requirements=[Requirement(name="R", text="X SHALL Y.")])
+    assert "## ADDED Requirements" in render_spec_md(spec, delta=True)
+    assert "## ADDED Requirements" not in render_spec_md(spec)
+
+
 def test_detect_languages(tmp_path: Path) -> None:
     (tmp_path / "a.py").write_text("x=1")
     (tmp_path / "b.c").write_text("int x;")

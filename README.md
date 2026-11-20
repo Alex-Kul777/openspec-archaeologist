@@ -33,6 +33,9 @@ pip install -e .
 openspec-archaeologist /path/to/repo --out ./out --report report.json
 # или по URL (сделает git clone):
 openspec-archaeologist https://github.com/Rai220/astra_elite --out ./out
+
+# валидация сгенерированного openspec/ (OpenSpec CLI, dev):
+npm install && npm run validate:demo
 ```
 
 ## Архитектура
@@ -65,6 +68,7 @@ START → explore → analyze →「Router」→ spec_author → validate →「
 > зато **precision высокий (0.61)**: сгенерированные требования реально соответствуют настоящим.
 
 - **Structural:** 100 % требований содержат `SHALL`; у каждого — сценарий WHEN/THEN.
+- **Валидация `openspec validate --all`:** **7/7** items (6 specs + 1 change) валидны в каждом из трёх прогонов.
 - **Reflector:** на sdd-trainer fidelity выросла 0.55 → 0.78 за 2 цикла ревизии.
 - Метрики precision/recall — эмбеддинг-матчинг требований (порог 0.5), ground truth = все спеки
   проекта (stable + change-дельты). Детали: `eval/runs/*/metrics.json`, `eval/runs/*/report.json`.

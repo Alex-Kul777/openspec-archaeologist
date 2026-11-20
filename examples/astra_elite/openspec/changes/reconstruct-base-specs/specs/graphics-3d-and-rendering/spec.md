@@ -5,7 +5,7 @@ This domain provides the wireframe 3D rendering engine and associated tooling fo
 It is intended to render 3D scenes into a 192x128 1-bit framebuffer using precomputed tables and efficient line drawing, and to support validation and benchmarking of the 3D core via external tools.
 The functionality is focused on camera-relative visibility, screen-space projection, and correct clipping of wireframe primitives within the NES constraints.
 
-## Requirements
+## ADDED Requirements
 
 ### Requirement: Framebuffer layout and line rasterization
 The framebuffer system SHALL store and render 1-bit pixels within a 192x128 layout using _fb_begin/_fb_reset/_fb_submit and _draw_line so that all line octants and clipped segments remain within the defined bounds.

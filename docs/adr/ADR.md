@@ -119,3 +119,13 @@ Decision: Копируем нужное (`analyze_repo`, LLM-обёртка, MCP
 Consequences:
   - + чистая граница «новое vs заимствованное»
   - - дублирование кода (осознанно)
+
+## ADR-014: OpenSpec CLI как dev-инструмент валидации
+Date: 2026-11-20
+Status: accepted
+Context: Нужно объективно проверять, что сгенерированные спеки валидны по конвенциям OpenSpec (критерий 6).
+Decision: Ставим `@fission-ai/openspec` (CLI 2.1.1) как devDependency (Node 24). Change-спеки рендерим в delta-форме (`## ADDED Requirements`), стабильные — `## Requirements`. Валидация: `openspec validate --all`.
+Consequences:
+  - + все 3 прогона: 7/7 items valid (6 specs + 1 change)
+  - + критерий 6 получает машинную проверку, а не только LLM-judge
+  - - тянет node_modules (в .gitignore); нужен Node для повторной валидации

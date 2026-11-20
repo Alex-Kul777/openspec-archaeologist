@@ -20,3 +20,7 @@ data/
 
 # notebooks
 .ipynb_checkpoints/
+
+# node (OpenSpec CLI dev tooling)
+node_modules/
+.npm/

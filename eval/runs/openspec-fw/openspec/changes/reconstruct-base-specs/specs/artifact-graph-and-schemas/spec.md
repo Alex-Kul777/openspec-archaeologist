@@ -4,7 +4,7 @@
 Define how OpenSpec represents artifacts and their dependencies via schemas and an artifact graph, and how schema-declared ordering influences workflows and recommendations for creating and reviewing artifacts.
 Align schema-driven artifact sequencing with the documented intent of schema authors, especially for the built-in spec-driven workflow, and provide templates and documentation that make these schemas usable by tooling and users.
 
-## Requirements
+## ADDED Requirements
 
 ### Requirement: Artifact graph construction from schema artifacts
 The ArtifactGraph SHALL be constructed from a schema object’s `artifacts` list such that each declared artifact (e.g., those in the spec-driven schema) is available in the graph keyed by its id.

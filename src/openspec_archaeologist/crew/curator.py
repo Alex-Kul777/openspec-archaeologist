@@ -21,9 +21,15 @@ def _strip_kw(s: str, kw: str) -> str:
     return re.sub(rf"^\s*{kw}\s*", "", s or "", flags=re.IGNORECASE).strip()
 
 
-def render_spec_md(spec: SpecDraft) -> str:
-    """Render one ``spec.md`` in OpenSpec style."""
-    parts = [f"# {spec.domain} Specification", "", "## Purpose", spec.purpose, "", "## Requirements", ""]
+def render_spec_md(spec: SpecDraft, *, delta: bool = False) -> str:
+    """Render one ``spec.md`` in OpenSpec style.
+
+    ``delta=True`` emits the change-delta form (``## ADDED Requirements``),
+    required under ``openspec/changes/**/specs/``; the stable form uses
+    ``## Requirements``.
+    """
+    req_heading = "## ADDED Requirements" if delta else "## Requirements"
+    parts = [f"# {spec.domain} Specification", "", "## Purpose", spec.purpose, "", req_heading, ""]
     for r in spec.requirements:
         parts += [f"### Requirement: {r.name}", r.text, ""]
         for sc in r.scenarios:
@@ -81,7 +87,9 @@ def curate(state: ArchaeologistState) -> dict:
         dom_dir.mkdir(parents=True, exist_ok=True)
         (dom_dir / "spec.md").write_text(render_spec_md(s), encoding="utf-8")
         (change / "specs" / s.domain).mkdir(parents=True, exist_ok=True)
-        (change / "specs" / s.domain / "spec.md").write_text(render_spec_md(s), encoding="utf-8")
+        (change / "specs" / s.domain / "spec.md").write_text(
+            render_spec_md(s, delta=True), encoding="utf-8"
+        )
 
     (change / "proposal.md").write_text(render_proposal(recon), encoding="utf-8")
     (change / "design.md").write_text(render_design(recon), encoding="utf-8")

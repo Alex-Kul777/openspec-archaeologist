@@ -3,7 +3,7 @@
 ## Purpose
 Provide a command-line interface for managing OpenSpec projects, exposing user-facing commands through a single entrypoint. Coordinate parsing of CLI arguments and delegation to per-command handlers implemented in TypeScript.
 
-## Requirements
+## ADDED Requirements
 
 ### Requirement: Single CLI entrypoint for OpenSpec commands
 The OpenSpec CLI SHALL expose a single top-level entrypoint that accepts subcommands as documented and routes them to their respective handlers.

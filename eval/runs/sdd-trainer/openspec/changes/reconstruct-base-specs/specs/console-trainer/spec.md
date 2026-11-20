@@ -5,7 +5,7 @@ Provide a command-line interface for the SDD/OpenSpec trainer that lets a user r
 Offer a thin console “transport” that connects user input and output with the underlying training engine and graph-based session logic, while keeping business logic outside the console layer.
 Document the intended interactive lesson/quiz/socratic loop and persistence behavior for the console trainer phase 1, even where the detailed implementation is handled in other components.
 
-## Requirements
+## ADDED Requirements
 
 ### Requirement: CLI SHALL expose assess and session modes
 The console entrypoint SHALL define command-line flags `--assess` and `--session` via `argparse` to switch between a calibration assessment demo mode and a full trainer session mode.

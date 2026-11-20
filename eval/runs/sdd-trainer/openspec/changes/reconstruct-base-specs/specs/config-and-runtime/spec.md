@@ -3,7 +3,7 @@
 ## Purpose
 Provide centralized configuration and runtime settings for SDD Trainer, including environment-based credentials, filesystem paths for runtime artifacts, and logging-related settings shared by console, HTTP, and MCP frontends. Ensure that environment variables from a project-level `.env` file are loaded early so that all configuration dataclasses can rely on them consistently.
 
-## Requirements
+## ADDED Requirements
 
 ### Requirement: Project root and .env loading
 The configuration module SHALL compute a `PROJECT_ROOT` three levels above `src/sdd_trainer/config.py` and SHALL call `load_dotenv(PROJECT_ROOT / '.env')` so that environment variables from a root-level `.env` file are loaded before configuration dataclasses are instantiated.

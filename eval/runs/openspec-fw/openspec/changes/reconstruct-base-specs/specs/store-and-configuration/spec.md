@@ -5,7 +5,7 @@ Provide a persistent store abstraction and root-selection mechanism for OpenSpec
 Expose CLI-level configuration for creating and registering stores (via `store setup`) and for selecting stores when running normal commands.
 Ensure that commands which operate on OpenSpec projects (including view-like dashboards) consistently resolve the correct store root based on registry configuration and project pointers.
 
-## Requirements
+## ADDED Requirements
 
 ### Requirement: Store-aware root resolution for normal commands
 Normal commands SHALL resolve an OpenSpec root by consulting registered store entries and metadata helpers, using a nearest `openspec/` ancestor, a global `defaultStore` fallback, or raising a StoreError with documented diagnostic codes when resolution fails.

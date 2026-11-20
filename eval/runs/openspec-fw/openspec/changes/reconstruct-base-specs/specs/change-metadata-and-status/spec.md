@@ -4,7 +4,7 @@
 Define how OpenSpec change records carry metadata, how that metadata is validated and extended, and how status/instructions workflows interpret metadata and configuration to drive change lifecycle behavior.
 Ensure that CLI commands interacting with changes (e.g., status, validate) consistently use schema-driven metadata for reporting and validation while safely handling unknown or custom keys.
 
-## Requirements
+## ADDED Requirements
 
 ### Requirement: Recognized change metadata keys and extension handling
 The change metadata loader SHALL recognize only the top-level keys listed in `CHANGE_METADATA_KNOWN_KEYS`, ignore any additional `x-`-prefixed extension keys, and emit warnings for other unrecognized keys while still populating known fields.

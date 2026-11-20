@@ -4,7 +4,7 @@
 Provide the core training logic for Spec-Driven Development, including a central conversation graph, lesson and quiz handling, and student-facing assessment flows, so that multiple frontends (console, HTTP, MCP) can share a single "personal AI tutor" engine.
 Coordinate the different transports around one evolving LangGraph-based trainer graph that uses LLM, tools, and memory modules grouped under `sdd_trainer.core`.
 
-## Requirements
+## ADDED Requirements
 
 ### Requirement: Single evolving trainer graph across phases
 The training engine SHALL expose a single underlying trainer graph that is reused as transports evolve from console (phase 1) to FastAPI (phase 2) to FastAPI + MCP (phase 3), as stated in the package-level documentation.

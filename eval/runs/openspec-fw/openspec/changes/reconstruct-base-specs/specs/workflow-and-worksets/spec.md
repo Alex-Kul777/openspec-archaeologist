@@ -3,7 +3,7 @@
 ## Purpose
 This domain defines how OpenSpec workflows orchestrate CLI commands and artifacts to propose, implement, and track changes, using configurable workflow schemas and project context. It also specifies agent-facing guidance for default workflows, schema selection, and status/instructions/validation loops. Worksets and prompts are handled as part of these higher-level flows but are only indirectly visible via workflow templates and agent instructions in the provided code.
 
-## Requirements
+## ADDED Requirements
 
 ### Requirement: Default and explicit workflow schema selection for new-change
 The new-change workflow SHALL use the default workflow schema when the user does not explicitly request a different schema, and SHALL add a `--schema <name>` flag only when the user has asked for a specific schema or to work with a different workflow.

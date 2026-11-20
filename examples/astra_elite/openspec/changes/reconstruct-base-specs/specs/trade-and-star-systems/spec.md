@@ -3,7 +3,7 @@
 ## Purpose
 This domain covers trading and economic interactions, star system metadata and risk levels, and navigation between systems via the star map and hyperspace jumps. It also encompasses difficulty-dependent combat behavior and in-flight mechanics such as fuel usage, docking, and pause/resume during travel. The goal is to ensure coherent trade trips where cargo capacity, fuel safety, risk zones, and difficulty all contribute to a consistent system map and flight experience.
 
-## Requirements
+## ADDED Requirements
 
 ### Requirement: Menu-driven access to market and star map SHALL be available
 The game SHALL expose both the trade market and the star map via controller-navigated station menus so the player can initiate trading or navigation actions from the same menu context.

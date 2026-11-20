@@ -5,7 +5,7 @@ Define and implement the NES program entry, interrupt vectors and MMC1 bank conf
 Ensure the MMC1/SNROM cartridge is described correctly to emulators via the iNES header and that PRG/CHR‑RAM and PRG‑RAM are brought into a known state before calling C `main`.
 Expose low‑level bootstrap helpers and data segments so that higher‑level subsystems can safely assume the platform has been initialized.
 
-## Requirements
+## ADDED Requirements
 
 ### Requirement: Correct iNES header and mapper configuration
 The platform-bootstrap SHALL define an iNES header in the `HEADER` segment that configures mapper 1 with four 16K PRG banks, CHR-RAM and the battery bit set so that PRG-RAM is mapped by emulators.

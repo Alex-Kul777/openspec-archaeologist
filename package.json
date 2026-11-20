@@ -1,0 +1,14 @@
+{
+  "name": "openspec-archaeologist",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dev tooling: OpenSpec CLI used to validate reconstructed specs (ADR-014).",
+  "scripts": {
+    "validate": "openspec validate --all",
+    "validate:demo": "cd examples/astra_elite && openspec validate --all"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@fission-ai/openspec": "^2.1.1"
+  }
+}

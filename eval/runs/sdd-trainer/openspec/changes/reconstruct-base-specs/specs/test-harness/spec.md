@@ -3,7 +3,7 @@
 ## Purpose
 The test-harness domain validates configuration, LLM/MCP integration, and system behavior through unit and integration tests, and wires these checks into CI with coverage settings. It ensures live GigaChat and MCP interactions are exercised when secrets are present while enabling fast, isolated unit testing without network access.
 
-## Requirements
+## ADDED Requirements
 
 ### Requirement: GigaChat configuration defaults and env-based API key
 The test harness SHALL verify that GigaChatConfig exposes the expected default base_url and model identifiers and that its api_key is derived from the GIGACHAT_KEY environment variable rather than being hardcoded.

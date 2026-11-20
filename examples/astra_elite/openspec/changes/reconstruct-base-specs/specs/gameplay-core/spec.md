@@ -3,7 +3,7 @@
 ## Purpose
 This domain defines the core gameplay loop and high-level state machine for the Nova Drift NES ROM, including the title screen sequence, difficulty selection, station menus (TRADE MARKET, STAR MAP, SHIPYARD, LAUNCH), in-flight mode, and progression-related transitions managed through controller input. It ensures that the game can be booted, played and progressed entirely via pad controls, with observable text prompts and state changes that external tools can test through the emulated RAM and PPU state.
 
-## Requirements
+## ADDED Requirements
 
 ### Requirement: Title screen boot and difficulty selection
 The game SHALL present a rotating 3D title screen on boot, allow cyclic difficulty selection with LEFT/RIGHT, and transition to gameplay when START or A is pressed on the title screen.

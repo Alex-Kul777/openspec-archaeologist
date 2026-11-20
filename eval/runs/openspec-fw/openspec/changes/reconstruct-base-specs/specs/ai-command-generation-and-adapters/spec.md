@@ -5,7 +5,7 @@ Provide a unified mechanism for generating OpenSpec command artifacts and invoca
 Ensure that tools either use adapter-backed command files or skill-based invocations so that OpenSpec workflows can be driven consistently regardless of the tools’ native command formats.
 Support OpenCode and other tools with concrete formatting rules that preserve their input contracts while inserting necessary argument placeholders for OpenSpec-generated commands.
 
-## Requirements
+## ADDED Requirements
 
 ### Requirement: Adapter-based command invocation resolution
 The system SHALL resolve how a tool spells its OpenSpec commands by looking up the tool’s adapter in CommandAdapterRegistry and, if present, deriving a CommandInvocation via getInvocationForAdapter, otherwise returning undefined.

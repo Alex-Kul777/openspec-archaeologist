@@ -3,7 +3,7 @@
 ## Purpose
 Provide an MCP server integration for the SDD Trainer that allows MCP clients to drive training sessions over stdio and Streamable HTTP within the same process. Reuse the existing trainer components (LLM, memory/checkpoints, graph and tools) while ensuring MCP protocol streams are clean and transport security is correctly configured for local usage.
 
-## Requirements
+## ADDED Requirements
 
 ### Requirement: Stdio MCP server entry point
 The MCP stdio entry point `python -m sdd_trainer.mcp` SHALL check `GigaChatConfig.is_configured()`, emit configuration diagnostics to stderr and exit with code 1 when not configured, and otherwise construct `MemoryManager` and `LLMManager`, create the MCP server via `create_server` and run it over the stdio transport using `server.run("stdio")` while keeping stdout reserved for the MCP protocol stream.

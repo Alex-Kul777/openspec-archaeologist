@@ -3,7 +3,7 @@
 ## Purpose
 This domain covers NES music playback for three distinct themes and the management of sound effects on shared APU channels, together with their integration into emulator and browser-based players. It ensures that generated banked music data and in-game sound triggers produce non-silent, finite audio output under JSNES and the HTML player. It also constrains channel usage so that music playback and sound effects can coexist without corrupting visual timing or game logic.
 
-## Requirements
+## ADDED Requirements
 
 ### Requirement: Channel Allocation Between Music and Effects
 The audio subsystem SHALL allocate NES APU channels such that sound effects use pulse 1 and noise while the music driver owns pulse 2 and triangle.

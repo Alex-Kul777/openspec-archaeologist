@@ -4,7 +4,7 @@
 This domain defines and implements the core space combat loop, including enemy spawning and AI, difficulty-dependent enemy behavior and damage, cruise drive and mass-lock interactions near stations, and HUD/UI feedback for radar and scope markers.
 It ensures that camera and object motion, enemy attacks, and visual indicators operate consistently across difficulties and object pages, providing a predictable and testable combat experience.
 
-## Requirements
+## ADDED Requirements
 
 ### Requirement: Cruise drive and mass-lock behavior
 The cruise drive SHALL only engage when PAD_B is pressed and there are no active hostile objects and no mass lock, otherwise it SHALL leave boost off and emit an appropriate HUD message indicating either hostiles jamming the drive or station mass lock.
