@@ -8,10 +8,17 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import re
+
 from ..models import Reconstruction, SpecDraft
 from ..state import ArchaeologistState
 
 CHANGE_NAME = "reconstruct-base-specs"
+
+
+def _strip_kw(s: str, kw: str) -> str:
+    """Drop a leading WHEN/THEN keyword the model may have already included."""
+    return re.sub(rf"^\s*{kw}\s*", "", s or "", flags=re.IGNORECASE).strip()
 
 
 def render_spec_md(spec: SpecDraft) -> str:
@@ -20,7 +27,12 @@ def render_spec_md(spec: SpecDraft) -> str:
     for r in spec.requirements:
         parts += [f"### Requirement: {r.name}", r.text, ""]
         for sc in r.scenarios:
-            parts += [f"#### Scenario: {sc.name}", f"- **WHEN** {sc.when}", f"- **THEN** {sc.then}", ""]
+            parts += [
+                f"#### Scenario: {sc.name}",
+                f"- **WHEN** {_strip_kw(sc.when, 'WHEN')}",
+                f"- **THEN** {_strip_kw(sc.then, 'THEN')}",
+                "",
+            ]
         if r.evidence:
             parts += [f"_Evidence: {', '.join(r.evidence)}_", ""]
     return "\n".join(parts).rstrip() + "\n"
