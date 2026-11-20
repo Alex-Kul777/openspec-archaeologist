@@ -1064,6 +1064,339 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
                      "print(\"A2A допускает состояние:\", t.state)"),
         ],
     },
+    "З5": {
+        "Введение": [
+            ("md", "### Введение_adopted\n"
+                   "\n"
+                   "**Что это.** Вводная об инструментах и RAG.\n"
+                   "\n"
+                   "**Зачем в продукте.** Занятие 5 закрывает критерий 5 курса: LLM + ≥2 инструмента, включая RAG-поиск по коду.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/tools.py`"),
+            ("code", "from openspec_archaeologist import tools\n"
+                     "api = [n for n in dir(tools) if not n.startswith(\"_\") and callable(getattr(tools, n))]\n"
+                     "print(\"инструменты:\", api)"),
+        ],
+        "Установка зависимостей": [
+            ("md", "### Установка зависимостей_adopted\n"
+                   "\n"
+                   "**Что это.** Установка зависимостей.\n"
+                   "\n"
+                   "**Зачем в продукте.** Инструменты — часть пакета; один `pip install -e .`.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Воспроизводимость ноутбуков курса`\n"
+                   "\n"
+                   "- **Код в продукте:** `pyproject.toml`"),
+            ("code", "import importlib.metadata as md\n"
+                     "print(\"openspec-archaeologist\", md.version(\"openspec-archaeologist\"))"),
+        ],
+        "Инструменты для LLM": [
+            ("md", "### Инструменты для LLM_adopted\n"
+                   "\n"
+                   "**Что это.** Функции, которые LLM-шаг может вызвать.\n"
+                   "\n"
+                   "**Зачем в продукте.** 5 инструментов: `analyze_repo`, `read_file`, `list_tree`, `clone_repo`, `search_code` (RAG) + `search_docs`.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/tools.py`"),
+            ("code", "from openspec_archaeologist import tools\n"
+                     "for name in (\"analyze_repo\", \"read_file\", \"list_tree\", \"clone_repo\", \"search_docs\", \"detect_languages\"):\n"
+                     "    print(f\"{name:<16}\", getattr(tools, name).__doc__.splitlines()[0])"),
+        ],
+        "Общая схема работы инструментов": [
+            ("md", "### Общая схема работы инструментов_adopted\n"
+                   "\n"
+                   "**Что это.** LLM решает, какой инструмент вызвать, получает результат в контекст.\n"
+                   "\n"
+                   "**Зачем в продукте.** Узлы крю вызывают инструменты и вкладывают результаты в промпт LLM (grounding).\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/explorer.py`"),
+            ("code", "from openspec_archaeologist import tools\n"
+                     "import pathlib, openspec_archaeologist\n"
+                     "a = tools.analyze_repo(pathlib.Path(openspec_archaeologist.__file__).parent.parent.parent)\n"
+                     "print(\"has_openspec:\", a.has_openspec, \"| shall:\", a.shall_count, \"| сценариев:\", a.scenario_count)"),
+        ],
+        "Инструменты Open AI в Python": [
+            ("md", "### Инструменты Open AI в Python_adopted\n"
+                   "\n"
+                   "**Что это.** SDK-инструменты: function calling, схемы.\n"
+                   "\n"
+                   "**Зачем в продукте.** Вместо свободного function-calling — pydantic-схемы: каждый LLM-шаг возвращает валидированный объект.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Структурированный вывод LLM`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/llm.py`"),
+            ("code", "from openspec_archaeologist import llm\n"
+                     "print(\"провайдеры:\", llm.available_providers(), \"| активный:\", llm.active_provider())\n"
+                     "print(\"structured():\", llm.structured.__doc__.splitlines()[0])"),
+        ],
+        "Вызов LLM с инструментом": [
+            ("md", "### Вызов LLM с инструментом_adopted\n"
+                   "\n"
+                   "**Что это.** Один вызов LLM + один инструмент.\n"
+                   "\n"
+                   "**Зачем в продукте.** SpecAuthor в каждом шаге получает RAG-чанки через `CodeIndex.search` — инструмент внутри LLM-узла.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/spec_author.py`"),
+            ("code", "import pathlib, openspec_archaeologist, re\n"
+                     "src = (pathlib.Path(openspec_archaeologist.__file__).parent / \"crew\" / \"spec_author.py\").read_text()\n"
+                     "for ln in src.splitlines():\n"
+                     "    if \"CodeIndex\" in ln or \".search(\" in ln or \".build()\" in ln:\n"
+                     "        print(ln.strip()[:90])"),
+        ],
+        "Вызов LLM с несколькими инструментами (multi-tool call)": [
+            ("md", "### Вызов LLM с несколькими инструментами (multi-tool call)_adopted\n"
+                   "\n"
+                   "**Что это.** Несколько инструментов за один шаг.\n"
+                   "\n"
+                   "**Зачем в продукте.** Explorer за один проход комбинирует скан репозитория и подсчёт языков; SpecAuthor — RAG-поиск + чтение файлов.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/explorer.py`"),
+            ("code", "import pathlib, openspec_archaeologist\n"
+                     "from openspec_archaeologist.crew.explorer import explore\n"
+                     "upd = explore({\"repo_path\": str(pathlib.Path(openspec_archaeologist.__file__).parent), \"log\": []})\n"
+                     "print(\"результат мульти-инструментного шага:\", sorted(upd))"),
+        ],
+        "Паттерн Tool executor (multi-turn call)": [
+            ("md", "### Паттерн Tool executor (multi-turn call)_adopted\n"
+                   "\n"
+                   "**Что это.** Цикл LLM↔инструменты до финального ответа.\n"
+                   "\n"
+                   "**Зачем в продукте.** Автономный ReAct-цикл не порождается: инструменты вызывает детерминированный узел графа — воспроизводимее и дешевле (ADR-012).\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/graph.py`"),
+            ("code", "import subprocess\n"
+                     "r = subprocess.run([\"grep\", \"-rliE\", \"react|tool_loop|agent_executor\", \"src/openspec_archaeologist/\"], capture_output=True, text=True)\n"
+                     "print(\"ReAct-цикл:\", r.stdout.strip() or \"не найдено — не порождается; инструментами управляет граф узлов\")"),
+        ],
+        "Сколько инструментов передавать?": [
+            ("md", "### Сколько инструментов передавать?_adopted\n"
+                   "\n"
+                   "**Что это.** Баланс: больше инструментов — шире возможности, но шумнее выбор.\n"
+                   "\n"
+                   "**Зачем в продукте.** В крю 5 компактных инструментов с узкими контрактами — по одному на тип вопроса.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/tools.py`"),
+            ("code", "from openspec_archaeologist import tools\n"
+                     "api = [n for n in dir(tools) if not n.startswith(\"_\") and callable(getattr(tools, n))]\n"
+                     "print(\"инструментов в пакете:\", len(api))"),
+        ],
+        "Представление инструментов в LLM": [
+            ("md", "### Представление инструментов в LLM_adopted\n"
+                   "\n"
+                   "**Что это.** Схема инструмента для модели (имя, описание, параметры).\n"
+                   "\n"
+                   "**Зачем в продукте.** Контракты заданы docstrings + pydantic-моделями (`RepoAnalysis`, `DomainMap`, `Critique`) — LLM получает типизированный выход.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Структурированный вывод LLM`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/models.py`"),
+            ("code", "from openspec_archaeologist.models import RepoAnalysis\n"
+                     "print(\"поля RepoAnalysis:\", list(RepoAnalysis.model_fields))"),
+        ],
+        "Tools": [
+            ("md", "### Tools_adopted\n"
+                   "\n"
+                   "**Что это.** Практика: набор инструментов пакета.\n"
+                   "\n"
+                   "**Зачем в продукте.** `tools.py` — единая точка: скан, чтение, дерево, клон, RAG-индекс, докпоиск, языки.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/tools.py`"),
+            ("code", "from openspec_archaeologist import tools\n"
+                     "print(tools.__doc__.splitlines()[0])"),
+        ],
+        "RAG": [
+            ("md", "### RAG_adopted\n"
+                   "\n"
+                   "**Что это.** Retrieval-Augmented Generation.\n"
+                   "\n"
+                   "**Зачем в продукте.** `CodeIndex`: чанкинг → эмбеддинги → косинусный поиск по коду репозитория (ADR-010).\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/tools.py::CodeIndex`"),
+            ("code", "import pathlib, openspec_archaeologist\n"
+                     "from openspec_archaeologist.tools import CodeIndex\n"
+                     "root = str(pathlib.Path(openspec_archaeologist.__file__).parent)\n"
+                     "idx = CodeIndex(root)\n"
+                     "print(\"чанков проиндексировано:\", len(idx.chunks), \"| файл:\", idx.chunks[0][0])"),
+        ],
+        "Общая идея Augmented Generation": [
+            ("md", "### Общая идея Augmented Generation_adopted\n"
+                   "\n"
+                   "**Что это.** Генерация, обогащённая найденным контекстом.\n"
+                   "\n"
+                   "**Зачем в продукте.** SpecAuthor генерирует требования только из найденных RAG-чанков — это анти-галлюцинационный механизм (evidence).\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/spec_author.py`"),
+            ("code", "from openspec_archaeologist.crew import spec_author\n"
+                     "print([l for l in spec_author.SYSTEM.splitlines() if \"фрагмент\" in l or \"додумывай\" in l][:2])"),
+        ],
+        "Общая идея Retrieval": [
+            ("md", "### Общая идея Retrieval_adopted\n"
+                   "\n"
+                   "**Что это.** Поиск релевантного по векторному сходству.\n"
+                   "\n"
+                   "**Зачем в продукте.** Косинусная близость эмбеддингов запроса и чанков кода (`text-embedding-3-small`).\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/tools.py::CodeIndex.search`"),
+            ("code", "import numpy as np\n"
+                     "q = np.array([1, 0, 1]); docs = np.array([[1, 0, 1], [0, 1, 0], [1, 1, 0]])\n"
+                     "sims = docs @ q / (np.linalg.norm(docs, axis=1) * np.linalg.norm(q))\n"
+                     "print(\"косинусные близости:\", sims.round(3), \"| лучший чанк:\", int(np.argmax(sims)))"),
+        ],
+        "Реализация простейшего RAG": [
+            ("md", "### Реализация простейшего RAG_adopted\n"
+                   "\n"
+                   "**Что это.** Минимальный RAG: чанк → вектор → top-k.\n"
+                   "\n"
+                   "**Зачем в продукте.** `CodeIndex` — ровно этот минимум: 60 строк на чанк, эмбед, top-k косинусом; без внешней БД.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/tools.py::CodeIndex`"),
+            ("code", "import pathlib, openspec_archaeologist\n"
+                     "from openspec_archaeologist.tools import CodeIndex\n"
+                     "idx = CodeIndex(str(pathlib.Path(openspec_archaeologist.__file__).parent), chunk_lines=30)\n"
+                     "sizes = [len(t) for _, t in idx.chunks]\n"
+                     "print(f\"чанков: {len(idx.chunks)}, средний размер: {sum(sizes)//max(len(sizes),1)} символов\")"),
+        ],
+        "Векторные базы данных": [
+            ("md", "### Векторные базы данных_adopted\n"
+                   "\n"
+                   "**Что это.** Chroma/Qdrant/FAISS — хранение векторов.\n"
+                   "\n"
+                   "**Зачем в продукте.** Внешняя vector DB не порождается: in-memory numpy достаточно для корпуса одного репозитория (ADR-010).\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/tools.py`"),
+            ("code", "import subprocess\n"
+                     "r = subprocess.run([\"grep\", \"-rliE\", \"chroma|qdrant|faiss|pinecone|weaviate\", \"src/\", \"pyproject.toml\"], capture_output=True, text=True)\n"
+                     "print(\"vector DB в зависимостях:\", r.stdout.strip() or \"не найдено — не порождается (in-memory numpy)\")"),
+        ],
+        "RAG как инструмент": [
+            ("md", "### RAG как инструмент_adopted\n"
+                   "\n"
+                   "**Что это.** Поиск — равноправный инструмент агента.\n"
+                   "\n"
+                   "**Зачем в продукте.** `search_code` вызывается узлами SpecAuthor/Validator из общего `_index` в состоянии графа.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/spec_author.py`"),
+            ("code", "import pathlib, openspec_archaeologist\n"
+                     "src = (pathlib.Path(openspec_archaeologist.__file__).parent / \"crew\" / \"validator.py\").read_text()\n"
+                     "print([l.strip()[:80] for l in src.splitlines() if \"search\" in l][:4])"),
+        ],
+        "Итоги": [
+            ("md", "### Итоги_adopted\n"
+                   "\n"
+                   "**Что это.** Итоги занятия 5.\n"
+                   "\n"
+                   "**Зачем в продукте.** Критерий 5 закрыт: LLM-узлы используют ≥2 инструмента, включая RAG-поиск по коду.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/tools.py, crew/spec_author.py`"),
+            ("code", "from openspec_archaeologist import tools\n"
+                     "from openspec_archaeologist.tools import CodeIndex\n"
+                     "print(\"tools:\", [n for n in dir(tools) if not n.startswith(\"_\")][:8], \"...\")\n"
+                     "print(\"RAG:\", CodeIndex.__name__)"),
+        ],
+        "Заключение": [
+            ("md", "### Заключение_adopted\n"
+                   "\n"
+                   "**Что это.** Заключение блока.\n"
+                   "\n"
+                   "**Зачем в продукте.** Все ноутбуки курса прогоняются локально до рабочих выводов — этот включён.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Воспроизводимость ноутбуков курса`\n"
+                   "\n"
+                   "- **Код в продукте:** `notebooks/adapted/`"),
+            ("code", "import pathlib\n"
+                     "files = sorted(p.name for p in pathlib.Path(\"notebooks/adapted\").glob(\"*.ipynb\"))\n"
+                     "print(\"адаптировано и прогнано ноутбуков:\", len(files))"),
+        ],
+    },
+    "З5доп": {
+        "Введение": [
+            ("md", "### Введение_adopted\n"
+                   "\n"
+                   "**Что это.** Доп. материал к занятию 5.\n"
+                   "\n"
+                   "**Зачем в продукте.** Соответствие фиксируется матрицей; RL-обучение и внешние vector DB в продукте не порождаются.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `openspec/changes/add-course-alignment/specs/course-alignment/spec.md`"),
+            ("code", "from openspec_archaeologist import tools\n"
+                     "print(\"инструменты пакета:\", [n for n in dir(tools) if not n.startswith(\"_\") and callable(getattr(tools, n))])"),
+        ],
+        "Установка зависимостей": [
+            ("md", "### Установка зависимостей_adopted\n"
+                   "\n"
+                   "**Что это.** Установка зависимостей.\n"
+                   "\n"
+                   "**Зачем в продукте.** Один пакет; numpy уже в зависимостях для векторного поиска.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Воспроизводимость ноутбуков курса`\n"
+                   "\n"
+                   "- **Код в продукте:** `pyproject.toml`"),
+            ("code", "import numpy, importlib.metadata as md\n"
+                     "print(\"numpy\", numpy.__version__, \"| openspec-archaeologist\", md.version(\"openspec-archaeologist\"))"),
+        ],
+        "LLM как RL-агент": [
+            ("md", "### LLM как RL-агент_adopted\n"
+                   "\n"
+                   "**Что это.** Обучение с подкреплением для агентов.\n"
+                   "\n"
+                   "**Зачем в продукте.** RL не порождается: обратную связь даёт детерминированный Reflector-цикл (критика → правка), без обучения весов.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/router.py::reflect`"),
+            ("code", "import subprocess\n"
+                     "r = subprocess.run([\"grep\", \"-rliE\", \"reward|q.?learning|policy_gradient|reinforce\", \"src/openspec_archaeologist/\"], capture_output=True, text=True)\n"
+                     "print(\"RL в коде:\", r.stdout.strip() or \"не найдено — не порождается; фидбэк через Reflector\")"),
+        ],
+        "Пример работы ChromaDB": [
+            ("md", "### Пример работы ChromaDB_adopted\n"
+                   "\n"
+                   "**Что это.** Демо векторной БД ChromaDB.\n"
+                   "\n"
+                   "**Зачем в продукте.** ChromaDB не порождается: тот же паттерн chunk→embed→top-k реализован in-memory в `CodeIndex` (ADR-010).\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/tools.py::CodeIndex`"),
+            ("code", "import subprocess, pathlib, openspec_archaeologist\n"
+                     "r = subprocess.run([\"grep\", \"-rli\", \"chroma\", \"src/\", \"pyproject.toml\"], capture_output=True, text=True)\n"
+                     "print(\"chromadb:\", r.stdout.strip() or \"не используется — in-memory CodeIndex\")\n"
+                     "from openspec_archaeologist.tools import CodeIndex\n"
+                     "idx = CodeIndex(str(pathlib.Path(openspec_archaeologist.__file__).parent))\n"
+                     "print(\"CodeIndex: чанков\", len(idx.chunks))"),
+        ],
+    },
 }
 
 HEAD_RE = re.compile(r"^(#{1,6})\s+(.*\S)\s*$")
