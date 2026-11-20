@@ -57,7 +57,12 @@ START → explore → analyze →「Router」→ spec_author → validate →「
 | Репозиторий | Роль | Доменов | Требований | fidelity | coverage | precision | recall | F1 | время |
 |---|---|---|---|---|---|---|---|---|---|
 | astra_elite | demo | 6 из 7 | 32 | 0.83 | 0.68 | — | — | — | 123 с |
-| sdd-trainer | ground truth | 6 | 29 | 0.78 | 0.55 | 0.345 | 0.435 | 0.385 | 519 с |
+| sdd-trainer | ground truth #1 (Python) | 6 | 29 | 0.78 | 0.55 | 0.345 | 0.435 | 0.385 | 519 с |
+| Fission-AI/openspec | ground truth #2 (TS) | 6 | 31 | 0.88 | 0.78 | 0.613 | 0.06 | 0.109 | 266 с |
+
+> Пояснение к recall: у #2 ground truth огромен (318 требований в 44 доменах,
+> с архивами — 822), а крю покрывает 6 доменов — поэтому recall структурно низкий,
+> зато **precision высокий (0.61)**: сгенерированные требования реально соответствуют настоящим.
 
 - **Structural:** 100 % требований содержат `SHALL`; у каждого — сценарий WHEN/THEN.
 - **Reflector:** на sdd-trainer fidelity выросла 0.55 → 0.78 за 2 цикла ревизии.

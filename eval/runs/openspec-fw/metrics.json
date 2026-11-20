@@ -1,0 +1,14 @@
+{
+  "repo": "Fission-AI/openspec",
+  "role": "ground truth #2 (JS/TS framework)",
+  "generated": {"domains": 6, "requirements": 31, "elapsed_sec": 265.9},
+  "validator": {"fidelity": 0.88, "coverage": 0.78, "ok": false, "cycles": 2,
+                "fidelity_cycle1": 0.86},
+  "structural": {"requirements": 31, "with_shall": 31, "shall_ratio": 1.0},
+  "ground_truth_stable": {"domains": 44, "requirements": 318,
+                          "match@0.5": {"precision": 0.613, "recall": 0.06, "f1": 0.109, "matched": 19},
+                          "match@0.6": {"precision": 0.226, "recall": 0.022, "f1": 0.04, "matched": 7}},
+  "ground_truth_all_changes": {"requirements": 822,
+                               "match@0.5": {"precision": 0.742, "recall": 0.028, "f1": 0.054, "matched": 23}},
+  "note": "GT огромен (framework с историей в 800+ требований); recall структурно низкий — крю покрывает 6 доменов, а не весь спектр фреймворка. Precision высокий → сгенерированные требования реально соответствуют настоящим."
+}
