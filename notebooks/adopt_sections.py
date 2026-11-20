@@ -1510,7 +1510,7 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
             ("code", "import asyncio, pathlib, openspec_archaeologist\n"
                      "from openspec_archaeologist.mcp_server import mcp\ndef _mcp_run(thunk):\n    import asyncio\n    from concurrent.futures import ThreadPoolExecutor\n    with ThreadPoolExecutor(1) as ex:\n        return ex.submit(lambda: asyncio.run(thunk())).result()\n"
                      "res = _mcp_run(lambda: mcp.call_tool(\"detect_languages\", {\"repo_path\": str(pathlib.Path(openspec_archaeologist.__file__).parent)}))\n"
-                     "text = getattr(res[0][0], \"text\", \"\")\n"
+                     "text = getattr(res[0], \"text\", \"\")\n"
                      "print(\"MCP-вызов detect_languages:\", text[:120])"),
         ],
         "Проверяем работоспособность клиента БД": [
@@ -1569,7 +1569,7 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
             ("code", "import asyncio, pathlib, openspec_archaeologist\n"
                      "from openspec_archaeologist.mcp_server import mcp\ndef _mcp_run(thunk):\n    import asyncio\n    from concurrent.futures import ThreadPoolExecutor\n    with ThreadPoolExecutor(1) as ex:\n        return ex.submit(lambda: asyncio.run(thunk())).result()\n"
                      "res = _mcp_run(lambda: mcp.call_tool(\"analyze_repo\", {\"repo_path\": str(pathlib.Path.cwd())}))\n"
-                     "print(getattr(res[0][0], \"text\", \"\")[:160])"),
+                     "print(getattr(res[0], \"text\", \"\")[:160])"),
         ],
         "MCP tool в Open AI tool": [
             ("md", "### MCP tool в Open AI tool_adopted\n"

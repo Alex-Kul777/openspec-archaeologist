@@ -47,8 +47,41 @@ KEYLINE_RE = re.compile(r"^\s*OPENAI_API_KEY\s*=\s*getpass\.getpass\([^\n]*\)\s*
 PIP_RE = re.compile(r"^\s*!\s*(pip|apt|apt-get)\b.*$", re.MULTILINE)
 PIP_MAGIC_RE = re.compile(r"^\s*%{1,2}\s*(pip|conda)\b.*$", re.MULTILINE)
 APT_RE = re.compile(r"^\s*!\s*(apt|apt-get)\b.*$", re.MULTILINE)
+SUDO_RE = re.compile(r"^\s*!\s*(sudo|systemctl|service)\b.*$", re.MULTILINE)
 CAPTURE_RE = re.compile(r"^\s*%%capture\b.*$", re.MULTILINE)
 INPUT_RE = re.compile(r"(?<![\w.])input\s*\(")
+GETPASS_RE = re.compile(r"getpass\.getpass\s*\([^)]*\)")
+NGROK_RE = re.compile(r"\bpyngrok\b|\bngrok\b")
+MCPURL_RE = re.compile(r"\bmcp_url\b")
+COLAB_PATH_RE = re.compile(r"/content/sample_data/")
+DATA_DIR = Path(__file__).parent / "data"
+HOUSING_CSV = "california_housing_train.csv"
+HOUSING_URL = "https://storage.googleapis.com/mledu-datasets/california_housing_train.csv"
+HOUSING_COLS = ["longitude", "latitude", "housing_median_age", "total_rooms",
+                "total_bedrooms", "population", "households", "median_income",
+                "median_house_value"]
+
+
+def ensure_housing_csv() -> None:
+    """Provision the Colab sample CSV locally (download, else synthesize)."""
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    dst = DATA_DIR / HOUSING_CSV
+    if dst.exists() and dst.stat().st_size > 1000:
+        return
+    try:
+        import urllib.request
+        urllib.request.urlretrieve(HOUSING_URL, dst)
+    except Exception:
+        import csv, random
+        random.seed(42)
+        with dst.open("w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(HOUSING_COLS)
+            for _ in range(1000):
+                w.writerow([round(random.uniform(-124, -114), 2), round(random.uniform(32, 42), 2),
+                            random.randint(1, 52), random.randint(2, 37937), random.randint(1, 6445),
+                            random.randint(3, 35682), random.randint(2, 6082),
+                            round(random.uniform(0.5, 15), 4), round(random.uniform(15, 500001), 0)])
 
 
 def adapt(nb) -> int:
@@ -71,8 +104,24 @@ def adapt(nb) -> int:
             src = PIP_MAGIC_RE.sub(lambda m: "# [adapted] skipped: " + m.group(0).strip(), src)
             src = APT_RE.sub(lambda m: "# [adapted] skipped: " + m.group(0).strip(), src)
             src = CAPTURE_RE.sub("# [adapted] capture removed", src)
+        if COLAB_PATH_RE.search(src):
+            src = COLAB_PATH_RE.sub(str(DATA_DIR) + "/", src)
+        if SUDO_RE.search(src):
+            # shell admin calls hang headless (sudo asks for a password)
+            src = SUDO_RE.sub(lambda m: "# [adapted] skipped: " + m.group(0).strip(), src)
         if INPUT_RE.search(src):
             src = INPUT_RE.sub("_nb_input(", src)
+        if GETPASS_RE.search(src):
+            # ipykernel rebinds getpass per-cell; rewrite at source level
+            src = GETPASS_RE.sub('os.environ.get("NB_INPUT_DEFAULT", "")  # [adapted] getpass', src)
+            if "import os" not in src:
+                src = "import os\n" + src
+        if NGROK_RE.search(src) and cell is not nb.cells[0]:
+            # external tunnel service: skipped, MCP is served locally (stdio)
+            src = "print('[adapted] skipped: ngrok tunnel — MCP serve локально через stdio (ADR-014)')  # was: " + src.splitlines()[0][:80]
+        elif MCPURL_RE.search(src):
+            # OpenAI hosted-MCP demo needs the public ngrok URL; see _adopted blocks
+            src = "print('[adapted] skipped: hosted-MCP demo (нужен публичный ngrok URL); локальный вызов — в блоке MCP Tool Caller_adopted')  # was: " + src.splitlines()[0][:80]
         if src != orig:
             cell["source"] = src
     nb.cells.insert(0, nbformat.v4.new_code_cell(PREAMBLE))
@@ -87,6 +136,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--cwd", default=".")
     args = ap.parse_args(argv)
 
+    ensure_housing_csv()
     nb = nbformat.read(args.src, as_version=4)
     n = adapt(nb)
     print(f"[adapt] patched {n} key cell(s); pip cells neutralized")
