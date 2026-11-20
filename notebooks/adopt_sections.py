@@ -567,6 +567,503 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
                      "print('долгосрочная память крю живёт в', MEMORY_DIR.resolve())"),
         ],
     },
+    "З4": {
+        "Введение": [
+            ("md", "### Введение_adopted\n"
+                   "\n"
+                   "**Что это.** Вводная о протоколах и координации агентов.\n"
+                   "\n"
+                   "**Зачем в продукте.** Занятие 4 закрывает критерий 4 курса (≥2 агента + протокол): в крю 6 агентов и A2A-обмен SpecAuthor↔Validator.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/a2a.py, crew/`"),
+            ("code", "from openspec_archaeologist import a2a\n"
+                     "from openspec_archaeologist.crew import router\n"
+                     "print(a2a.__doc__.splitlines()[0])\n"
+                     "print(\"маршрутизация:\", router.__name__)"),
+        ],
+        "Установка зависимостей": [
+            ("md", "### Установка зависимостей_adopted\n"
+                   "\n"
+                   "**Что это.** Установка зависимостей ноутбука.\n"
+                   "\n"
+                   "**Зачем в продукте.** Протокол и крю — один пакет; ставится тем же `pip install -e .`.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Воспроизводимость ноутбуков курса`\n"
+                   "\n"
+                   "- **Код в продукте:** `pyproject.toml`"),
+            ("code", "import importlib.metadata as md\n"
+                     "print(\"openspec-archaeologist\", md.version(\"openspec-archaeologist\"))"),
+        ],
+        "Координация агентов": [
+            ("md", "### Координация агентов_adopted\n"
+                   "\n"
+                   "**Что это.** Кто и как направляет работу агентов.\n"
+                   "\n"
+                   "**Зачем в продукте.** Координация — граф LangGraph: условные рёбра Router/Reflector направляют поток между узлами.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/graph.py`"),
+            ("code", "from openspec_archaeologist.graph import build_graph\n"
+                     "g = build_graph()\n"
+                     "print(sorted(n for n in g.get_graph().nodes if not str(n).startswith(\"__\")))"),
+        ],
+        "Чем важна координация ИИ-агентов": [
+            ("md", "### Чем важна координация ИИ-агентов_adopted\n"
+                   "\n"
+                   "**Что это.** Без координации агенты дублируют и конфликтуют.\n"
+                   "\n"
+                   "**Зачем в продукте.** Router гасит пустые запуски (нет доменов — сразу curator), Reflector не даёт зациклиться.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/router.py`"),
+            ("code", "import types\n"
+                     "from openspec_archaeologist.crew.router import route\n"
+                     "print(route({\"domains\": None}), \"|\", route({\"domains\": types.SimpleNamespace(domains=[\"llm\"])}))"),
+        ],
+        "Виды координации": [
+            ("md", "### Виды координации_adopted\n"
+                   "\n"
+                   "**Что это.** Централизованная / децентрализованная / иерархическая.\n"
+                   "\n"
+                   "**Зачем в продукте.** В крю смешанная: централизованный Router + децентрализованный A2A-обмен между парой агентов.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/graph.py, a2a.py`"),
+            ("code", "import types\n"
+                     "from openspec_archaeologist.crew.router import reflect\n"
+                     "c = types.SimpleNamespace(ok=False)\n"
+                     "print(reflect({\"critique\": c, \"cycles\": 0}))\n"
+                     "print(reflect({\"critique\": c, \"cycles\": 2}))\n"
+                     "print(reflect({\"critique\": types.SimpleNamespace(ok=True), \"cycles\": 0}))"),
+        ],
+        "1. Централизованная координация": [
+            ("md", "### 1. Централизованная координация_adopted\n"
+                   "\n"
+                   "**Что это.** Супервайзор раздаёт задачи.\n"
+                   "\n"
+                   "**Зачем в продукте.** Router — супервайзор: одно детерминированное правило решает, кому идти дальше.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/router.py::route`"),
+            ("code", "from openspec_archaeologist.graph import build_graph\n"
+                     "edges = sorted(str(e) for e in build_graph().get_graph().edges)\n"
+                     "print(\"\\n\".join(edges[:8]))"),
+        ],
+        "2. Децентрализованная координация": [
+            ("md", "### 2. Децентрализованная координация_adopted\n"
+                   "\n"
+                   "**Что это.** Агенты договариваются напрямую, без центра.\n"
+                   "\n"
+                   "**Зачем в продукте.** SpecAuthor и Validator общаются peer-to-peer по A2A-конвертам, минуя Router.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Протокол межагентного взаимодействия`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/a2a.py`"),
+            ("code", "from openspec_archaeologist.a2a import A2ATask\n"
+                     "t = A2ATask(\"spec_author\", \"validator\")\n"
+                     "t.send(\"request\", {\"specs\": 3}, state=\"working\")\n"
+                     "t.reply(\"critique\", {\"ok\": False, \"issues\": [\"fabricated\"]}, state=\"input-required\")\n"
+                     "for m in t.transcript():\n"
+                     "    print(\" \", m[\"sender\"], \"->\", m[\"receiver\"], \"|\", m[\"performative\"], \"|\", m[\"state\"])"),
+        ],
+        "3. Иерархическая координация": [
+            ("md", "### 3. Иерархическая координация_adopted\n"
+                   "\n"
+                   "**Что это.** Супервайзор + подагенты-специалисты.\n"
+                   "\n"
+                   "**Зачем в продукте.** Главный граф — иерархия: оркестратор (условные рёбра) над узлами-персонами; их обмен пишется в канал `a2a`.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/state.py`"),
+            ("code", "from openspec_archaeologist.state import ArchaeologistState\n"
+                     "print(\"a2a-канал состояния:\", ArchaeologistState.__annotations__[\"a2a\"])"),
+        ],
+        "Роли агентов в мультиагентной системе": [
+            ("md", "### Роли агентов в мультиагентной системе_adopted\n"
+                   "\n"
+                   "**Что это.** Роль = зона ответственности агента.\n"
+                   "\n"
+                   "**Зачем в продукте.** 6 персон с узкими ролями: Explorer, Analyst, Router, SpecAuthor, Validator, Curator — каждый живёт в своём модуле `crew/`.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/`"),
+            ("code", "import pathlib, openspec_archaeologist\n"
+                     "root = pathlib.Path(openspec_archaeologist.__file__).parent / \"crew\"\n"
+                     "for p in sorted(root.glob(\"*.py\")):\n"
+                     "    if p.name == \"__init__.py\": continue\n"
+                     "    print(f\"{p.stem:<12}\", (p.read_text().splitlines() or [\"\"])[0].lstrip(\"\\\"\")[:70])"),
+        ],
+        "Преимущества определения ролей": [
+            ("md", "### Преимущества определения ролей_adopted\n"
+                   "\n"
+                   "**Что это.** Узкая роль = меньше галлюцинаций, проще отладка.\n"
+                   "\n"
+                   "**Зачем в продукте.** У LLM-узлов строгие SYSTEM-промпты с фиксированным выходом (structured output), у детерминированных — контракты функций.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/spec_author.py, validator.py`"),
+            ("code", "from openspec_archaeologist.crew import spec_author, validator\n"
+                     "print(\"SpecAuthor:\", spec_author.SYSTEM.splitlines()[0])\n"
+                     "print(\"Validator :\", validator.SYSTEM.splitlines()[0])"),
+        ],
+        "Способы определения ролей": [
+            ("md", "### Способы определения ролей_adopted\n"
+                   "\n"
+                   "**Что это.** Промпты, дообучение, инструменты.\n"
+                   "\n"
+                   "**Зачем в продукте.** В крю роль задаётся промптом + доступными инструментами; дообучение не используется.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/`"),
+            ("code", "import subprocess\n"
+                     "r = subprocess.run([\"grep\", \"-rl\", \"SYSTEM =\", \"src/openspec_archaeologist/crew/\"], capture_output=True, text=True)\n"
+                     "print(\"роли через системные промпты:\", [p.split(\"/\")[-1] for p in r.stdout.split()])"),
+        ],
+        "Типы коллаборации": [
+            ("md", "### Типы коллаборации_adopted\n"
+                   "\n"
+                   "**Что это.** Сотрудничество / конкуренция / кооперация.\n"
+                   "\n"
+                   "**Зачем в продукте.** Используются сотрудничество (конвейер) и кооперация (цикл правок); конкуренция кандидатов в крю не порождается.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/graph.py`"),
+            ("code", "import subprocess\n"
+                     "r = subprocess.run([\"grep\", \"-rli\", \"candidate|tournament|vote\", \"src/openspec_archaeologist/\"], capture_output=True, text=True)\n"
+                     "print(\"механизм конкуренции:\", r.stdout.strip() or \"отсутствует — не порождается (одна реконструкция, выбор за Router)\")"),
+        ],
+        "1. Сотрудничество": [
+            ("md", "### 1. Сотрудничество_adopted\n"
+                   "\n"
+                   "**Что это.** Агенты делят общий конвейер/состояние.\n"
+                   "\n"
+                   "**Зачем в продукте.** Explorer→Analyst→SpecAuthor работают как конвейер над общим `ArchaeologistState`.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/explorer.py`"),
+            ("code", "import pathlib, openspec_archaeologist\n"
+                     "from openspec_archaeologist.crew.explorer import explore\n"
+                     "upd = explore({\"repo_path\": str(pathlib.Path(openspec_archaeologist.__file__).parent), \"log\": []})\n"
+                     "print(\"каналы explorer:\", sorted(upd))"),
+        ],
+        "2. Конкуренция": [
+            ("md", "### 2. Конкуренция_adopted\n"
+                   "\n"
+                   "**Что это.** Несколько кандидатов, побеждает лучший.\n"
+                   "\n"
+                   "**Зачем в продукте.** Не порождается данным продуктом: реконструкция одна, а качество обеспечивает конкурентная проверка Validator'а (adversarial-критик), не генерация N версий.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/validator.py (критик)`"),
+            ("code", "import subprocess\n"
+                     "r = subprocess.run([\"grep\", \"-rli\", \"best_candidate|n_versions|debate\", \"src/openspec_archaeologist/\"], capture_output=True, text=True)\n"
+                     "print(\"grep по конкуренции:\", r.stdout.strip() or \"пусто — паттерн не порождается\")"),
+        ],
+        "3. Кооперация": [
+            ("md", "### 3. Кооперация_adopted\n"
+                   "\n"
+                   "**Что это.** Агенты итеративно улучшают общий результат.\n"
+                   "\n"
+                   "**Зачем в продукте.** Reflector-цикл: критика Validator'а возвращается SpecAuthor'у на доработку, пока ok или бюджет циклов.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/router.py::reflect`"),
+            ("code", "import types\n"
+                     "from openspec_archaeologist.crew.router import reflect\n"
+                     "print(reflect({\"critique\": types.SimpleNamespace(ok=False), \"cycles\": 1, \"max_cycles\": 2}))\n"
+                     "print(reflect({\"critique\": types.SimpleNamespace(ok=True), \"cycles\": 1, \"max_cycles\": 2}))"),
+        ],
+        "Протоколы взаимодействия агентов": [
+            ("md", "### Протоколы взаимодействия агентов_adopted\n"
+                   "\n"
+                   "**Что это.** Формальный язык обмена между агентами.\n"
+                   "\n"
+                   "**Зачем в продукте.** A2A-конверты (sender/receiver/performative/state) делают обмен явным и инспектируемым.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Протокол межагентного взаимодействия`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/a2a.py`"),
+            ("code", "from openspec_archaeologist.a2a import A2ATask\n"
+                     "t = A2ATask(\"spec_author\", \"validator\")\n"
+                     "t.send(\"request\", {\"specs\": 1}, state=\"working\")\n"
+                     "t.reply(\"critique\", {\"ok\": True}, state=\"completed\")\n"
+                     "print(\"states:\", [m[\"state\"] for m in t.transcript()])"),
+        ],
+        "Преимущества протоколов при создании мультиагентных систем": [
+            ("md", "### Преимущества протоколов при создании мультиагентных систем_adopted\n"
+                   "\n"
+                   "**Что это.** Наблюдаемость, воспроизводимость, замена транспорта.\n"
+                   "\n"
+                   "**Зачем в продукте.** Весь обмен — transcript задач: можно аудитить каждый шаг; транспорт in-process заменяется HTTP без изменения агентов.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Протокол межагентного взаимодействия`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/a2a.py::A2ATask.transcript`"),
+            ("code", "from openspec_archaeologist.a2a import A2ATask\n"
+                     "import json\n"
+                     "t = A2ATask(\"spec_author\", \"validator\")\n"
+                     "t.send(\"request\", {\"q\": 1}); t.reply(\"inform\", {\"a\": 2})\n"
+                     "print(json.dumps(t.transcript(), ensure_ascii=False, indent=1)[:360])"),
+        ],
+        "Современные протоколы": [
+            ("md", "### Современные протоколы_adopted\n"
+                   "\n"
+                   "**Что это.** FIPA-ACL, A2A, ACP, KQML, ANP.\n"
+                   "\n"
+                   "**Зачем в продукте.** Выбран A2A (ADR-006): минимальный жизненный цикл задачи + структурные конверты, без сетевого сервера.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Протокол межагентного взаимодействия`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/a2a.py`"),
+            ("code", "from openspec_archaeologist import a2a\n"
+                     "print(a2a.__doc__[:280])"),
+        ],
+        "FIPA-ACL": [
+            ("md", "### FIPA-ACL_adopted\n"
+                   "\n"
+                   "**Что это.** Классика речевых актов (request/inform/...).\n"
+                   "\n"
+                   "**Зачем в продукте.** Перформативы конвертов — прямая калька с FIPA-ACL: request, inform, critique, revise, done.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Протокол межагентного взаимодействия`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/a2a.py::A2AMessage.performative`"),
+            ("code", "import subprocess\n"
+                     "r = subprocess.run([\"grep\", \"-rn\", \"performative\", \"src/openspec_archaeologist/\"], capture_output=True, text=True)\n"
+                     "print(\"\\n\".join(r.stdout.splitlines()[:6]))"),
+        ],
+        "Agent-to-Agent Protocol (A2A)": [
+            ("md", "### Agent-to-Agent Protocol (A2A)_adopted\n"
+                   "\n"
+                   "**Что это.** Протокол задач между автономными агентами.\n"
+                   "\n"
+                   "**Зачем в продукте.** Реализован жизненный цикл задачи submitted→working→input-required→completed/failed с историей сообщений.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Протокол межагентного взаимодействия`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/a2a.py`"),
+            ("code", "from openspec_archaeologist.a2a import A2ATask\n"
+                     "t = A2ATask(\"spec_author\", \"validator\")\n"
+                     "print(\"lifecycle:\", t.state)\n"
+                     "t.send(\"request\", {}, state=\"working\"); print(\"->\", t.state)\n"
+                     "t.reply(\"done\", {}, state=\"completed\"); print(\"->\", t.state)"),
+        ],
+        "Agent Connect Protocol (ACP)": [
+            ("md", "### Agent Connect Protocol (ACP)_adopted\n"
+                   "\n"
+                   "**Что это.** Протокол агент-платформенного чат-обмена.\n"
+                   "\n"
+                   "**Зачем в продукте.** Не порождается данным продуктом: выбран A2A (ADR-006); ACP-совместимость не требуется критериями курса.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `docs/adr/ADR-006-a2a-protocol.md`"),
+            ("code", "import subprocess\n"
+                     "r = subprocess.run([\"grep\", \"-rli\", \"acp\", \"src/openspec_archaeologist/\"], capture_output=True, text=True)\n"
+                     "print(\"ACP в коде:\", r.stdout.strip() or \"не найдено — не порождается (см. ADR-006)\")"),
+        ],
+        "Итоги": [
+            ("md", "### Итоги_adopted\n"
+                   "\n"
+                   "**Что это.** Итоги занятия 4.\n"
+                   "\n"
+                   "**Зачем в продукте.** Координация и протокол реализованы: Router/Reflector + A2A-обмен с transcript.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Протокол межагентного взаимодействия`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/a2a.py, crew/router.py`"),
+            ("code", "from openspec_archaeologist import a2a\n"
+                     "print(\"a2a API:\", [n for n in dir(a2a) if not n.startswith(\"_\")])"),
+        ],
+    },
+    "З4доп": {
+        "Введение": [
+            ("md", "### Введение_adopted\n"
+                   "\n"
+                   "**Что это.** Доп. материал к занятию о протоколах.\n"
+                   "\n"
+                   "**Зачем в продукте.** Соответствие доп. материалам фиксируется матрицей; протокол в продукте — A2A (ADR-006).\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/a2a.py`"),
+            ("code", "from openspec_archaeologist import a2a\n"
+                     "print(a2a.__doc__.splitlines()[0])"),
+        ],
+        "Установка зависимостей": [
+            ("md", "### Установка зависимостей_adopted\n"
+                   "\n"
+                   "**Что это.** Установка зависимостей.\n"
+                   "\n"
+                   "**Зачем в продукте.** Один пакет, один `pip install -e .`.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Воспроизводимость ноутбуков курса`\n"
+                   "\n"
+                   "- **Код в продукте:** `pyproject.toml`"),
+            ("code", "import importlib.metadata as md\n"
+                     "print(\"openspec-archaeologist\", md.version(\"openspec-archaeologist\"))"),
+        ],
+        "Протоколы взаимодействия агентов": [
+            ("md", "### Протоколы взаимодействия агентов_adopted\n"
+                   "\n"
+                   "**Что это.** Обзор протоколов: KQML, ANP.\n"
+                   "\n"
+                   "**Зачем в продукте.** В продукте реализован A2A-подмножество: конверты + жизненный цикл задачи.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Протокол межагентного взаимодействия`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/a2a.py`"),
+            ("code", "from openspec_archaeologist.a2a import A2ATask\n"
+                     "t = A2ATask(\"explorer\", \"analyst\")\n"
+                     "t.send(\"inform\", {\"files\": 120}); t.reply(\"inform\", {\"domains\": 6})\n"
+                     "print(len(t.history), \"сообщения:\", [(m.performative, m.state) for m in t.history])"),
+        ],
+        "KQML (Knowledge Query and Manipulation Language)": [
+            ("md", "### KQML (Knowledge Query and Manipulation Language)_adopted\n"
+                   "\n"
+                   "**Что это.** Классический язык речевых актов KQML.\n"
+                   "\n"
+                   "**Зачем в продукте.** KQML как таковой не порождается: взят его принцип — перформативы сообщений (request/inform/critique/revise/done).\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Протокол межагентного взаимодействия`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/a2a.py::A2AMessage.performative`"),
+            ("code", "from openspec_archaeologist.a2a import A2AMessage\n"
+                     "print(\"поле перформатива:\", A2AMessage.__dataclass_fields__[\"performative\"].name)\n"
+                     "print(\"docstring:\", (A2AMessage.__doc__ or \"\").strip().splitlines()[0])"),
+        ],
+        "Agent Network Protocol (ANP)": [
+            ("md", "### Agent Network Protocol (ANP)_adopted\n"
+                   "\n"
+                   "**Что это.** Децентрализованный протокол для веб-агентов.\n"
+                   "\n"
+                   "**Зачем в продукте.** Не порождается: продукт работает in-process, внешняя сеть агентов вне критериев курса.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `docs/adr/ADR-006-a2a-protocol.md`"),
+            ("code", "import subprocess\n"
+                     "r = subprocess.run([\"grep\", \"-rliE\", \"anp|agent.network\", \"src/openspec_archaeologist/\"], capture_output=True, text=True)\n"
+                     "print(\"ANP в коде:\", r.stdout.strip() or \"не найдено — не порождается\")"),
+        ],
+        "Роли агентов в мультиагентной системе": [
+            ("md", "### Роли агентов в мультиагентной системе_adopted\n"
+                   "\n"
+                   "**Что это.** Роли и их назначение.\n"
+                   "\n"
+                   "**Зачем в продукте.** 6 персон `crew/` с однострочными контрактами в docstring.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/`"),
+            ("code", "import pathlib, openspec_archaeologist\n"
+                     "root = pathlib.Path(openspec_archaeologist.__file__).parent / \"crew\"\n"
+                     "for p in sorted(root.glob(\"*.py\")):\n"
+                     "    if p.name != \"__init__.py\":\n"
+                     "        print(p.stem, \"->\", (p.read_text().splitlines() or [\"\"])[0].strip(chr(34) + \" \")[:60])"),
+        ],
+        "Способы определения ролей": [
+            ("md", "### Способы определения ролей_adopted\n"
+                   "\n"
+                   "**Что это.** Промпт / дообучение / инструменты.\n"
+                   "\n"
+                   "**Зачем в продукте.** Роли заданы промптами; инструменты общие в `tools.py`.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/, tools.py`"),
+            ("code", "from openspec_archaeologist import tools\n"
+                     "api = [n for n in dir(tools) if not n.startswith(\"_\") and callable(getattr(tools, n))]\n"
+                     "print(\"инструменты:\", api)"),
+        ],
+        "Методы создания ролей": [
+            ("md", "### Методы создания ролей_adopted\n"
+                   "\n"
+                   "**Что это.** Как физически создаётся роль.\n"
+                   "\n"
+                   "**Зачем в продукте.** В крю — SYSTEM-промпты (см. ниже) + типизированный выход; без файнтюна.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/`"),
+            ("code", "import subprocess\n"
+                     "r = subprocess.run([\"grep\", \"-rl\", \"SYSTEM =\", \"src/openspec_archaeologist/crew/\"], capture_output=True, text=True)\n"
+                     "print(\"модули с SYSTEM-промптами:\", [p.split(\"/\")[-1] for p in r.stdout.split()])"),
+        ],
+        "1. Системные инструкции (промпты)": [
+            ("md", "### 1. Системные инструкции (промпты)_adopted\n"
+                   "\n"
+                   "**Что это.** Роль через системный промпт.\n"
+                   "\n"
+                   "**Зачем в продукте.** Каждая LLM-персона имеет строгий SYSTEM с форматом выхода (structured output).\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/spec_author.py`"),
+            ("code", "from openspec_archaeologist.crew import spec_author\n"
+                     "print(spec_author.SYSTEM[:220] + \"...\")"),
+        ],
+        "2. Дообучение LLM-агента для конкретной роли": [
+            ("md", "### 2. Дообучение LLM-агента для конкретной роли_adopted\n"
+                   "\n"
+                   "**Что это.** Роль через fine-tuning.\n"
+                   "\n"
+                   "**Зачем в продукте.** Не порождается: дообучение не требуется — роли полностью задаются промптами и схемами выхода.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/llm.py`"),
+            ("code", "import subprocess\n"
+                     "r = subprocess.run([\"grep\", \"-rliE\", \"fine.?tun|lora|\\\\bsft\\\\b\", \"src/openspec_archaeologist/\"], capture_output=True, text=True)\n"
+                     "print(\"fine-tuning в коде:\", r.stdout.strip() or \"не найдено — не порождается\")"),
+        ],
+        "3. Доступ к определенным инструментам": [
+            ("md", "### 3. Доступ к определенным инструментам_adopted\n"
+                   "\n"
+                   "**Что это.** Роль через набор инструментов.\n"
+                   "\n"
+                   "**Зачем в продукте.** Критерий 5 курса: LLM + ≥2 инструмента — `analyze_repo`, `search_code` (RAG), `read_file`, `list_tree`.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/tools.py`"),
+            ("code", "from openspec_archaeologist import tools\n"
+                     "for name in (\"analyze_repo\", \"read_file\", \"list_tree\", \"search_docs\"):\n"
+                     "    print(f\"{name:<14}\", getattr(tools, name).__doc__.splitlines()[0])"),
+        ],
+        "Риски и потенциальные проблемы": [
+            ("md", "### Риски и потенциальные проблемы_adopted\n"
+                   "\n"
+                   "**Что это.** Риски MAS: галлюцинации, конфликты, утечки.\n"
+                   "\n"
+                   "**Зачем в продукте.** Митигируется строгим Validator'ом (ok только при fidelity≥0.8 без fabricated), бюджетом циклов и A2A-состоянием failed.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Обработка ошибок и трассировка`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/validator.py, a2a.py`"),
+            ("code", "from openspec_archaeologist.crew import validator\n"
+                     "rule = [l for l in validator.SYSTEM.splitlines() if \"0.8\" in l]\n"
+                     "print(\"правило строгого ok:\", rule)\n"
+                     "from openspec_archaeologist.a2a import A2ATask\n"
+                     "t = A2ATask(\"spec_author\", \"validator\")\n"
+                     "t.reply(\"critique\", {\"ok\": False}, state=\"failed\")\n"
+                     "print(\"A2A допускает состояние:\", t.state)"),
+        ],
+    },
 }
 
 HEAD_RE = re.compile(r"^(#{1,6})\s+(.*\S)\s*$")
