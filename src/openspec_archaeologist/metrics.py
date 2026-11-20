@@ -33,6 +33,14 @@ PRICES: dict[str, tuple[float, float]] = {
 _FALLBACK_PRICE = (1.00, 4.00)  # unknown models: mid-range estimate
 
 
+class BudgetExceeded(RuntimeError):
+    """Raised when a run's accumulated LLM cost passes the configured budget.
+
+    A hard stop so a runaway loop cannot silently burn the gateway key's whole
+    budget (a single unbounded call once cost $3.07 — see docs/adr/ADR.md).
+    """
+
+
 def price_for(model: str) -> tuple[float, float]:
     """(input, output) USD per 1M tokens; env overrides win."""
     env_in = os.environ.get("PRICE_IN_PER_1M")
@@ -79,8 +87,12 @@ class _ModelUsage:
 class TokenMeter:
     """Accumulates LLM usage per model and prices the run (course 7: efficiency)."""
 
-    def __init__(self) -> None:
+    def __init__(self, budget_usd: float | None = None) -> None:
         self._by_model: dict[str, _ModelUsage] = {}
+        if budget_usd is None:
+            env = os.environ.get("LLM_BUDGET_USD")
+            budget_usd = float(env) if env else None
+        self.budget_usd = budget_usd
 
     def add(self, model: str, prompt_tokens: int, completion_tokens: int,
             reasoning_tokens: int = 0) -> None:
@@ -89,6 +101,15 @@ class TokenMeter:
         u.prompt_tokens += prompt_tokens
         u.completion_tokens += completion_tokens
         u.reasoning_tokens += reasoning_tokens
+        self._check_budget()
+
+    def _check_budget(self) -> None:
+        """Abort the run if accumulated cost passed ``budget_usd`` (if set)."""
+        if self.budget_usd is not None and self.cost_usd() > self.budget_usd:
+            raise BudgetExceeded(
+                f"LLM cost {self.cost_usd():.4f}$ exceeded budget {self.budget_usd:.4f}$ — "
+                "aborting run (raise LLM_BUDGET_USD or reduce calls)."
+            )
 
     def record(self, reply, model: str) -> None:
         """Feed a LangChain AIMessage: reads usage_metadata if present."""

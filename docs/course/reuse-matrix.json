@@ -55,7 +55,7 @@
     "original_does": "Инструктивная LLM — управление поведением через `system`-сообщение.",
     "product_does": "Return a validated ``schema`` instance (structured/controlled generation).",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::structured:123"
+      "src/openspec_archaeologist/llm.py::structured:145"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -122,8 +122,8 @@
     "original_does": "Базовый инструктивный вызов чат-модели.",
     "product_does": "Plain text completion.",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::ask:113",
-      "src/openspec_archaeologist/llm.py::structured:123"
+      "src/openspec_archaeologist/llm.py::ask:135",
+      "src/openspec_archaeologist/llm.py::structured:145"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -144,7 +144,7 @@
     "original_does": "Контролируемая генерация — получение сразу валидированного объекта (без парсинга текста).",
     "product_does": "Return a validated ``schema`` instance (structured/controlled generation).",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::structured:123"
+      "src/openspec_archaeologist/llm.py::structured:145"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -166,7 +166,7 @@
     "original_does": "Структурированная генерация — ответ модели по заданной JSON-схеме.",
     "product_does": "Return a validated ``schema`` instance (structured/controlled generation).",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::structured:123",
+      "src/openspec_archaeologist/llm.py::structured:145",
       "src/openspec_archaeologist/models.py::DomainCandidate:46"
     ],
     "reuse": "code",
@@ -427,7 +427,7 @@
     "original_does": "CoT — пошаговые инструкции модели.",
     "product_does": "Return a validated ``schema`` instance (structured/controlled generation).",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::structured:123"
+      "src/openspec_archaeologist/llm.py::structured:145"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1769,7 +1769,7 @@
     "symbols": [
       "src/openspec_archaeologist/llm.py::available_providers:34",
       "src/openspec_archaeologist/llm.py::active_provider:29",
-      "src/openspec_archaeologist/llm.py::structured:123"
+      "src/openspec_archaeologist/llm.py::structured:145"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2416,7 +2416,7 @@
     "original_does": "Точный токенайзер OpenAI-моделей.",
     "product_does": "Token count via tiktoken; falls back to ~4 chars/token offline.",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::count_tokens:48",
+      "src/openspec_archaeologist/metrics.py::count_tokens:56",
       "src/openspec_archaeologist/memory.py::approx_tokens:42"
     ],
     "reuse": "code",
@@ -2439,7 +2439,7 @@
     "product_does": "Feed a LangChain AIMessage: reads usage_metadata if present.",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::TokenMeter.record",
-      "src/openspec_archaeologist/metrics.py::TokenMeter:79"
+      "src/openspec_archaeologist/metrics.py::TokenMeter:87"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2460,7 +2460,7 @@
     "original_does": "Цена = prompt-токены × прайс_in + completion-токены × прайс_out (за 1M).",
     "product_does": "(input, output) USD per 1M tokens; env overrides win.",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::price_for:36",
+      "src/openspec_archaeologist/metrics.py::price_for:44",
       "src/openspec_archaeologist/metrics.py::PRICES:27"
     ],
     "reuse": "code",
@@ -2484,8 +2484,8 @@
     "original_does": "Живой вызов агента и подсчёт реальной цены.",
     "product_does": "Plain text completion.",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::ask:113",
-      "src/openspec_archaeologist/metrics.py::METER:129"
+      "src/openspec_archaeologist/llm.py::ask:135",
+      "src/openspec_archaeologist/metrics.py::METER:150"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2506,7 +2506,7 @@
     "original_does": "Учёт расхода токенов и стоимости вызовов LLM.",
     "product_does": "Accumulates LLM usage per model and prices the run (course 7: efficiency).",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::TokenMeter:79"
+      "src/openspec_archaeologist/metrics.py::TokenMeter:87"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2528,8 +2528,8 @@
     "product_does": "Flat JSON-friendly dict for reports (eval/ writes these).",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::TokenMeter.snapshot",
-      "src/openspec_archaeologist/llm.py::ask:113",
-      "src/openspec_archaeologist/metrics.py::METER:129"
+      "src/openspec_archaeologist/llm.py::ask:135",
+      "src/openspec_archaeologist/metrics.py::METER:150"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2570,7 +2570,7 @@
     "original_does": "Награда без LLM — по совпадению токенов с эталоном.",
     "product_does": "Automatic reward: Jaccard overlap of content tokens, 0..1 (no LLM).",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::reward_simulation:148"
+      "src/openspec_archaeologist/metrics.py::reward_simulation:169"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2591,7 +2591,7 @@
     "original_does": "Живой вызов LLM-судьи со structured output.",
     "product_does": "Reward via LLM-as-a-judge (structured output; course 7).",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::llm_judge_reward:168"
+      "src/openspec_archaeologist/metrics.py::llm_judge_reward:189"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2613,8 +2613,8 @@
     "product_does": "Automatic reward: Jaccard overlap of content tokens, 0..1 (no LLM).",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::reward_simulation/llm_judge_reward",
-      "src/openspec_archaeologist/metrics.py::reward_simulation:148",
-      "src/openspec_archaeologist/metrics.py::llm_judge_reward:168"
+      "src/openspec_archaeologist/metrics.py::reward_simulation:169",
+      "src/openspec_archaeologist/metrics.py::llm_judge_reward:189"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2635,8 +2635,8 @@
     "original_does": "Живая серия вызовов с try/except — ER по факту.",
     "product_does": "Share of failed runs (course 7: Error Rate, ER).",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::error_rate:139",
-      "src/openspec_archaeologist/llm.py::ask:113"
+      "src/openspec_archaeologist/metrics.py::error_rate:160",
+      "src/openspec_archaeologist/llm.py::ask:135"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2658,8 +2658,8 @@
     "product_does": "Share of successful runs (course 7: Success Rate).",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::success_rate/error_rate",
-      "src/openspec_archaeologist/metrics.py::success_rate:134",
-      "src/openspec_archaeologist/metrics.py::error_rate:139"
+      "src/openspec_archaeologist/metrics.py::success_rate:155",
+      "src/openspec_archaeologist/metrics.py::error_rate:160"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2680,7 +2680,7 @@
     "original_does": "Живое парное сравнение двух ответов.",
     "product_does": "Side-by-side comparison via LLM-as-a-judge: A, B or TIE.",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::sbs_judge:180"
+      "src/openspec_archaeologist/metrics.py::sbs_judge:201"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2701,7 +2701,7 @@
     "original_does": "Курсовой агент-судья для серии пар.",
     "product_does": "Side-by-side comparison via LLM-as-a-judge: A, B or TIE.",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::sbs_judge:180"
+      "src/openspec_archaeologist/metrics.py::sbs_judge:201"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2722,7 +2722,7 @@
     "original_does": "Доля побед одной из сторон по серии SbS-вердиктов.",
     "product_does": "Share of judged pairs won by `winner` ('A'|'B'|'TIE' counted separately).",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::win_rate:192"
+      "src/openspec_archaeologist/metrics.py::win_rate:213"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2743,7 +2743,7 @@
     "original_does": "Итоговая сводка SbS-эксперимента.",
     "product_does": "Share of judged pairs won by `winner` ('A'|'B'|'TIE' counted separately).",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::win_rate:192"
+      "src/openspec_archaeologist/metrics.py::win_rate:213"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2782,8 +2782,8 @@
     "product_does": "Side-by-side comparison via LLM-as-a-judge: A, B or TIE.",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::sbs_judge/win_rate",
-      "src/openspec_archaeologist/metrics.py::sbs_judge:180",
-      "src/openspec_archaeologist/metrics.py::win_rate:192"
+      "src/openspec_archaeologist/metrics.py::sbs_judge:201",
+      "src/openspec_archaeologist/metrics.py::win_rate:213"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2843,7 +2843,7 @@
     "product_does": "Flat JSON-friendly dict for reports (eval/ writes these).",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::TokenMeter.snapshot",
-      "src/openspec_archaeologist/metrics.py::METER:129",
+      "src/openspec_archaeologist/metrics.py::METER:150",
       "src/openspec_archaeologist/metrics.py::json"
     ],
     "reuse": "code",
@@ -2985,7 +2985,7 @@
     "original_does": "Метрики практикума: токены, цена, время.",
     "product_does": "METER = TokenMeter()",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::METER:129"
+      "src/openspec_archaeologist/metrics.py::METER:150"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3512,7 +3512,7 @@
     "original_does": "Итоговый отчёт метрик запусков.",
     "product_does": "METER = TokenMeter()",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::METER:129"
+      "src/openspec_archaeologist/metrics.py::METER:150"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3849,7 +3849,7 @@
     "original_does": "Живой вызов GigaChat.",
     "product_does": "Plain text completion.",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::ask:113"
+      "src/openspec_archaeologist/llm.py::ask:135"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3892,7 +3892,7 @@
     "original_does": "Вызов инструментов через GigaChat.",
     "product_does": "Return a validated ``schema`` instance (structured/controlled generation).",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::structured:123"
+      "src/openspec_archaeologist/llm.py::structured:145"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3959,7 +3959,7 @@
     "original_does": "Доп. материал об ошибках MAS: галлюцинации, конфликты, память, уязвимости, трассировка.",
     "product_does": "Run ``fn`` with bounded exponential-backoff retries (course: error handling).",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::with_retry:72"
+      "src/openspec_archaeologist/llm.py::with_retry:92"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -4038,7 +4038,7 @@
     "original_does": "Weak/strong модели и fallback.",
     "product_does": "Run ``fn`` with bounded exponential-backoff retries (course: error handling).",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::with_retry:72"
+      "src/openspec_archaeologist/llm.py::with_retry:92"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,

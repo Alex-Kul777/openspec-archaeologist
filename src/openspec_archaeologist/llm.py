@@ -46,20 +46,40 @@ def available_providers() -> list[str]:
 
 
 @lru_cache(maxsize=8)
-def _client(provider: str, model: str, base_url: str, api_key: str, temperature: float) -> ChatOpenAI:
-    return ChatOpenAI(
-        model=model,
-        api_key=api_key,
-        base_url=base_url,
-        temperature=temperature,
-    )
+def _client(
+    provider: str, model: str, base_url: str, api_key: str, temperature: float,
+    max_tokens: int | None = None, request_timeout: float | None = None,
+    max_retries: int | None = None, reasoning_effort: str | None = None,
+) -> ChatOpenAI:
+    """Build a client with hard safety caps (cost control, course 7 / ADR).
+
+    ``max_tokens`` prevents runaway generations (a single unbounded call once
+    produced 128k output tokens), ``request_timeout`` caps hangs, and
+    ``reasoning_effort`` keeps reasoning-model output (and cost) bounded.
+    """
+    kwargs: dict = {
+        "model": model,
+        "api_key": api_key,
+        "base_url": base_url,
+        "temperature": temperature,
+    }
+    if max_tokens:
+        kwargs["max_tokens"] = max_tokens
+    if request_timeout:
+        kwargs["request_timeout"] = request_timeout
+    if max_retries is not None:
+        kwargs["max_retries"] = max_retries
+    # reasoning_effort is only accepted by reasoning models (gpt-5.x / o-series).
+    if reasoning_effort and model.split("/")[-1].startswith(("gpt-5", "o1", "o3", "o4")):
+        kwargs["reasoning_effort"] = reasoning_effort
+    return ChatOpenAI(**kwargs)
 
 
 #: Obvious permanent client errors that must NOT be retried (bad keys, 4xx, schema errors).
 _PERMANENT_HINTS = (
     "401", "403", "400", "unauthorized", "forbidden", "invalid api key",
     "invalid_api_key", "authentication", "permission denied", "validation error",
-    "bad request",
+    "bad request", "budget exceeded", "budget_exceeded", "budgetexceeded",
 )
 
 
@@ -101,13 +121,15 @@ def with_retry(
 def strong(temperature: float = 0.0) -> ChatOpenAI:
     """Client for reasoning-heavy steps (Analyst, SpecAuthor, Validator)."""
     s = Settings.from_env()
-    return _client(s.provider, s.model_strong, s.base_url, s.api_key, temperature)
+    return _client(s.provider, s.model_strong, s.base_url, s.api_key, temperature,
+                   s.max_tokens, s.request_timeout, s.max_retries, s.reasoning_effort)
 
 
 def fast(temperature: float = 0.0) -> ChatOpenAI:
     """Client for cheap steps (routing, extraction)."""
     s = Settings.from_env()
-    return _client(s.provider, s.model_fast, s.base_url, s.api_key, temperature)
+    return _client(s.provider, s.model_fast, s.base_url, s.api_key, temperature,
+                   s.max_tokens, s.request_timeout, s.max_retries, s.reasoning_effort)
 
 
 def ask(system: str, user: str, *, model: str = "strong", temperature: float = 0.0) -> str:

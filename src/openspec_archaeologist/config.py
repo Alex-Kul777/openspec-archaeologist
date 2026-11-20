@@ -37,6 +37,12 @@ class Settings:
     embedding_model: str
     tavily_api_key: str | None
     temperature: float = 0.0
+    #: Safety caps — guard against runaway generations (see docs/adr/ADR.md).
+    max_tokens: int = 2048
+    request_timeout: float = 120.0
+    max_retries: int = 1
+    reasoning_effort: str | None = "low"
+    budget_usd: float | None = None
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -72,4 +78,9 @@ class Settings:
             model_fast=model_fast,
             embedding_model=os.environ.get("EMBEDDING_MODEL", "text-embedding-3-small"),
             tavily_api_key=os.environ.get("TAVILY_API_KEY") or None,
+            max_tokens=int(os.environ.get("LLM_MAX_TOKENS", "2048")),
+            request_timeout=float(os.environ.get("LLM_TIMEOUT_S", "120")),
+            max_retries=int(os.environ.get("LLM_MAX_RETRIES", "1")),
+            reasoning_effort=(os.environ.get("LLM_REASONING_EFFORT", "low").strip() or None),
+            budget_usd=(float(os.environ["LLM_BUDGET_USD"]) if os.environ.get("LLM_BUDGET_USD") else None),
         )
