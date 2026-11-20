@@ -1,6 +1,6 @@
 # Что несём в продукт — по уникальным символам
 
-По одной строке на **уникальный** символ продукта (первый блок-источник). Всего: **70** (из 200 блоков курса). Дубли, «инфра» и чистые концепты исключены — это аудит, а не продукт.
+По одной строке на **уникальный** символ продукта (первый блок-источник). Всего: **64** (из 200 блоков курса). Дубли, «инфра» и чистые концепты исключены — это аудит, а не продукт.
 
 | № источника | Раздел (блок) | Что делает в продукте | Символ продукта (строка) | Ещё ссылок |
 |---|---|---|---|---|
@@ -9,7 +9,6 @@
 | 1.4 | API Open AI | Один OpenAI-совместимый интерфейс с парами моделей (`strong`/`fast`); провайдер выбирается переменной `LLM_PROVIDER` —… | `src/openspec_archaeologist/config.py::Settings.from_env` | — |
 | 1.4 | API Open AI | Один OpenAI-совместимый интерфейс с парами моделей (`strong`/`fast`); провайдер выбирается переменной `LLM_PROVIDER` —… | `src/openspec_archaeologist/llm.py::available_providers:34` | 1 |
 | 1.5 | Диалоговый режим | История живёт в состоянии графа — канал `messages` (`Annotated[list, add_messages]`), а не в списке внутри ячейки; это… | `src/openspec_archaeologist/state.py::ArchaeologistState:17` | 1 |
-| 1.5 | Диалоговый режим | История живёт в состоянии графа — канал `messages` (`Annotated[list, add_messages]`), а не в списке внутри ячейки; это… | `src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__` | 1 |
 | 1.6 | Как работают LLM | Минимальный текстовый вызов спрятан за `llm.ask(system, user)`; рабочий путь крю — `llm.structured(...)` с pydantic-схе… | `src/openspec_archaeologist/llm.py::ask:135` | 3 |
 | 1.8 | Структурированная генерация LLM | Это фундамент: все схемы собраны в `src/openspec_archaeologist/models.py` и валидируются pydantic, поэтому брак LLM отс… | `src/openspec_archaeologist/models.py::DomainCandidate:46` | 3 |
 | 10.29 | Функция запуска полного ассистента | `cli.run(repo_path)` — полный прогон: клон/анализ → граф → спеки → отчёт; та же функция за MCP-инструментом analyze_rep… | `src/openspec_archaeologist/cli.py::run` | — |
@@ -17,7 +16,6 @@
 | 10.9 | Разбиение документов на чанки | CodeIndex режет файлы на чанки по ~60 строк с путями и номерами строк — чанк атомарен для поиска. | `src/openspec_archaeologist/tools.py::CodeIndex.build` | — |
 | 11.3 | Зачем нужна мультимодальность | Один канал (текст) + один артефакт-изображение: SVG-диаграмма доменов — то, что человек читает глазами, а модель пишет… | `src/openspec_archaeologist/diagram.py::render_domain_svg:47` | — |
 | 11.4 | Coordinated Representation | Текст (спеки) и изображение (диаграмма) — координированные представления одного домена: `mermaid`-текст и SVG рисуют од… | `src/openspec_archaeologist/diagram.py::mermaid:37` | — |
-| 11.5 | Концепции fusion: этапы интеграции | Поздний fusion: домены и связи (текст) собираются в модели `DomainMap`, рендер SVG — отдельный детерминированный шаг по… | `src/openspec_archaeologist/models.py::DomainMap.model_fields` | — |
 | 13.1 | Введение | Требование «Обработка ошибок и трассировка»: evidence-grounding + fidelity-gate Validator'а, `with_retry` на LLM-вызова… | `src/openspec_archaeologist/llm.py::with_retry:92` | — |
 | 13.6 | Некорректная работа с памятью и состоянием системы | Защита: тримминг лога (KEEP_LAST=8), бюджеты токенов, rolling summary (З3) — состояние не переполняется. | `src/openspec_archaeologist/memory.py::KEEP_LAST:21` | — |
 | 13.6 | Некорректная работа с памятью и состоянием системы | Защита: тримминг лога (KEEP_LAST=8), бюджеты токенов, rolling summary (З3) — состояние не переполняется. | `src/openspec_archaeologist/memory.py::SCRATCH_BUDGET:24` | — |
@@ -26,7 +24,7 @@
 | 2.12 | Рефлектор (Reflector) | Если Validator вернул `ok=false` и бюджет циклов не исчерпан — возврат к SpecAuthor. Это **паттерн №2** критерия 2. | `src/openspec_archaeologist/crew/router.py::reflect:21` | — |
 | 2.12 | Рефлектор (Reflector) | Если Validator вернул `ok=false` и бюджет циклов не исчерпан — возврат к SpecAuthor. Это **паттерн №2** критерия 2. | `src/openspec_archaeologist/models.py::Critique:124` | 1 |
 | 2.15 | Фильтр (Guardrails) | Validator считает fidelity/coverage и помечает `fabricated`/`contradiction`; плюс машинная проверка формы — `openspec v… | `src/openspec_archaeologist/models.py::CritiqueIssue:113` | — |
-| 2.9 | Генератор запроса (Query generator) | Analyst превращает карту кода в плановое разложение на домены (DomainMap). | `src/openspec_archaeologist/models.py::DomainMap:56` | 3 |
+| 2.9 | Генератор запроса (Query generator) | Analyst превращает карту кода в плановое разложение на домены (DomainMap). | `src/openspec_archaeologist/models.py::DomainMap:56` | 2 |
 | 3.11 | Основные виды памяти | Краткосрочная — `messages` c редьюсером `add_messages`; долгосрочная — файлы `memory/*.md`. | `src/openspec_archaeologist/memory.py::MEMORY_DIR:27` | 1 |
 | 3.12 | Особенности управления состоянием | Каждый узел (например Explorer) возвращает только свои каналы — LangGraph сливает их в состояние. | `src/openspec_archaeologist/crew/explorer.py::explore:30` | — |
 | 3.17 | Дополнительные материалы | Соответствие доп. материалам фиксируется отдельными требованиями change (GigaChat, ошибки, мультимодальность). | `src/openspec_archaeologist/memory.py::MEMORY_DIR.resolve` | — |
@@ -40,18 +38,14 @@
 | 4.11 | Риски и потенциальные проблемы | Митигируется строгим Validator'ом (ok только при fidelity≥0.8 без fabricated), бюджетом циклов и A2A-состоянием failed. | `src/openspec_archaeologist/crew/validator.py::SYSTEM:18` | — |
 | 4.3 | KQML (Knowledge Query and Manipulation Language) | KQML как таковой не порождается: взят его принцип — перформативы сообщений (request/inform/critique/revise/done). | `src/openspec_archaeologist/a2a.py::A2AMessage.performative` | — |
 | 4.3 | KQML (Knowledge Query and Manipulation Language) | KQML как таковой не порождается: взят его принцип — перформативы сообщений (request/inform/critique/revise/done). | `src/openspec_archaeologist/a2a.py::A2AMessage:22` | — |
-| 4.3 | KQML (Knowledge Query and Manipulation Language) | KQML как таковой не порождается: взят его принцип — перформативы сообщений (request/inform/critique/revise/done). | `src/openspec_archaeologist/a2a.py::A2AMessage.__dataclass_fields__` | — |
-| 4.3 | KQML (Knowledge Query and Manipulation Language) | KQML как таковой не порождается: взят его принцип — перформативы сообщений (request/inform/critique/revise/done). | `src/openspec_archaeologist/a2a.py::A2AMessage.__doc__` | — |
 | 4.5 | Протоколы взаимодействия агентов | В продукте реализован A2A-подмножество: конверты + жизненный цикл задачи. | `src/openspec_archaeologist/a2a.py::A2ATask:45` | 2 |
 | 4.7 | 1. Системные инструкции (промпты) | Каждая LLM-персона имеет строгий SYSTEM с форматом выхода (structured output). | `src/openspec_archaeologist/crew/spec_author.py::SYSTEM:16` | — |
 | 5.16 | Преимущества протоколов при создании мультиагентных систем | Весь обмен — transcript задач: можно аудитить каждый шаг; транспорт in-process заменяется HTTP без изменения агентов. | `src/openspec_archaeologist/a2a.py::A2ATask.transcript` | — |
-| 6.4 | Пример работы ChromaDB | ChromaDB не порождается: тот же паттерн chunk→embed→top-k реализован in-memory в `CodeIndex` (ADR-010). | `src/openspec_archaeologist/tools.py::CodeIndex:122` | 2 |
+| 6.4 | Пример работы ChromaDB | ChromaDB не порождается: тот же паттерн chunk→embed→top-k реализован in-memory в `CodeIndex` (ADR-010). | `src/openspec_archaeologist/tools.py::CodeIndex:122` | 1 |
 | 7.13 | Общая идея Retrieval | Косинусная близость эмбеддингов запроса и чанков кода (`text-embedding-3-small`). | `src/openspec_archaeologist/tools.py::CodeIndex.search` | — |
-| 7.18 | Итоги | Критерий 5 закрыт: LLM-узлы используют ≥2 инструмента, включая RAG-поиск по коду. | `src/openspec_archaeologist/tools.py::CodeIndex.__name__` | — |
 | 7.3 | Общая схема работы инструментов | Узлы крю вызывают инструменты и вкладывают результаты в промпт LLM (grounding). | `src/openspec_archaeologist/tools.py::analyze_repo:43` | — |
 | 7.4 | Инструменты Open AI в Python | Вместо свободного function-calling — pydantic-схемы: каждый LLM-шаг возвращает валидированный объект. | `src/openspec_archaeologist/llm.py::active_provider:29` | 1 |
 | 7.9 | Представление инструментов в LLM | Контракты заданы docstrings + pydantic-моделями (`RepoAnalysis`, `DomainMap`, `Critique`) — LLM получает типизированный… | `src/openspec_archaeologist/models.py::RepoAnalysis:18` | — |
-| 7.9 | Представление инструментов в LLM | Контракты заданы docstrings + pydantic-моделями (`RepoAnalysis`, `DomainMap`, `Critique`) — LLM получает типизированный… | `src/openspec_archaeologist/models.py::RepoAnalysis.model_fields` | — |
 | 8.3 | Что такое MCP | Инструменты крю экспонированы внешним хостам через FastMCP-сервер (stdio-транспорт). | `src/openspec_archaeologist/mcp_server.py::mcp:19` | 1 |
 | 8.3 | Что такое MCP | Инструменты крю экспонированы внешним хостам через FastMCP-сервер (stdio-транспорт). | `src/openspec_archaeologist/mcp_server.py::mcp.list_tools` | — |
 | 8.3 | Что такое MCP | Инструменты крю экспонированы внешним хостам через FastMCP-сервер (stdio-транспорт). | `src/openspec_archaeologist/mcp_server.py::mcp.name` | — |

@@ -100,8 +100,7 @@
     "product_ru": "История живёт в состоянии графа — канал `messages` (`Annotated[list, add_messages]`), а не в списке внутри ячейки; это…",
     "product_doc": "Shared state threaded through the agent crew.",
     "symbols": [
-      "src/openspec_archaeologist/state.py::ArchaeologistState:17",
-      "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
+      "src/openspec_archaeologist/state.py::ArchaeologistState:17"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -269,8 +268,7 @@
     "product_ru": "`ArchaeologistState` — единый источник правды по ходу графа (repo, domains, reconstruction, critique, log, a2a, metrics…",
     "product_doc": "Shared state threaded through the agent crew.",
     "symbols": [
-      "src/openspec_archaeologist/state.py::ArchaeologistState:17",
-      "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
+      "src/openspec_archaeologist/state.py::ArchaeologistState:17"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -645,8 +643,7 @@
     "product_ru": "Разделены физически: память — каналы `messages`/`scratch`/`log`, состояние — `ArchaeologistState`.",
     "product_doc": "Shared state threaded through the agent crew.",
     "symbols": [
-      "src/openspec_archaeologist/state.py::ArchaeologistState:17",
-      "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
+      "src/openspec_archaeologist/state.py::ArchaeologistState:17"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -776,8 +773,7 @@
     "product_doc": "Shared state threaded through the agent crew.",
     "symbols": [
       "src/openspec_archaeologist/memory.py::MEMORY_DIR:27",
-      "src/openspec_archaeologist/state.py::ArchaeologistState:17",
-      "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
+      "src/openspec_archaeologist/state.py::ArchaeologistState:17"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -819,8 +815,7 @@
     "product_ru": "Каналы состояния разделены по роли: рабочие данные, память, трассировка.",
     "product_doc": "Shared state threaded through the agent crew.",
     "symbols": [
-      "src/openspec_archaeologist/state.py::ArchaeologistState:17",
-      "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
+      "src/openspec_archaeologist/state.py::ArchaeologistState:17"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -862,8 +857,7 @@
     "product_ru": "`ArchaeologistState` — единственный источник правды для всей крю.",
     "product_doc": "Shared state threaded through the agent crew.",
     "symbols": [
-      "src/openspec_archaeologist/state.py::ArchaeologistState:17",
-      "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
+      "src/openspec_archaeologist/state.py::ArchaeologistState:17"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -965,9 +959,7 @@
     "product_doc": "One protocol message between two agents.",
     "symbols": [
       "src/openspec_archaeologist/a2a.py::A2AMessage.performative",
-      "src/openspec_archaeologist/a2a.py::A2AMessage:22",
-      "src/openspec_archaeologist/a2a.py::A2AMessage.__dataclass_fields__",
-      "src/openspec_archaeologist/a2a.py::A2AMessage.__doc__"
+      "src/openspec_archaeologist/a2a.py::A2AMessage:22"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1271,8 +1263,7 @@
     "product_ru": "Главный граф — иерархия: оркестратор (условные рёбра) над узлами-персонами; их обмен пишется в канал `a2a`.",
     "product_doc": "Shared state threaded through the agent crew.",
     "symbols": [
-      "src/openspec_archaeologist/state.py::ArchaeologistState:17",
-      "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
+      "src/openspec_archaeologist/state.py::ArchaeologistState:17"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1857,8 +1848,7 @@
     "product_ru": "Контракты заданы docstrings + pydantic-моделями (`RepoAnalysis`, `DomainMap`, `Critique`) — LLM получает типизированный…",
     "product_doc": "Passive filesystem scan of the target repository (adapted from sdd-trainer).",
     "symbols": [
-      "src/openspec_archaeologist/models.py::RepoAnalysis:18",
-      "src/openspec_archaeologist/models.py::RepoAnalysis.model_fields"
+      "src/openspec_archaeologist/models.py::RepoAnalysis:18"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2040,12 +2030,11 @@
     "product_ru": "Критерий 5 закрыт: LLM-узлы используют ≥2 инструмента, включая RAG-поиск по коду.",
     "product_doc": "Tiny local vector index: chunk → embed → cosine search.",
     "symbols": [
-      "src/openspec_archaeologist/tools.py::CodeIndex:122",
-      "src/openspec_archaeologist/tools.py::CodeIndex.__name__"
+      "src/openspec_archaeologist/tools.py::CodeIndex:122"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "status": "частично"
+    "status": "дубль"
   },
   {
     "no": "7.19",
@@ -3174,8 +3163,7 @@
     "product_ru": "`src/openspec_archaeologist/state.py::ArchaeologistState` — единое состояние с add_messages для краткосрочной памяти ди…",
     "product_doc": "Shared state threaded through the agent crew.",
     "symbols": [
-      "src/openspec_archaeologist/state.py::ArchaeologistState:17",
-      "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
+      "src/openspec_archaeologist/state.py::ArchaeologistState:17"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3641,12 +3629,11 @@
     "product_ru": "Поздний fusion: домены и связи (текст) собираются в модели `DomainMap`, рендер SVG — отдельный детерминированный шаг по…",
     "product_doc": "Output of the Analyst persona: the domain decomposition of the repo.",
     "symbols": [
-      "src/openspec_archaeologist/models.py::DomainMap:56",
-      "src/openspec_archaeologist/models.py::DomainMap.model_fields"
+      "src/openspec_archaeologist/models.py::DomainMap:56"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "status": "частично"
+    "status": "дубль"
   },
   {
     "no": "11.6",
@@ -3857,8 +3844,7 @@
     "product_ru": "Диалог агентов — список сообщений в `ArchaeologistState` (add_messages); провайдер прозрачен для формата.",
     "product_doc": "Shared state threaded through the agent crew.",
     "symbols": [
-      "src/openspec_archaeologist/state.py::ArchaeologistState:17",
-      "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
+      "src/openspec_archaeologist/state.py::ArchaeologistState:17"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,

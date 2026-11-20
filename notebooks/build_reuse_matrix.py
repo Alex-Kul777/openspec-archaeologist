@@ -203,7 +203,7 @@ def block_symbols(tokens, api, code):
     out, seen, doc = [], set(), ""
     for r in refs:
         p, sym, line = resolve_symbol(r)
-        if not sym or sym in seen or p is None or sym.startswith("__"):
+        if not sym or sym in seen or p is None or sym.startswith("__") or _NOISE.search(sym):
             continue
         seen.add(sym)
         out.append(fmt(p, sym, line))
@@ -214,6 +214,10 @@ def block_symbols(tokens, api, code):
 
 def norm(sym: str) -> str:
     return re.sub(r":\d+$", "", sym)
+
+
+#: Attribute-access pseudo-symbols that are not real product code artifacts.
+_NOISE = re.compile(r"\.(__\w+__|model_fields|__dataclass_fields__)$")
 
 
 def main() -> int:
