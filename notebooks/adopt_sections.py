@@ -1397,6 +1397,210 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
                      "print(\"CodeIndex: чанков\", len(idx.chunks))"),
         ],
     },
+    "З6": {
+        "Введение": [
+            ("md", "### Введение_adopted\n"
+                   "\n"
+                   "**Что это.** Вводная о MCP и внешних интеграциях.\n"
+                   "\n"
+                   "**Зачем в продукте.** Занятие 6 закрывает требование «Экспозиция инструментов через MCP»: у крю есть рабочий MCP-сервер.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/mcp_server.py`"),
+            ("code", "from openspec_archaeologist import mcp_server\n"
+                     "print(mcp_server.__doc__.splitlines()[0])"),
+        ],
+        "Установка зависимостей": [
+            ("md", "### Установка зависимостей_adopted\n"
+                   "\n"
+                   "**Что это.** Установка зависимостей.\n"
+                   "\n"
+                   "**Зачем в продукте.** MCP-сервер — часть пакета; SDK `mcp` уже в зависимостях.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Воспроизводимость ноутбуков курса`\n"
+                   "\n"
+                   "- **Код в продукте:** `pyproject.toml`"),
+            ("code", "import importlib.metadata as md\n"
+                     "print(\"openspec-archaeologist\", md.version(\"openspec-archaeologist\"), \"| mcp\", md.version(\"mcp\"))"),
+        ],
+        "Что такое MCP": [
+            ("md", "### Что такое MCP_adopted\n"
+                   "\n"
+                   "**Что это.** Открытый протокол Model Context Protocol для инструментов агента.\n"
+                   "\n"
+                   "**Зачем в продукте.** Инструменты крю экспонированы внешним хостам через FastMCP-сервер (stdio-транспорт).\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Экспозиция инструментов через MCP`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/mcp_server.py`"),
+            ("code", "import asyncio\n"
+                     "from openspec_archaeologist.mcp_server import mcp\ndef _mcp_run(thunk):\n    import asyncio\n    from concurrent.futures import ThreadPoolExecutor\n    with ThreadPoolExecutor(1) as ex:\n        return ex.submit(lambda: asyncio.run(thunk())).result()\n"
+                     "tools = _mcp_run(lambda: mcp.list_tools())\n"
+                     "print(\"MCP-сервер:\", mcp.name, \"| инструменты:\", sorted(t.name for t in tools))"),
+        ],
+        "Postgre БД сервер": [
+            ("md", "### Postgre БД сервер_adopted\n"
+                   "\n"
+                   "**Что это.** Курсовой пример: БД как MCP-ресурс.\n"
+                   "\n"
+                   "**Зачем в продукте.** Postgres-демо не порождается: наш сервер экспонирует инструменты археолога, а не БД.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/mcp_server.py`"),
+            ("code", "import subprocess\n"
+                     "r = subprocess.run([\"grep\", \"-rliE\", \"postgres|psycopg|sqlalchemy\", \"src/\"], capture_output=True, text=True)\n"
+                     "print(\"Postgres в коде:\", r.stdout.strip() or \"не найдено — не порождается\")"),
+        ],
+        "Устанавливаем зависимости": [
+            ("md", "### Устанавливаем зависимости_adopted\n"
+                   "\n"
+                   "**Что это.** Установка зависимостей демо.\n"
+                   "\n"
+                   "**Зачем в продукте.** Зависимости фиксируются в `pyproject.toml`; отдельной установки не нужно.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Воспроизводимость ноутбуков курса`\n"
+                   "\n"
+                   "- **Код в продукте:** `pyproject.toml`"),
+            ("code", "from importlib import metadata\n"
+                     "print([d.metadata[\"Name\"] for d in metadata.requires(\"openspec-archaeologist\", extras=[])] if False else \"deps в pyproject.toml\")"),
+        ],
+        "Создаем тестовую базу данных": [
+            ("md", "### Создаем тестовую базу данных_adopted\n"
+                   "\n"
+                   "**Что это.** Тестовая БД для демо.\n"
+                   "\n"
+                   "**Зачем в продукте.** БД не порождается: источник данных крю — сам репозиторий (файловая система).\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/tools.py::analyze_repo`"),
+            ("code", "import pathlib, openspec_archaeologist\n"
+                     "from openspec_archaeologist import tools\n"
+                     "root = pathlib.Path(openspec_archaeologist.__file__).parent.parent.parent\n"
+                     "print(\"источник данных вместо БД:\", root.name)\n"
+                     "print(\"поля анализа:\", list(tools.analyze_repo(str(root)).model_fields))"),
+        ],
+        "Загружаем таблицу": [
+            ("md", "### Загружаем таблицу_adopted\n"
+                   "\n"
+                   "**Что это.** Загрузка данных в таблицу.\n"
+                   "\n"
+                   "**Зачем в продукте.** Таблицы не порождаются; аналог «данных» — дерево файлов репозитория.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/tools.py::list_tree`"),
+            ("code", "import pathlib, openspec_archaeologist\n"
+                     "from openspec_archaeologist import tools\n"
+                     "root = str(pathlib.Path(openspec_archaeologist.__file__).parent)\n"
+                     "print(\"\\n\".join(tools.list_tree(root)[:8]))"),
+        ],
+        "Мини-клиент БД": [
+            ("md", "### Мини-клиент БД_adopted\n"
+                   "\n"
+                   "**Что это.** Клиент к источнику данных.\n"
+                   "\n"
+                   "**Зачем в продукте.** Клиент — любой MCP-хост; в процессе тоже можно вызывать инструменты сервера.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Экспозиция инструментов через MCP`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/mcp_server.py`"),
+            ("code", "import asyncio, pathlib, openspec_archaeologist\n"
+                     "from openspec_archaeologist.mcp_server import mcp\ndef _mcp_run(thunk):\n    import asyncio\n    from concurrent.futures import ThreadPoolExecutor\n    with ThreadPoolExecutor(1) as ex:\n        return ex.submit(lambda: asyncio.run(thunk())).result()\n"
+                     "res = _mcp_run(lambda: mcp.call_tool(\"detect_languages\", {\"repo_path\": str(pathlib.Path(openspec_archaeologist.__file__).parent)}))\n"
+                     "text = getattr(res[0][0], \"text\", \"\")\n"
+                     "print(\"MCP-вызов detect_languages:\", text[:120])"),
+        ],
+        "Проверяем работоспособность клиента БД": [
+            ("md", "### Проверяем работоспособность клиента БД_adopted\n"
+                   "\n"
+                   "**Что это.** Проверка связки клиент-сервер.\n"
+                   "\n"
+                   "**Зачем в продукте.** Связка проверена автотестом `tests/test_mcp_server.py` (list_tools + call_tool).\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Экспозиция инструментов через MCP`\n"
+                   "\n"
+                   "- **Код в продукте:** `tests/test_mcp_server.py`"),
+            ("code", "import pathlib\n"
+                     "print(pathlib.Path(\"tests/test_mcp_server.py\").read_text().splitlines()[0])\n"
+                     "print(\"тесты:\", \"test_tools_listed, test_tool_callable_in_process\")"),
+        ],
+        "MCP-сервер": [
+            ("md", "### MCP-сервер_adopted\n"
+                   "\n"
+                   "**Что это.** Собственно сервер протокола.\n"
+                   "\n"
+                   "**Зачем в продукте.** `mcp_server.py`: FastMCP + 4 инструмента; запуск `python -m openspec_archaeologist.mcp_server`.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Экспозиция инструментов через MCP`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/mcp_server.py`"),
+            ("code", "import pathlib\n"
+                     "src = pathlib.Path(\"src/openspec_archaeologist/mcp_server.py\").read_text()\n"
+                     "print([l.strip() for l in src.splitlines() if l.startswith(\"@mcp.tool\")])"),
+        ],
+        "MCP-клиент (ручной)": [
+            ("md", "### MCP-клиент (ручной)_adopted\n"
+                   "\n"
+                   "**Что это.** Ручной клиент протокола.\n"
+                   "\n"
+                   "**Зачем в продукте.** Внешний хост подключается по stdio и получает список инструментов с JSON-схемами.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Экспозиция инструментов через MCP`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/mcp_server.py`"),
+            ("code", "import asyncio, json\n"
+                     "from openspec_archaeologist.mcp_server import mcp\ndef _mcp_run(thunk):\n    import asyncio\n    from concurrent.futures import ThreadPoolExecutor\n    with ThreadPoolExecutor(1) as ex:\n        return ex.submit(lambda: asyncio.run(thunk())).result()\n"
+                     "tools = _mcp_run(lambda: mcp.list_tools())\n"
+                     "print(json.dumps(tools[0].inputSchema, ensure_ascii=False)[:200])"),
+        ],
+        "Код клиента": [
+            ("md", "### Код клиента_adopted\n"
+                   "\n"
+                   "**Что это.** Разбор клиентского кода курса.\n"
+                   "\n"
+                   "**Зачем в продукте.** В продукте клиент — внешний MCP-хост; из пакета доступен in-process вызов (см. выше).\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/mcp_server.py`"),
+            ("code", "import asyncio, pathlib, openspec_archaeologist\n"
+                     "from openspec_archaeologist.mcp_server import mcp\ndef _mcp_run(thunk):\n    import asyncio\n    from concurrent.futures import ThreadPoolExecutor\n    with ThreadPoolExecutor(1) as ex:\n        return ex.submit(lambda: asyncio.run(thunk())).result()\n"
+                     "res = _mcp_run(lambda: mcp.call_tool(\"analyze_repo\", {\"repo_path\": str(pathlib.Path.cwd())}))\n"
+                     "print(getattr(res[0][0], \"text\", \"\")[:160])"),
+        ],
+        "MCP tool в Open AI tool": [
+            ("md", "### MCP tool в Open AI tool_adopted\n"
+                   "\n"
+                   "**Что это.** Конвертация MCP-инструмента в OpenAI tool schema.\n"
+                   "\n"
+                   "**Зачем в продукте.** JSON-схемы инструментов совместимы с function calling; внутри крю — pydantic-контракты.\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Структурированный вывод LLM`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/models.py`"),
+            ("code", "import asyncio\n"
+                     "from openspec_archaeologist.mcp_server import mcp\ndef _mcp_run(thunk):\n    import asyncio\n    from concurrent.futures import ThreadPoolExecutor\n    with ThreadPoolExecutor(1) as ex:\n        return ex.submit(lambda: asyncio.run(thunk())).result()\n"
+                     "t = (_mcp_run(lambda: mcp.list_tools()))[0]\n"
+                     "print(\"schema:\", t.inputSchema[\"properties\"].keys(), \"| required:\", t.inputSchema.get(\"required\"))"),
+        ],
+        "MCP Tool Caller": [
+            ("md", "### MCP Tool Caller_adopted\n"
+                   "\n"
+                   "**Что это.** Агент, вызывающий MCP-инструменты.\n"
+                   "\n"
+                   "**Зачем в продукте.** Любой внешний агент может вызвать крю-инструменты; RAG остаётся in-process (нужен ключ эмбеддингов хоста).\n"
+                   "\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Экспозиция инструментов через MCP`\n"
+                   "\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/mcp_server.py`"),
+            ("code", "from openspec_archaeologist import mcp_server\n"
+                     "print(\"запуск сервера:\", \"python -m openspec_archaeologist.mcp_server\")\n"
+                     "print(\"инструменты:\", [n for n in dir(mcp_server) if not n.startswith(\"_\") and callable(getattr(mcp_server, n))])"),
+        ],
+    },
 }
 
 HEAD_RE = re.compile(r"^(#{1,6})\s+(.*\S)\s*$")

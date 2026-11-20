@@ -18,6 +18,7 @@ dev = ["pytest>=8", "ruff>=0.6"]
 
 [project.scripts]
 openspec-archaeologist = "openspec_archaeologist.cli:main"
+openspec-archaeologist-mcp = "openspec_archaeologist.mcp_server:main"
 
 [build-system]
 requires = ["setuptools>=68"]
