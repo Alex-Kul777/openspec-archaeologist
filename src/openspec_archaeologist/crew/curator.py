@@ -1,0 +1,84 @@
+"""Persona: Curator — assembles the reconstructed OpenSpec directory on disk.
+
+Writes ``openspec/specs/<domain>/spec.md`` (Requirement + Scenario), a change
+folder with ``proposal.md`` / ``design.md`` / ``tasks.md``, and a
+``config.yaml`` marker (ADR-005: full change-cycle artefacts).
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+from ..models import Reconstruction, SpecDraft
+from ..state import ArchaeologistState
+
+CHANGE_NAME = "reconstruct-base-specs"
+
+
+def render_spec_md(spec: SpecDraft) -> str:
+    """Render one ``spec.md`` in OpenSpec style."""
+    parts = [f"# {spec.domain} Specification", "", "## Purpose", spec.purpose, "", "## Requirements", ""]
+    for r in spec.requirements:
+        parts += [f"### Requirement: {r.name}", r.text, ""]
+        for sc in r.scenarios:
+            parts += [f"#### Scenario: {sc.name}", f"- **WHEN** {sc.when}", f"- **THEN** {sc.then}", ""]
+        if r.evidence:
+            parts += [f"_Evidence: {', '.join(r.evidence)}_", ""]
+    return "\n".join(parts).rstrip() + "\n"
+
+
+def render_proposal(recon: Reconstruction) -> str:
+    domains = ", ".join(s.domain for s in recon.specs)
+    return (
+        "# Reconstruct Base Specs\n\n"
+        "## Why\n\nThis repository predates Spec-Driven Development and has no `openspec/`. "
+        "Reconstructed automatically from the code by OpenSpec Archaeologist.\n\n"
+        f"## What Changes\n\nEstablish base specifications for domains: {domains}.\n\n"
+        f"## Impact\n\n{recon.summary}\n"
+    )
+
+
+def render_design(recon: Reconstruction) -> str:
+    parts = ["# Design\n"]
+    for s in recon.specs:
+        parts += [f"## {s.domain}", s.design or "_(no design notes)_", ""]
+    return "\n".join(parts).rstrip() + "\n"
+
+
+def render_tasks(recon: Reconstruction) -> str:
+    parts = ["# Tasks\n"]
+    for s in recon.specs:
+        parts.append(f"## {s.domain}")
+        for t in s.tasks:
+            mark = "x" if t.done else " "
+            ev = f" _(evidence: {', '.join(t.evidence)})_" if t.evidence else ""
+            parts.append(f"- [{mark}] {t.text}{ev}")
+        parts.append("")
+    return "\n".join(parts).rstrip() + "\n"
+
+
+def curate(state: ArchaeologistState) -> dict:
+    """Node: write the reconstructed ``openspec/`` tree; finalise ``final_specs``."""
+    recon: Reconstruction = state["reconstruction"]
+    out = Path(state.get("output_dir") or (Path(state["repo_path"]) / "openspec-reconstructed"))
+    (out / "specs").mkdir(parents=True, exist_ok=True)
+    change = out / "changes" / CHANGE_NAME
+    (change / "specs").mkdir(parents=True, exist_ok=True)
+
+    for s in recon.specs:
+        dom_dir = out / "specs" / s.domain
+        dom_dir.mkdir(parents=True, exist_ok=True)
+        (dom_dir / "spec.md").write_text(render_spec_md(s), encoding="utf-8")
+        (change / "specs" / s.domain).mkdir(parents=True, exist_ok=True)
+        (change / "specs" / s.domain / "spec.md").write_text(render_spec_md(s), encoding="utf-8")
+
+    (change / "proposal.md").write_text(render_proposal(recon), encoding="utf-8")
+    (change / "design.md").write_text(render_design(recon), encoding="utf-8")
+    (change / "tasks.md").write_text(render_tasks(recon), encoding="utf-8")
+    (out / "config.yaml").write_text(
+        'schema: spec-driven\ncontext: |\n  Reconstructed from code by OpenSpec Archaeologist.\n',
+        encoding="utf-8",
+    )
+
+    log = list(state.get("log", []))
+    log.append(f"[Curator] записано: {out}")
+    return {"final_specs": recon, "log": log, "output_dir": str(out)}

@@ -1,0 +1,82 @@
+"""CLI entry point.
+
+Usage::
+
+    python -m openspec_archaeologist.cli <repo_path_or_url> [--out DIR] [--no-rag]
+
+Clones a URL if needed, builds the RAG index, runs the crew, and writes a
+JSON report (reconstruction + critique + A2A transcript + metrics).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from pathlib import Path
+
+from . import __version__
+from .graph import run
+from .tools import CodeIndex, clone_repo
+
+
+def _maybe_clone(target: str) -> tuple[str, str]:
+    if target.startswith(("http://", "https://", "git@")):
+        path = clone_repo(target)
+        return path, target
+    return target, ""
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="openspec-archaeologist", description=__doc__)
+    ap.add_argument("repo", help="path or URL of the brownfield repository")
+    ap.add_argument("--out", default="", help="output dir for the reconstructed openspec/")
+    ap.add_argument("--max-cycles", type=int, default=2, help="Reflector loop budget")
+    ap.add_argument("--no-rag", action="store_true", help="disable the code RAG index")
+    ap.add_argument("--report", default="", help="where to write the JSON report")
+    args = ap.parse_args(argv)
+
+    repo_path, repo_url = _maybe_clone(args.repo)
+
+    index = None
+    if not args.no_rag:
+        print("[cli] строю RAG-индекс по коду…", flush=True)
+        index = CodeIndex(repo_path).build()
+
+    t0 = time.time()
+    final = run(
+        repo_path,
+        repo_url=repo_url,
+        output_dir=args.out,
+        max_cycles=args.max_cycles,
+        index=index,
+    )
+    elapsed = time.time() - t0
+
+    print("\n".join(final.get("log", [])))
+    critique = final.get("critique")
+    if critique:
+        print(f"\nИтог: fidelity={critique.fidelity_score:.2f} coverage={critique.coverage_score:.2f} "
+              f"ok={critique.ok} issues={len(critique.issues)}")
+    print(f"Время: {elapsed:.1f}s")
+
+    report = {
+        "version": __version__,
+        "repo_path": repo_path,
+        "repo_url": repo_url,
+        "elapsed_sec": round(elapsed, 1),
+        "analysis": final["analysis"].model_dump(),
+        "domains": final["domains"].model_dump() if final.get("domains") else None,
+        "reconstruction": final["reconstruction"].model_dump() if final.get("reconstruction") else None,
+        "critique": critique.model_dump() if critique else None,
+        "a2a": final.get("a2a", []),
+        "log": final.get("log", []),
+        "output_dir": final.get("output_dir", ""),
+    }
+    if args.report:
+        Path(args.report).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"Отчёт: {args.report}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

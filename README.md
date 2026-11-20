@@ -1,0 +1,76 @@
+# OpenSpec Archaeologist
+
+Агентская крю, которая **восстанавливает базовый набор OpenSpec-спек** (proposal, требования
+`SHALL`/`WHEN-THEN`, `design.md`, `tasks.md`) из **brownfield-репозитория** без `openspec/`.
+
+> Итоговый проект курса «Построение мультиагентной системы» (SberUniversity).
+> Фьюжн идей: переиспользование `sdd-trainer` + crew-подход (`crew_template`) +
+> гипотеза реверс-реконструкции спек.
+
+## О проекте
+
+Даём репозиторий — получаем каталог `openspec/`. Крю агентов (персон) проходит
+цикл: **Explorer → Analyst → SpecAuthor → Validator → Curator**, а Router и Reflector
+управляют ветвлением и ревизией. Каждое требование привязано к коду (RAG + оценка
+верности), поэтому спеки не «выдуманы», а восстановлены.
+
+**Проблема, которую решаем:** у команд есть рабочий код, но нет спецификаций (brownfield).
+OpenSpec умеет *накапливать* спеки через changes, но не *восстанавливать* их из кода —
+этот пробел закрывает проект.
+
+## Скринкаст
+
+<!-- TODO: ≤10 мин, ссылка на облако -->
+
+_(будет добавлено перед сдачей)_
+
+## Как запустить
+
+```bash
+cp .env.example .env          # впишите OPENAI_API_KEY (LiteLLM-ключ, sk-…)
+python3 -m venv .venv && . .venv/bin/activate
+pip install -e .
+openspec-archaeologist /path/to/repo --out ./out --report report.json
+# или по URL (сделает git clone):
+openspec-archaeologist https://github.com/Rai220/astra_elite --out ./out
+```
+
+## Архитектура
+
+```
+START → explore → analyze →「Router」→ spec_author → validate →「Reflector」→ curator → END
+                 explorer  analyst                 spec-author  validator            curator
+```
+
+- **State** (LangGraph): `code_map`, `domains`, `reconstruction`, `critique`, `cycles`, `a2a`, `log`.
+- **Паттерны MAS:** Router (выбор ветки) + Reflector (цикл ревизии, ≤ `max_cycles`).
+- **Агенты:** Explorer, Analyst, SpecAuthor, Validator, Curator. Протокол — **A2A**
+  (task lifecycle `submitted → working → input-required → completed`).
+- **Инструменты:** `analyze_repo`, `search_code` (RAG), `read_file`, `list_tree`, `search_docs`.
+- Домен-модель и решения: [`docs/CONTEXT.md`](docs/CONTEXT.md), [`docs/adr/ADR.md`](docs/adr/ADR.md).
+
+## Примеры с метриками
+
+Прогон на `astra_elite` (NOVA DRIFT, NES, без `openspec/`) и eval на `sdd-trainer`
+(ground truth). Заполняется по мере прогонов — см. `eval/`.
+
+| Репозиторий | Роль | Доменов | Требований | fidelity | coverage | время |
+|---|---|---|---|---|---|---|
+| astra_elite | demo | — | — | — | — | — |
+| sdd-trainer | ground truth | — | — | — | — | — |
+
+## Технологии
+
+Python 3.12 · LangGraph · langchain-openai · pydantic (structured output) ·
+OpenAI-совместимый API (`litellm.standard-data.ru`) · RAG на `text-embedding-3-small` ·
+A2A-протокол · git.
+
+## Ограничения
+
+- Глубина реконструкции — домены + требования + `design.md` + `tasks.md`; не полная
+  формальная верификация.
+- Целевые стеки v1: Python / C / JS (по расширениям); прочие — по мере надобности.
+
+## Лицензия и атрибуция
+
+См. [`NOTICE`](NOTICE). Часть утилит адаптирована из `Alex-Kul777/sdd-trainer` (MIT).

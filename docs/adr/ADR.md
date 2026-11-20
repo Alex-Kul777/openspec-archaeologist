@@ -65,3 +65,57 @@ Consequences:
   - + соответствие ноутбукам курса
   - + есть embedding-модель для RAG (критерий adv-3)
   - - ключ не в репозитории; у teacher — свой `.env` из `.env.example`
+
+## ADR-008: Стек — Python 3.12 + LangGraph 1.x + langchain-openai
+Date: 2026-11-20
+Status: accepted
+Context: Грилл Q1/Q3. Нужен оркестратор графа и LLM-обёртка, совместимые со стеком курса.
+Decision: Python 3.12, LangGraph 1.x, langchain-openai (OpenAI-совместимый клиент).
+Consequences:
+  - + переиспользуем паттерны и код sdd-trainer
+  - + локально уже есть python 3.12
+
+## ADR-009: Оркестрация — LangGraph, узлы-персоны
+Date: 2026-11-20
+Status: accepted
+Context: Грилл Q3. Нужен детерминированный граф с циклом ревизии.
+Decision: LangGraph; узлы = персоны (explore→analyze→route→spec_author→validate→curator). Router и Reflector — архитектурные паттерны.
+Consequences:
+  - + критерий 1 (LangGraph) и критерий 2 (≥2 паттерна) закрыты
+  - - цикл Reflector ограничен, чтобы не зациклиться
+
+## ADR-010: RAG по коду — локальное векторное хранилище
+Date: 2026-11-20
+Status: accepted
+Context: Грилл Q4. Агентам нужны релевантные фрагменты кода.
+Decision: Локальный FAISS/Chroma + `text-embedding-3-small` (litellm). Индекс строится на этапе explore.
+Consequences:
+  - + критерий adv-1 (RAG)
+  - - нужен доп. шаг индексации (может быть медленным на больших репо; ограничиваем размером)
+
+## ADR-011: Ингест репозитория — локальный git clone + файловый скан
+Date: 2026-11-20
+Status: accepted
+Context: Грилл Q5. Как читать код целевого репо.
+Decision: `git clone` (gh/URL) в temp, затем файловый скан (адаптация `analyze_repo` из sdd-trainer); GitHub API — только метаданные (лицензия, языки).
+Consequences:
+  - + работает офлайн после клона, не упирается в лимиты API
+  - - нужен git-доступ к private-репо
+
+## ADR-012: Метрика качества — валидатор + эмбеддинг-матчинг + LLM-judge
+Date: 2026-11-20
+Status: accepted
+Context: Грилл Q6. Нужен измеримый harness.
+Decision: `openspec validate` (структура) + сопоставление требований по эмбеддингам + LLM-judge по рубрике (fidelity) → precision/recall относительно ground truth (sdd-trainer).
+Consequences:
+  - + критерий 6 (метрика качества) закрыт
+  - - LLM-judge даёт шум; фиксируем промпт и температуру 0
+
+## ADR-013: Переиспользование sdd-trainer — копирование модулей с атрибуцией
+Date: 2026-11-20
+Status: accepted
+Context: Грилл Q7. Итоговый проект индивидуальный, форк нежелателен.
+Decision: Копируем нужное (`analyze_repo`, LLM-обёртка, MCP-задел) с атрибуцией в NOTICE; новую логику (крю реконструкции, RAG, A2A, метрики) пишем сами.
+Consequences:
+  - + чистая граница «новое vs заимствованное»
+  - - дублирование кода (осознанно)

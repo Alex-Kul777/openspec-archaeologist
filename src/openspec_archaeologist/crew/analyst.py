@@ -1,0 +1,46 @@
+"""Persona: Analyst — decomposes the repository into domains.
+
+Reads the CodeMap (+ README excerpt) and proposes kebab-case domains with
+grounded evidence. Structured output (ADR-005).
+"""
+from __future__ import annotations
+
+import json
+
+from .. import llm
+from ..models import CodeMap, DomainMap, RepoAnalysis
+from ..state import ArchaeologistState
+
+SYSTEM = """Ты — Analyst в агентской крю OpenSpec Archaeologist.
+Твоя задача — разложить brownfield-репозиторий на домены (подсистемы), каждому
+из которых потом будет соответствовать openspec/specs/<domain>/spec.md.
+
+Правила:
+- domain — kebab-case id на английском (например: trade-market, ship-upgrades).
+- Каждый домен должен опираться на реальные файлы/символы из карты кода (evidence).
+- 3–7 доменов; слишком мелкие не выделяй, слишком крупные — дроби.
+- Если часть репозитория сознательно не специфицируется (сборка, вендорные
+  библиотеки) — вынеси в out_of_scope.
+- Не выдумывай поведение, которого нет в коде/README."""
+
+
+def _user(code_map: CodeMap, analysis: RepoAnalysis) -> str:
+    return (
+        f"Анализ openspec/: {analysis.summary}\n\n"
+        f"Языки: {json.dumps(code_map.languages, ensure_ascii=False)}\n"
+        f"Top-level: {', '.join(code_map.top_level)}\n"
+        f"Точки входа: {', '.join(code_map.entry_points)}\n"
+        f"Модули: {', '.join(code_map.modules)}\n"
+        f"Тесты: {', '.join(code_map.tests)}\n\n"
+        f"README (фрагмент):\n{code_map.readme_excerpt}\n"
+    )
+
+
+def analyze(state: ArchaeologistState) -> dict:
+    """Node: produce ``domains`` (DomainMap) via structured LLM output."""
+    code_map = state["code_map"]
+    analysis = state["analysis"]
+    result = llm.structured(SYSTEM, _user(code_map, analysis), DomainMap)
+    log = list(state.get("log", []))
+    log.append(f"[Analyst] домены: {', '.join(d.name for d in result.domains)}")
+    return {"domains": result, "log": log}

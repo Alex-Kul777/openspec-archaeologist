@@ -1,0 +1,23 @@
+OpenSpec Archaeologist — attribution notice
+============================================
+
+This project reuses/adapts the following material.
+
+1) Alex-Kul777/sdd-trainer (MIT)
+   - `src/openspec_archaeologist/tools.py::analyze_repo` is adapted from
+     `src/sdd_trainer/core/tools.py::analyze_student_repo` and
+     `src/sdd_trainer/models.py::RepoAnalysis`.
+   - The "structured output" approach (pydantic schemas + tool_choice) follows
+     the same pattern used there.
+
+2) Fission-AI/OpenSpec
+   - The reconstructed artefact layout (`openspec/specs/<domain>/spec.md`,
+     `openspec/changes/<name>/{proposal,design,tasks}.md`) follows the OpenSpec
+     conventions.
+
+3) Rai220/crew_template
+   - The persona/crew structure (roles with narrow jobs, file-based memory) is
+     inspired by the crew template; persona cards live under `agents/`.
+
+4) mattpocock/skills (MIT)
+   - Workflow discipline (grilling/design-tree, to-spec) informed the planning.
