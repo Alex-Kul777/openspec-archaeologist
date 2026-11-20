@@ -3,15 +3,17 @@
 
 For every original markdown heading listed in ``ADOPTED[notebook]`` a mirror
 section ``<title>_adopted`` is inserted right after that section's content
-(i.e. just before the next markdown heading of the same-or-higher level).
-Each adopted section carries product specifics: how the course concept maps to
-``openspec_archaeologist`` + a runnable example code cell.
+(i.e. just before the next markdown heading of the same-or-higher level; the
+parent section's adopted block lands *after* its children).
+
+Each adopted section carries a standard header:
+    > Примечание. What it is and why it matters in the target product.
+    - Код в продукте: <path>
+    - Требование OpenSpec: <change → requirement> — SHALL…, WHEN/THEN
+followed by a runnable example code cell importing from ``openspec_archaeologist``.
 
 Usage:
     python notebooks/adopt_sections.py <in.ipynb> <out.ipynb> <notebook-key>
-
-Then feed ``<out.ipynb>`` to ``notebooks/adapt_and_run.py`` so the adopted
-cells are executed together with the rest.
 """
 from __future__ import annotations
 
@@ -25,10 +27,12 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
     "З1": {
         "Введение": [
             ("md", "### Введение_adopted\n\n"
-                   "**Как это у нас.** `openspec-archaeologist` — агентская крю на LangGraph, "
-                   "которая реконструирует базовый набор OpenSpec-спек из brownfield-репозитория. "
-                   "Раздел «Введение» отвечает на вопрос «что такое LLM-приложение»; у нас это "
-                   "единая обёртка `llm.py` и граф персон (Explorer/Analyst/SpecAuthor/Validator/Curator)."),
+                   "> **Примечание.** `openspec-archaeologist` — агентская крю на LangGraph, которая "
+                   "восстанавливает базовый набор OpenSpec-спек из brownfield-репозитория. Раздел «Введение» "
+                   "объясняет, что такое LLM-приложение; в продукте это точка входа и единая LLM-обёртка.\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/__init__.py`, `graph.py`, `llm.py`\n"
+                   "- **Требование OpenSpec:** `course-alignment → Матрица соответствия разделам` — "
+                   "_«Проект SHALL содержать матрицу „раздел → как используется → … → требование“»._"),
             ("code", "import openspec_archaeologist as oa\n"
                      "print('Продукт:', oa.__file__)\n"
                      "import openspec_archaeologist.llm as _llm\n"
@@ -36,8 +40,12 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
         ],
         "Установка зависимостей": [
             ("md", "### Установка зависимостей_adopted\n\n"
-                   "В продукте зависимости объявлены в `pyproject.toml` и ставятся пакетом "
-                   "(`pip install -e .`), а не по одной, как в занятии."),
+                   "> **Примечание.** В продукте зависимости объявлены в `pyproject.toml` и ставятся пакетом "
+                   "(`pip install -e .`), а не по одной, как в занятии — это и делает запуск воспроизводимым.\n"
+                   "- **Код в продукте:** `pyproject.toml`\n"
+                   "- **Требование OpenSpec:** `course-alignment → Воспроизводимость ноутбуков курса` — "
+                   "_«Ноутбуки SHALL быть адаптированы и прогнаны до рабочих выводов (без `google.colab`-зависимостей)»._\n"
+                   "  - **WHEN** ноутбук запускается локально → **THEN** он берёт ключ из `.env` и завершается с результатом."),
             ("code", "# В продукте:  pip install -e .   (langchain-openai, pydantic, langgraph, chromadb, ...)\n"
                      "import importlib.metadata as md\n"
                      "try:\n"
@@ -47,24 +55,32 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
         ],
         "Как работают LLM": [
             ("md", "### Как работают LLM_adopted\n\n"
-                   "Инструктивный вызов LLM у нас — тонкая функция `llm.ask(system, user)` "
-                   "(обёртка над `ChatOpenAI`, шлюз litellm)."),
+                   "> **Примечание.** Инструктивный вызов LLM в продукте спрятан за тонкой функцией "
+                   "`llm.ask(system, user)` (обёртка над `ChatOpenAI`, шлюз litellm) — агенты не зависят от SDK.\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/llm.py::ask`\n"
+                   "- **Требование OpenSpec:** `course-alignment → Структурированный вывод LLM` — "
+                   "_«Каждый шаг LLM SHALL возвращать валидированный pydantic-объект (без парсинга свободного текста)»._"),
             ("code", "from openspec_archaeologist.llm import ask\n"
                      "print(ask('You are a concise assistant.',\n"
                      "          'In one sentence, what is a large language model?'))"),
         ],
         "Инструктивная LLM": [
             ("md", "### Инструктивная LLM_adopted\n\n"
-                   "Инструкция = `system`-сообщение. В продукте Analyst задаёт строгую роль, "
-                   "чтобы извлекать домены, а не рассуждать свободно."),
+                   "> **Примечание.** Инструкция = `system`-сообщение. В продукте каждая персона "
+                   "(Analyst/SpecAuthor/…) задаёт строгую роль, чтобы извлекать структуру, а не рассуждать свободно.\n"
+                   "- **Код в продукте:** `crew/analyst.py`, `crew/spec_author.py` (system-промпты)\n"
+                   "- **Требование OpenSpec:** `course-alignment → Структурированный вывод LLM`."),
             ("code", "from openspec_archaeologist.llm import ask\n"
                      "print(ask('You are a strict software architect. Answer as a short list.',\n"
                      "          'Name 3 signals that a repository lacks formal specifications.'))"),
         ],
         "API Open AI": [
             ("md", "### API Open AI_adopted\n\n"
-                   "Продукт ходит в OpenAI-совместимый шлюз двумя моделями: `strong` (рассуждения) "
-                   "и `fast` (дешёвые шаги)."),
+                   "> **Примечание.** Продукт ходит в OpenAI-совместимый шлюз двумя моделями (`strong` для "
+                   "рассуждений, `fast` для дешёвых шагов). Единый интерфейс — залог смены провайдера без правок агентов.\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/config.py`, `llm.py`\n"
+                   "- **Требование OpenSpec:** `course-alignment → Второй провайдер LLM` — "
+                   "_«LLM-слой SHALL поддерживать второго провайдера (GigaChat) за тем же интерфейсом»._"),
             ("code", "from openspec_archaeologist.config import Settings\n"
                      "s = Settings.from_env()\n"
                      "print('base_url   :', s.base_url)\n"
@@ -74,8 +90,11 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
         ],
         "Диалоговый режим": [
             ("md", "### Диалоговый режим_adopted\n\n"
-                   "История диалога живёт в состоянии графа — канал `messages` "
-                   "(`Annotated[list, add_messages]`), а не в списке в ячейке."),
+                   "> **Примечание.** История диалога в продукте живёт в состоянии графа — канал `messages` "
+                   "(`Annotated[list, add_messages]`), а не в списке внутри ячейки; это основа рефлексии и памяти.\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/state.py`\n"
+                   "- **Требование OpenSpec:** `course-alignment → Состояние и краткосрочная память` — "
+                   "_«Система SHALL хранить состояние в графе и управлять краткосрочной памятью через обрезку/суммаризацию»._"),
             ("code", "from openspec_archaeologist.state import ArchaeologistState\n"
                      "print('messages channel:', ArchaeologistState.__annotations__['messages'])\n"
                      "from langchain_core.messages import HumanMessage, AIMessage\n"
@@ -84,8 +103,10 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
         ],
         "Структурированная генерация LLM": [
             ("md", "### Структурированная генерация LLM_adopted\n\n"
-                   "Структурированный вывод — основа продукта: все схемы собраны в `models.py` "
-                   "и валидируются pydantic."),
+                   "> **Примечание.** Структурированный вывод — фундамент продукта: все схемы собраны в "
+                   "`models.py` и валидируются pydantic, поэтому брак LLM отсекается сразу.\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/models.py`, `llm.py::structured`\n"
+                   "- **Требование OpenSpec:** `course-alignment → Структурированный вывод LLM`."),
             ("code", "from openspec_archaeologist import models\n"
                      "import json\n"
                      "print('схемы:', [c for c in dir(models) if c[:1].isupper()])\n"
@@ -93,8 +114,12 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
         ],
         "Контролируемая генерация": [
             ("md", "### Контролируемая генерация_adopted\n\n"
-                   "Контролируемая генерация = валидированный pydantic-объект (критерий курса 1). "
-                   "Проверим на реальном вызове продукта."),
+                   "> **Примечание.** Контролируемая генерация = валидированный pydantic-объект "
+                   "(критерий курса 1). Проверяем на реальном вызове продукта.\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/llm.py::structured`\n"
+                   "- **Требование OpenSpec:** `course-alignment → Структурированный вывод LLM`.\n"
+                   "  - **WHEN** узел графа обращается к LLM за доменами/требованиями/критикой → "
+                   "**THEN** результат приходит как экземпляр схемы и проходит валидацию pydantic."),
             ("code", "from pydantic import BaseModel, Field\n"
                      "from openspec_archaeologist.llm import structured\n\n"
                      "class Planet(BaseModel):\n"
@@ -105,11 +130,12 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
         ],
         "Итоги": [
             ("md", "### Итоги_adopted\n\n"
-                   "Соответствие занятию 1 → критерий курса **1** (LangGraph + контролируемая генерация):\n\n"
-                   "- LLM-доступ: `src/openspec_archaeologist/llm.py`\n"
-                   "- Схемы: `src/openspec_archaeologist/models.py`\n"
-                   "- Требование change: «Структурированный вывод LLM» "
-                   "(`openspec/changes/add-course-alignment/specs/course-alignment/spec.md`)."),
+                   "> **Примечание.** Итог занятия 1 → критерий курса **1** (контролируемая генерация). "
+                   "Ниже — трассировка «раздел → код → требование».\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/llm.py`, `models.py`\n"
+                   "- **Требования OpenSpec:** `course-alignment → Структурированный вывод LLM`, "
+                   "`course-alignment → Матрица соответствия разделам`.\n"
+                   "- **Файл требований:** `openspec/changes/add-course-alignment/specs/course-alignment/spec.md`."),
         ],
     },
 }
