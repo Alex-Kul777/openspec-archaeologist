@@ -11,14 +11,14 @@
       "src/openspec_archaeologist/graph.py",
       "src/openspec_archaeologist/llm.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Вводный раздел занятия: что такое LLM-приложение и из чего оно состоит.",
-    "product_does": "Задаёт рамку `openspec-archaeologist` — агентская крю на LangGraph, восстанавливающая базовый набор OpenSpec-…",
+    "original_ru": "Вводный раздел занятия: что такое LLM-приложение и из чего оно состоит.",
+    "product_ru": "Задаёт рамку `openspec-archaeologist` — агентская крю на LangGraph, восстанавливающая базовый набор OpenSpec-спек из br…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import openspec_archaeologist as oa"
+    "status": "концепт"
   },
   {
     "no": "1.2",
@@ -30,14 +30,14 @@
     "product_paths": [
       "pyproject.toml"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Установка зависимостей ноутбука (в Colab — командой `pip`).",
-    "product_does": "Весь стек ставится одной командой `pip install -e .` из `pyproject.toml` — версионированный пакет вместо ручн…",
+    "original_ru": "Установка зависимостей ноутбука (в Colab — командой `pip`).",
+    "product_ru": "Весь стек ставится одной командой `pip install -e .` из `pyproject.toml` — версионированный пакет вместо ручного `pip i…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "# В продукте:  pip install -e .   (весь стек зафиксирован в pyproject.toml)"
+    "status": "инфра"
   },
   {
     "no": "1.3",
@@ -50,16 +50,16 @@
       "src/openspec_archaeologist/crew/analyst.py",
       "src/openspec_archaeologist/crew/spec_author.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Инструктивная LLM — управление поведением через `system`-сообщение.",
-    "product_does": "Return a validated ``schema`` instance (structured/controlled generation).",
+    "original_ru": "Инструктивная LLM — управление поведением через `system`-сообщение.",
+    "product_ru": "Каждая персона (Analyst/SpecAuthor/…) задаёт строгую роль, чтобы извлекать структуру, а не рассуждать свободно.",
+    "product_doc": "Return a validated ``schema`` instance (structured/controlled generation).",
     "symbols": [
       "src/openspec_archaeologist/llm.py::structured:145"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from pydantic import BaseModel, Field"
+    "status": "уникальный"
   },
   {
     "no": "1.4",
@@ -72,10 +72,10 @@
       "src/openspec_archaeologist/config.py",
       "src/openspec_archaeologist/llm.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Подключение к API модели: клиент, ключ, выбор модели.",
-    "product_does": "Immutable snapshot of the runtime configuration.",
+    "original_ru": "Подключение к API модели: клиент, ключ, выбор модели.",
+    "product_ru": "Один OpenAI-совместимый интерфейс с парами моделей (`strong`/`fast`); провайдер выбирается переменной `LLM_PROVIDER` —…",
+    "product_doc": "Immutable snapshot of the runtime configuration.",
     "symbols": [
       "src/openspec_archaeologist/config.py::Settings:29",
       "src/openspec_archaeologist/config.py::Settings.from_env",
@@ -83,7 +83,7 @@
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.config import Settings"
+    "status": "уникальный"
   },
   {
     "no": "1.5",
@@ -95,17 +95,17 @@
     "product_paths": [
       "src/openspec_archaeologist/state.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Диалоговый режим — передача истории сообщений между вызовами.",
-    "product_does": "Shared state threaded through the agent crew.",
+    "original_ru": "Диалоговый режим — передача истории сообщений между вызовами.",
+    "product_ru": "История живёт в состоянии графа — канал `messages` (`Annotated[list, add_messages]`), а не в списке внутри ячейки; это…",
+    "product_doc": "Shared state threaded through the agent crew.",
     "symbols": [
       "src/openspec_archaeologist/state.py::ArchaeologistState:17",
       "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from langchain_core.messages import HumanMessage, AIMessage"
+    "status": "уникальный"
   },
   {
     "no": "1.6",
@@ -117,17 +117,17 @@
     "product_paths": [
       "src/openspec_archaeologist/llm.py::ask"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Базовый инструктивный вызов чат-модели.",
-    "product_does": "Plain text completion.",
+    "original_ru": "Базовый инструктивный вызов чат-модели.",
+    "product_ru": "Минимальный текстовый вызов спрятан за `llm.ask(system, user)`; рабочий путь крю — `llm.structured(...)` с pydantic-схе…",
+    "product_doc": "Plain text completion.",
     "symbols": [
       "src/openspec_archaeologist/llm.py::ask:135",
       "src/openspec_archaeologist/llm.py::structured:145"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from pydantic import BaseModel, Field"
+    "status": "частично"
   },
   {
     "no": "1.7",
@@ -139,16 +139,16 @@
     "product_paths": [
       "src/openspec_archaeologist/llm.py::structured"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Контролируемая генерация — получение сразу валидированного объекта (без парсинга текста).",
-    "product_does": "Return a validated ``schema`` instance (structured/controlled generation).",
+    "original_ru": "Контролируемая генерация — получение сразу валидированного объекта (без парсинга текста).",
+    "product_ru": "Это критерий курса **1**: результат приходит как pydantic-объект, невалидный ответ отклоняется до попадания в пайплайн.",
+    "product_doc": "Return a validated ``schema`` instance (structured/controlled generation).",
     "symbols": [
       "src/openspec_archaeologist/llm.py::structured:145"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from pydantic import BaseModel, Field"
+    "status": "дубль"
   },
   {
     "no": "1.8",
@@ -161,17 +161,17 @@
       "src/openspec_archaeologist/models.py",
       "src/openspec_archaeologist/llm.py::structured"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Структурированная генерация — ответ модели по заданной JSON-схеме.",
-    "product_does": "Return a validated ``schema`` instance (structured/controlled generation).",
+    "original_ru": "Структурированная генерация — ответ модели по заданной JSON-схеме.",
+    "product_ru": "Это фундамент: все схемы собраны в `src/openspec_archaeologist/models.py` и валидируются pydantic, поэтому брак LLM отс…",
+    "product_doc": "Return a validated ``schema`` instance (structured/controlled generation).",
     "symbols": [
       "src/openspec_archaeologist/llm.py::structured:145",
       "src/openspec_archaeologist/models.py::DomainCandidate:46"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import models"
+    "status": "частично"
   },
   {
     "no": "1.9",
@@ -184,14 +184,14 @@
       "src/openspec_archaeologist/llm.py",
       "src/openspec_archaeologist/models.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Итоги занятия 1.",
-    "product_does": "Замыкает трассировку «раздел → код → требование» для критерия курса **1**.",
+    "original_ru": "Итоги занятия 1.",
+    "product_ru": "Замыкает трассировку «раздел → код → требование» для критерия курса **1**.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import llm, models"
+    "status": "концепт"
   },
   {
     "no": "2.1",
@@ -203,16 +203,16 @@
     "product_paths": [
       "src/openspec_archaeologist/graph.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Вводная о паттернах мультиагентных систем.",
-    "product_does": "Compile and return the archaeologist graph.",
+    "original_ru": "Вводная о паттернах мультиагентных систем.",
+    "product_ru": "Наш граф реализует минимум два паттерна — Router и Reflector — как условные ребра `src/openspec_archaeologist/graph.py`.",
+    "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
       "src/openspec_archaeologist/graph.py::build_graph:19"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.graph import build_graph"
+    "status": "уникальный"
   },
   {
     "no": "2.2",
@@ -224,14 +224,14 @@
     "product_paths": [
       "pyproject.toml"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Установка зависимостей ноутбука.",
-    "product_does": "Зависимости — пакетом из `pyproject.toml` (`langgraph`, `langchain-*`, ...).",
+    "original_ru": "Установка зависимостей ноутбука.",
+    "product_ru": "Зависимости — пакетом из `pyproject.toml` (`langgraph`, `langchain-*`, ...).",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "import importlib.metadata as md"
+    "status": "инфра"
   },
   {
     "no": "2.3",
@@ -243,16 +243,16 @@
     "product_paths": [
       "src/openspec_archaeologist/graph.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "State / Nodes / Edges — базовые понятия графа.",
-    "product_does": "Compile and return the archaeologist graph.",
+    "original_ru": "State / Nodes / Edges — базовые понятия графа.",
+    "product_ru": "Узлы — персоны (explore, analyze, spec_author, validate, curator), ребра — порядок и ветвления.",
+    "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
       "src/openspec_archaeologist/graph.py::build_graph:19"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.graph import build_graph"
+    "status": "дубль"
   },
   {
     "no": "2.4",
@@ -264,17 +264,17 @@
     "product_paths": [
       "src/openspec_archaeologist/state.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "State — общее состояние графа (TypedDict с каналами).",
-    "product_does": "Shared state threaded through the agent crew.",
+    "original_ru": "State — общее состояние графа (TypedDict с каналами).",
+    "product_ru": "`ArchaeologistState` — единый источник правды по ходу графа (repo, domains, reconstruction, critique, log, a2a, metrics…",
+    "product_doc": "Shared state threaded through the agent crew.",
     "symbols": [
       "src/openspec_archaeologist/state.py::ArchaeologistState:17",
       "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from langchain_core.messages import HumanMessage, AIMessage"
+    "status": "дубль"
   },
   {
     "no": "2.5",
@@ -286,14 +286,14 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/*.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Узлы — функции-шаги графа.",
-    "product_does": "Каждая персона — узел: `explore/analyze/spec_author/validate/curator`.",
+    "original_ru": "Узлы — функции-шаги графа.",
+    "product_ru": "Каждая персона — узел: `explore/analyze/spec_author/validate/curator`.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.crew import analyst, curator, explorer, spec_author, validator"
+    "status": "концепт"
   },
   {
     "no": "2.6",
@@ -305,16 +305,16 @@
     "product_paths": [
       "src/openspec_archaeologist/graph.py::build_graph"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "LangGraph — фреймворк для агентов как графа (State/Nodes/Edges).",
-    "product_does": "Compile and return the archaeologist graph.",
+    "original_ru": "LangGraph — фреймворк для агентов как графа (State/Nodes/Edges).",
+    "product_ru": "Это скелет крю: `build_graph()` собирает и компилирует граф персон.",
+    "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
       "src/openspec_archaeologist/graph.py::build_graph:19"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.graph import build_graph"
+    "status": "дубль"
   },
   {
     "no": "2.7",
@@ -326,19 +326,14 @@
     "product_paths": [
       "src/openspec_archaeologist/graph.py"
     ],
-    "product_api": [
-      "add_edge(START",
-      "...)",
-      "add_edge(...",
-      "END)"
-    ],
     "product_ok": true,
-    "original_does": "Специальные узлы `START`/`END`.",
-    "product_does": "Задают вход (`START → explore`) и выход (`curator → END`).",
+    "original_ru": "Специальные узлы `START`/`END`.",
+    "product_ru": "Задают вход (`START → explore`) и выход (`curator → END`).",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "from langgraph.graph import START, END"
+    "status": "концепт"
   },
   {
     "no": "2.8",
@@ -351,18 +346,16 @@
       "src/openspec_archaeologist/graph.py",
       "src/openspec_archaeologist/crew/router.py"
     ],
-    "product_api": [
-      "add_conditional_edges"
-    ],
     "product_ok": true,
-    "original_does": "Ребра — переходы между узлами; условные — ветвление.",
-    "product_does": "Compile and return the archaeologist graph.",
+    "original_ru": "Ребра — переходы между узлами; условные — ветвление.",
+    "product_ru": "Именно условные ребра дают паттерны: `analyze →(Router)→ …` и `validate →(Reflector)→ spec_author|curator`.",
+    "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
       "src/openspec_archaeologist/graph.py::build_graph:19"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.graph import build_graph"
+    "status": "дубль"
   },
   {
     "no": "2.9",
@@ -374,19 +367,17 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/analyst.py"
     ],
-    "product_api": [
-      "DomainMap"
-    ],
     "product_ok": true,
-    "original_does": "Паттерн «генератор запроса» — превращение сырья в структурированный план.",
-    "product_does": "Output of the Analyst persona: the domain decomposition of the repo.",
+    "original_ru": "Паттерн «генератор запроса» — превращение сырья в структурированный план.",
+    "product_ru": "Analyst превращает карту кода в плановое разложение на домены (DomainMap).",
+    "product_doc": "Output of the Analyst persona: the domain decomposition of the repo.",
     "symbols": [
       "src/openspec_archaeologist/models.py::DomainMap:56",
       "src/openspec_archaeologist/models.py::DomainCandidate:46"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.models import DomainMap, DomainCandidate"
+    "status": "частично"
   },
   {
     "no": "2.10",
@@ -398,10 +389,10 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/router.py::route"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Router — выбор ветки по состоянию.",
-    "product_does": "Router: go to spec_author, or short-circuit to curator when empty.",
+    "original_ru": "Router — выбор ветки по состоянию.",
+    "product_ru": "Если домены найдены — идём в `spec_author`, иначе сразу в `curator`. Это **паттерн №1** из критерия курса 2.",
+    "product_doc": "Router: go to spec_author, or short-circuit to curator when empty.",
     "symbols": [
       "src/openspec_archaeologist/crew/router.py::route:13",
       "src/openspec_archaeologist/models.py::DomainMap:56",
@@ -409,7 +400,7 @@
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.crew import router"
+    "status": "частично"
   },
   {
     "no": "2.11",
@@ -422,16 +413,16 @@
       "src/openspec_archaeologist/crew/analyst.py",
       "src/openspec_archaeologist/crew/spec_author.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "CoT — пошаговые инструкции модели.",
-    "product_does": "Return a validated ``schema`` instance (structured/controlled generation).",
+    "original_ru": "CoT — пошаговые инструкции модели.",
+    "product_ru": "Промпты Analyst/SpecAuthor задают пошаговый разбор (сначала сигналы, потом вывод).",
+    "product_doc": "Return a validated ``schema`` instance (structured/controlled generation).",
     "symbols": [
       "src/openspec_archaeologist/llm.py::structured:145"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from pydantic import BaseModel, Field"
+    "status": "дубль"
   },
   {
     "no": "2.12",
@@ -443,17 +434,17 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/router.py::reflect"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Reflector — цикл «критика → ревизия» до `ok` или лимита.",
-    "product_does": "Reflector: 'revise' (loop) or 'curate' (done).",
+    "original_ru": "Reflector — цикл «критика → ревизия» до `ok` или лимита.",
+    "product_ru": "Если Validator вернул `ok=false` и бюджет циклов не исчерпан — возврат к SpecAuthor. Это **паттерн №2** критерия 2.",
+    "product_doc": "Reflector: 'revise' (loop) or 'curate' (done).",
     "symbols": [
       "src/openspec_archaeologist/crew/router.py::reflect:21",
       "src/openspec_archaeologist/models.py::Critique:124"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.crew import router"
+    "status": "уникальный"
   },
   {
     "no": "2.13",
@@ -463,14 +454,14 @@
     "requirement": "—",
     "shall": "вне скоупа v1",
     "product_paths": [],
-    "product_api": [],
     "product_ok": null,
-    "original_does": "HITL — подтверждение шага человеком.",
-    "product_does": "Пока **не реализовано** (опционально; в design отмечено как возможное расширение).",
+    "original_ru": "HITL — подтверждение шага человеком.",
+    "product_ru": "Пока **не реализовано** (опционально; в design отмечено как возможное расширение).",
+    "product_doc": "",
     "symbols": [],
     "reuse": "concept",
     "demo_uses_pkg": true,
-    "demo_api": "import pathlib, openspec_archaeologist as oa"
+    "status": "концепт"
   },
   {
     "no": "2.14",
@@ -480,14 +471,14 @@
     "requirement": "—",
     "shall": "",
     "product_paths": [],
-    "product_api": [],
     "product_ok": null,
-    "original_does": "Self-consistency — N прогонов + мажоритарный выбор.",
-    "product_does": "Кандидат на улучшение стабильности разложения доменов; **пока не реализовано**.",
+    "original_ru": "Self-consistency — N прогонов + мажоритарный выбор.",
+    "product_ru": "Кандидат на улучшение стабильности разложения доменов; **пока не реализовано**.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "concept",
     "demo_uses_pkg": true,
-    "demo_api": "import pathlib, openspec_archaeologist as oa"
+    "status": "концепт"
   },
   {
     "no": "2.15",
@@ -499,17 +490,17 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/validator.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Guardrails — фильтр невалидного/выдуманного.",
-    "product_does": "Validator verdict over the reconstructed specs (Reflector loop input).",
+    "original_ru": "Guardrails — фильтр невалидного/выдуманного.",
+    "product_ru": "Validator считает fidelity/coverage и помечает `fabricated`/`contradiction`; плюс машинная проверка формы — `openspec v…",
+    "product_doc": "Validator verdict over the reconstructed specs (Reflector loop input).",
     "symbols": [
       "src/openspec_archaeologist/models.py::Critique:124",
       "src/openspec_archaeologist/models.py::CritiqueIssue:113"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.models import Critique, CritiqueIssue"
+    "status": "частично"
   },
   {
     "no": "2.16",
@@ -523,16 +514,16 @@
       "src/openspec_archaeologist/crew/router.py",
       "src/openspec_archaeologist/crew/validator.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Итоги занятия 2.",
-    "product_does": "Compile and return the archaeologist graph.",
+    "original_ru": "Итоги занятия 2.",
+    "product_ru": "Фиксирует реализацию критерия курса **2** (Router + Reflector).",
+    "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
       "src/openspec_archaeologist/graph.py::build_graph:19"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.graph import build_graph"
+    "status": "дубль"
   },
   {
     "no": "2.17",
@@ -546,14 +537,14 @@
       "src/openspec_archaeologist/crew/router.py",
       "src/openspec_archaeologist/crew/validator.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Заключение занятия 2.",
-    "product_does": "Замыкает трассировку «раздел → код → требование» для занятия 2.",
+    "original_ru": "Заключение занятия 2.",
+    "product_ru": "Замыкает трассировку «раздел → код → требование» для занятия 2.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "covered = ['Структурированный вывод LLM',"
+    "status": "концепт"
   },
   {
     "no": "3.1",
@@ -566,14 +557,14 @@
       "src/openspec_archaeologist/memory.py",
       "src/openspec_archaeologist/state.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Вводная о памяти и состоянии в мультиагентных системах.",
-    "product_does": "Задаёт два контура памяти крю: краткосрочный (каналы `messages`/`scratch` в состоянии графа) и долгосрочный (…",
+    "original_ru": "Вводная о памяти и состоянии в мультиагентных системах.",
+    "product_ru": "Задаёт два контура памяти крю: краткосрочный (каналы `messages`/`scratch` в состоянии графа) и долгосрочный (файловый с…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import openspec_archaeologist as oa"
+    "status": "концепт"
   },
   {
     "no": "3.2",
@@ -585,14 +576,14 @@
     "product_paths": [
       "pyproject.toml"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Установка зависимостей ноутбука.",
-    "product_does": "Модуль памяти — часть пакета; ставится тем же `pip install -e .`.",
+    "original_ru": "Установка зависимостей ноутбука.",
+    "product_ru": "Модуль памяти — часть пакета; ставится тем же `pip install -e .`.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "import importlib.metadata as md"
+    "status": "инфра"
   },
   {
     "no": "3.3",
@@ -604,17 +595,17 @@
     "product_paths": [
       "src/openspec_archaeologist/memory.py::save_observation"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Координация, планирование, персонализация, экономия контекста.",
-    "product_does": "Append a long-term observation about repo to memory/<repo>.md.",
+    "original_ru": "Координация, планирование, персонализация, экономия контекста.",
+    "product_ru": "Долгосрочная память: наблюдения о разобранных репозиториях переживают сессию — следующий разбор того же репо начинается…",
+    "product_doc": "Append a long-term observation about repo to memory/<repo>.md.",
     "symbols": [
       "src/openspec_archaeologist/memory.py::save_observation:81",
       "src/openspec_archaeologist/memory.py::load_observations:99"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import tempfile"
+    "status": "уникальный"
   },
   {
     "no": "3.4",
@@ -626,17 +617,17 @@
     "product_paths": [
       "src/openspec_archaeologist/memory.py::rolling_summary"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Требования к памяти: контекст, ограниченность, переносимость.",
-    "product_does": "Fold note into the rolling summary with oldest-first truncation.",
+    "original_ru": "Требования к памяти: контекст, ограниченность, переносимость.",
+    "product_ru": "`scratch` ограничен бюджетом токенов — память не растёт бесконтрольно.",
+    "product_doc": "Fold note into the rolling summary with oldest-first truncation.",
     "symbols": [
       "src/openspec_archaeologist/memory.py::rolling_summary:55",
       "src/openspec_archaeologist/memory.py::approx_tokens:42"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.memory import approx_tokens, rolling_summary"
+    "status": "уникальный"
   },
   {
     "no": "3.5",
@@ -649,17 +640,17 @@
       "src/openspec_archaeologist/state.py",
       "memory.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Память — накопление информации о взаимодействиях; состояние — текущий снимок графа.",
-    "product_does": "Shared state threaded through the agent crew.",
+    "original_ru": "Память — накопление информации о взаимодействиях; состояние — текущий снимок графа.",
+    "product_ru": "Разделены физически: память — каналы `messages`/`scratch`/`log`, состояние — `ArchaeologistState`.",
+    "product_doc": "Shared state threaded through the agent crew.",
     "symbols": [
       "src/openspec_archaeologist/state.py::ArchaeologistState:17",
       "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.state import ArchaeologistState"
+    "status": "дубль"
   },
   {
     "no": "3.6",
@@ -671,16 +662,16 @@
     "product_paths": [
       "src/openspec_archaeologist/memory.py::trim_messages"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Обрезка истории диалога до последних N сообщений.",
-    "product_does": "Return the most recent keep_last messages (dialog short-term memory).",
+    "original_ru": "Обрезка истории диалога до последних N сообщений.",
+    "product_ru": "`trim_messages` — тот же приём для канала `messages` графа.",
+    "product_doc": "Return the most recent keep_last messages (dialog short-term memory).",
     "symbols": [
       "src/openspec_archaeologist/memory.py::trim_messages:37"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from langchain_core.messages import HumanMessage"
+    "status": "уникальный"
   },
   {
     "no": "3.7",
@@ -692,17 +683,17 @@
     "product_paths": [
       "src/openspec_archaeologist/memory.py::trim_by_tokens"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Обрезка истории по бюджету токенов.",
-    "product_does": "Keep the tail of text within an approximate token budget.",
+    "original_ru": "Обрезка истории по бюджету токенов.",
+    "product_ru": "`trim_by_tokens` + дешёвая оценка `approx_tokens` (~4 символа/токен, без токенизатора) — тот же принцип держит `scratch…",
+    "product_doc": "Keep the tail of text within an approximate token budget.",
     "symbols": [
       "src/openspec_archaeologist/memory.py::trim_by_tokens:47",
       "src/openspec_archaeologist/memory.py::approx_tokens:42"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.memory import approx_tokens, trim_by_tokens"
+    "status": "частично"
   },
   {
     "no": "3.8",
@@ -714,16 +705,16 @@
     "product_paths": [
       "src/openspec_archaeologist/memory.py::rolling_summary"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Свёртка истории в краткое резюме.",
-    "product_does": "Fold note into the rolling summary with oldest-first truncation.",
+    "original_ru": "Свёртка истории в краткое резюме.",
+    "product_ru": "`rolling_summary` — детерминированная свёртка заметок узлов в `scratch` (без LLM — воспроизводимость, ADR-012).",
+    "product_doc": "Fold note into the rolling summary with oldest-first truncation.",
     "symbols": [
       "src/openspec_archaeologist/memory.py::rolling_summary:55"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.memory import rolling_summary"
+    "status": "дубль"
   },
   {
     "no": "3.9",
@@ -735,16 +726,16 @@
     "product_paths": [
       "src/openspec_archaeologist/memory.py::trim_log"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Обрезка/суммаризация истории сообщений.",
-    "product_does": "Return the most recent keep_last log lines (short-term trimming).",
+    "original_ru": "Обрезка/суммаризация истории сообщений.",
+    "product_ru": "Узел Validator держит `log` ограниченным (`trim_log`), а в промпты идёт `scratch`, не весь лог.",
+    "product_doc": "Return the most recent keep_last log lines (short-term trimming).",
     "symbols": [
       "src/openspec_archaeologist/memory.py::trim_log:32"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.memory import trim_log"
+    "status": "уникальный"
   },
   {
     "no": "3.10",
@@ -756,17 +747,17 @@
     "product_paths": [
       "src/openspec_archaeologist/memory.py::save_observation"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Хранение опыта между сессиями (файл/БД).",
-    "product_does": "Append a long-term observation about repo to memory/<repo>.md.",
+    "original_ru": "Хранение опыта между сессиями (файл/БД).",
+    "product_ru": "Curator дописывает наблюдение в `memory/<repo>.md`; секретоподобные заметки отвергаются.",
+    "product_doc": "Append a long-term observation about repo to memory/<repo>.md.",
     "symbols": [
       "src/openspec_archaeologist/memory.py::save_observation:81",
       "src/openspec_archaeologist/memory.py::load_observations:99"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import tempfile"
+    "status": "дубль"
   },
   {
     "no": "3.11",
@@ -779,10 +770,10 @@
       "src/openspec_archaeologist/state.py",
       "memory.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Краткосрочная (в пределах сессии/конtext) и долгосрочная (между сессиями).",
-    "product_does": "MEMORY_DIR = Path('memory')",
+    "original_ru": "Краткосрочная (в пределах сессии/конtext) и долгосрочная (между сессиями).",
+    "product_ru": "Краткосрочная — `messages` c редьюсером `add_messages`; долгосрочная — файлы `memory/*.md`.",
+    "product_doc": "Shared state threaded through the agent crew.",
     "symbols": [
       "src/openspec_archaeologist/memory.py::MEMORY_DIR:27",
       "src/openspec_archaeologist/state.py::ArchaeologistState:17",
@@ -790,7 +781,7 @@
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.memory import MEMORY_DIR"
+    "status": "частично"
   },
   {
     "no": "3.12",
@@ -802,16 +793,16 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/explorer.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Узлы возвращают частичные обновления, рантайм мержит каналы.",
-    "product_does": "Node: produce ``code_map`` and record the analysis summary.",
+    "original_ru": "Узлы возвращают частичные обновления, рантайм мержит каналы.",
+    "product_ru": "Каждый узел (например Explorer) возвращает только свои каналы — LangGraph сливает их в состояние.",
+    "product_doc": "Node: produce ``code_map`` and record the analysis summary.",
     "symbols": [
       "src/openspec_archaeologist/crew/explorer.py::explore:30"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import pathlib"
+    "status": "уникальный"
   },
   {
     "no": "3.13",
@@ -823,17 +814,17 @@
     "product_paths": [
       "src/openspec_archaeologist/state.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Общее/приватное, краткосрочное/долгосрочное состояние.",
-    "product_does": "Shared state threaded through the agent crew.",
+    "original_ru": "Общее/приватное, краткосрочное/долгосрочное состояние.",
+    "product_ru": "Каналы состояния разделены по роли: рабочие данные, память, трассировка.",
+    "product_doc": "Shared state threaded through the agent crew.",
     "symbols": [
       "src/openspec_archaeologist/state.py::ArchaeologistState:17",
       "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.state import ArchaeologistState"
+    "status": "дубль"
   },
   {
     "no": "3.14",
@@ -845,16 +836,16 @@
     "product_paths": [
       "src/openspec_archaeologist/graph.py::build_graph"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "TypedDict-состояние + StateGraph.",
-    "product_does": "Compile and return the archaeologist graph.",
+    "original_ru": "TypedDict-состояние + StateGraph.",
+    "product_ru": "`build_graph()` собирает граф поверх `ArchaeologistState`; память — часть того же состояния.",
+    "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
       "src/openspec_archaeologist/graph.py::build_graph:19"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.graph import build_graph"
+    "status": "дубль"
   },
   {
     "no": "3.15",
@@ -866,17 +857,17 @@
     "product_paths": [
       "src/openspec_archaeologist/state.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Общее состояние, разделяемое агентами.",
-    "product_does": "Shared state threaded through the agent crew.",
+    "original_ru": "Общее состояние, разделяемое агентами.",
+    "product_ru": "`ArchaeologistState` — единственный источник правды для всей крю.",
+    "product_doc": "Shared state threaded through the agent crew.",
     "symbols": [
       "src/openspec_archaeologist/state.py::ArchaeologistState:17",
       "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.state import ArchaeologistState"
+    "status": "дубль"
   },
   {
     "no": "3.16",
@@ -889,14 +880,14 @@
       "src/openspec_archaeologist/memory.py",
       "src/openspec_archaeologist/state.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Итоги занятия 3.",
-    "product_does": "Оба контура памяти реализованы: обрезка/суммаризация + файловый стор.",
+    "original_ru": "Итоги занятия 3.",
+    "product_ru": "Оба контура памяти реализованы: обрезка/суммаризация + файловый стор.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import memory as M"
+    "status": "концепт"
   },
   {
     "no": "3.17",
@@ -908,17 +899,17 @@
     "product_paths": [
       "openspec/specs/course-alignment/spec.md"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Ссылки на дополнительные материалы занятия.",
-    "product_does": "MEMORY_DIR = Path('memory')",
+    "original_ru": "Ссылки на дополнительные материалы занятия.",
+    "product_ru": "Соответствие доп. материалам фиксируется отдельными требованиями change (GigaChat, ошибки, мультимодальность).",
+    "product_doc": "",
     "symbols": [
       "src/openspec_archaeologist/memory.py::MEMORY_DIR:27",
       "src/openspec_archaeologist/memory.py::MEMORY_DIR.resolve"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.memory import MEMORY_DIR"
+    "status": "частично"
   },
   {
     "no": "4.1",
@@ -930,14 +921,14 @@
     "product_paths": [
       "src/openspec_archaeologist/a2a.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Доп. материал к занятию о протоколах.",
-    "product_does": "Соответствие доп. материалам фиксируется матрицей; протокол в продукте — A2A (ADR-006).",
+    "original_ru": "Доп. материал к занятию о протоколах.",
+    "product_ru": "Соответствие доп. материалам фиксируется матрицей; протокол в продукте — A2A (ADR-006).",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import a2a"
+    "status": "концепт"
   },
   {
     "no": "4.2",
@@ -949,14 +940,14 @@
     "product_paths": [
       "pyproject.toml"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Установка зависимостей.",
-    "product_does": "Один пакет, один `pip install -e .`.",
+    "original_ru": "Установка зависимостей.",
+    "product_ru": "Один пакет, один `pip install -e .`.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "import importlib.metadata as md"
+    "status": "инфра"
   },
   {
     "no": "4.3",
@@ -968,10 +959,10 @@
     "product_paths": [
       "src/openspec_archaeologist/a2a.py::A2AMessage.performative"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Классический язык речевых актов KQML.",
-    "product_does": "performative: str",
+    "original_ru": "Классический язык речевых актов KQML.",
+    "product_ru": "KQML как таковой не порождается: взят его принцип — перформативы сообщений (request/inform/critique/revise/done).",
+    "product_doc": "One protocol message between two agents.",
     "symbols": [
       "src/openspec_archaeologist/a2a.py::A2AMessage.performative",
       "src/openspec_archaeologist/a2a.py::A2AMessage:22",
@@ -980,7 +971,7 @@
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.a2a import A2AMessage"
+    "status": "уникальный"
   },
   {
     "no": "4.4",
@@ -992,14 +983,14 @@
     "product_paths": [
       "docs/adr/ADR.md"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Децентрализованный протокол для веб-агентов.",
-    "product_does": "Не порождается: продукт работает in-process, внешняя сеть агентов вне критериев курса.",
+    "original_ru": "Децентрализованный протокол для веб-агентов.",
+    "product_ru": "Не порождается: продукт работает in-process, внешняя сеть агентов вне критериев курса.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import subprocess"
+    "status": "концепт"
   },
   {
     "no": "4.5",
@@ -1011,16 +1002,16 @@
     "product_paths": [
       "src/openspec_archaeologist/a2a.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Обзор протоколов: KQML, ANP.",
-    "product_does": "A task that flows between two agents, tracking its lifecycle history.",
+    "original_ru": "Обзор протоколов: KQML, ANP.",
+    "product_ru": "В продукте реализован A2A-подмножество: конверты + жизненный цикл задачи.",
+    "product_doc": "A task that flows between two agents, tracking its lifecycle history.",
     "symbols": [
       "src/openspec_archaeologist/a2a.py::A2ATask:45"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.a2a import A2ATask"
+    "status": "уникальный"
   },
   {
     "no": "4.6",
@@ -1033,14 +1024,14 @@
       "src/openspec_archaeologist/crew/",
       "tools.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Промпт / дообучение / инструменты.",
-    "product_does": "Роли заданы промптами; инструменты общие в `tools.py`.",
+    "original_ru": "Промпт / дообучение / инструменты.",
+    "product_ru": "Роли заданы промптами; инструменты общие в `tools.py`.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import tools"
+    "status": "концепт"
   },
   {
     "no": "4.7",
@@ -1052,16 +1043,16 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/spec_author.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Роль через системный промпт.",
-    "product_does": "SYSTEM = 'Ты — SpecAuthor в агентской крю OpenSpec Archaeologist.\\nТы восстанавливаешь спе",
+    "original_ru": "Роль через системный промпт.",
+    "product_ru": "Каждая LLM-персона имеет строгий SYSTEM с форматом выхода (structured output).",
+    "product_doc": "",
     "symbols": [
       "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:16"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.crew import spec_author"
+    "status": "уникальный"
   },
   {
     "no": "4.8",
@@ -1073,14 +1064,14 @@
     "product_paths": [
       "src/openspec_archaeologist/llm.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Роль через fine-tuning.",
-    "product_does": "Не порождается: дообучение не требуется — роли полностью задаются промптами и схемами выхода.",
+    "original_ru": "Роль через fine-tuning.",
+    "product_ru": "Не порождается: дообучение не требуется — роли полностью задаются промптами и схемами выхода.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import subprocess"
+    "status": "концепт"
   },
   {
     "no": "4.9",
@@ -1092,14 +1083,14 @@
     "product_paths": [
       "src/openspec_archaeologist/tools.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Роль через набор инструментов.",
-    "product_does": "Критерий 5 курса: LLM + ≥2 инструмента — `analyze_repo`, `search_code` (RAG), `read_file`, `list_tree`.",
+    "original_ru": "Роль через набор инструментов.",
+    "product_ru": "Критерий 5 курса: LLM + ≥2 инструмента — `analyze_repo`, `search_code` (RAG), `read_file`, `list_tree`.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import tools"
+    "status": "концепт"
   },
   {
     "no": "4.10",
@@ -1111,14 +1102,14 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Как физически создаётся роль.",
-    "product_does": "В крю — SYSTEM-промпты (см. ниже) + типизированный выход; без файнтюна.",
+    "original_ru": "Как физически создаётся роль.",
+    "product_ru": "В крю — SYSTEM-промпты (см. ниже) + типизированный выход; без файнтюна.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import subprocess"
+    "status": "концепт"
   },
   {
     "no": "4.11",
@@ -1131,17 +1122,17 @@
       "src/openspec_archaeologist/crew/validator.py",
       "a2a.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Риски MAS: галлюцинации, конфликты, утечки.",
-    "product_does": "A task that flows between two agents, tracking its lifecycle history.",
+    "original_ru": "Риски MAS: галлюцинации, конфликты, утечки.",
+    "product_ru": "Митигируется строгим Validator'ом (ok только при fidelity≥0.8 без fabricated), бюджетом циклов и A2A-состоянием failed.",
+    "product_doc": "A task that flows between two agents, tracking its lifecycle history.",
     "symbols": [
       "src/openspec_archaeologist/a2a.py::A2ATask:45",
       "src/openspec_archaeologist/crew/validator.py::SYSTEM:18"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.crew import validator"
+    "status": "частично"
   },
   {
     "no": "4.12",
@@ -1153,14 +1144,14 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Роли и их назначение.",
-    "product_does": "6 персон `src/openspec_archaeologist/crew/` с однострочными контрактами в docstring.",
+    "original_ru": "Роли и их назначение.",
+    "product_ru": "6 персон `src/openspec_archaeologist/crew/` с однострочными контрактами в docstring.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import pathlib, openspec_archaeologist"
+    "status": "концепт"
   },
   {
     "no": "5.1",
@@ -1173,14 +1164,14 @@
       "src/openspec_archaeologist/a2a.py",
       "crew/"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Вводная о протоколах и координации агентов.",
-    "product_does": "Занятие 4 закрывает критерий 4 курса (≥2 агента + протокол): в крю 6 агентов и A2A-обмен SpecAuthor↔Validator.",
+    "original_ru": "Вводная о протоколах и координации агентов.",
+    "product_ru": "Занятие 4 закрывает критерий 4 курса (≥2 агента + протокол): в крю 6 агентов и A2A-обмен SpecAuthor↔Validator.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import a2a"
+    "status": "концепт"
   },
   {
     "no": "5.2",
@@ -1192,14 +1183,14 @@
     "product_paths": [
       "pyproject.toml"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Установка зависимостей ноутбука.",
-    "product_does": "Протокол и крю — один пакет; ставится тем же `pip install -e .`.",
+    "original_ru": "Установка зависимостей ноутбука.",
+    "product_ru": "Протокол и крю — один пакет; ставится тем же `pip install -e .`.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "import importlib.metadata as md"
+    "status": "инфра"
   },
   {
     "no": "5.3",
@@ -1211,16 +1202,16 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/router.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Без координации агенты дублируют и конфликтуют.",
-    "product_does": "Router: go to spec_author, or short-circuit to curator when empty.",
+    "original_ru": "Без координации агенты дублируют и конфликтуют.",
+    "product_ru": "Router гасит пустые запуски (нет доменов — сразу curator), Reflector не даёт зациклиться.",
+    "product_doc": "Router: go to spec_author, or short-circuit to curator when empty.",
     "symbols": [
       "src/openspec_archaeologist/crew/router.py::route:13"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import types"
+    "status": "дубль"
   },
   {
     "no": "5.4",
@@ -1232,17 +1223,17 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/router.py::route"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Супервайзор раздаёт задачи.",
-    "product_does": "Router: go to spec_author, or short-circuit to curator when empty.",
+    "original_ru": "Супервайзор раздаёт задачи.",
+    "product_ru": "Router — супервайзор: одно детерминированное правило решает, кому идти дальше.",
+    "product_doc": "Router: go to spec_author, or short-circuit to curator when empty.",
     "symbols": [
       "src/openspec_archaeologist/crew/router.py::route:13",
       "src/openspec_archaeologist/graph.py::build_graph:19"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.graph import build_graph"
+    "status": "дубль"
   },
   {
     "no": "5.5",
@@ -1254,16 +1245,16 @@
     "product_paths": [
       "src/openspec_archaeologist/a2a.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Агенты договариваются напрямую, без центра.",
-    "product_does": "A task that flows between two agents, tracking its lifecycle history.",
+    "original_ru": "Агенты договариваются напрямую, без центра.",
+    "product_ru": "SpecAuthor и Validator общаются peer-to-peer по A2A-конвертам, минуя Router.",
+    "product_doc": "A task that flows between two agents, tracking its lifecycle history.",
     "symbols": [
       "src/openspec_archaeologist/a2a.py::A2ATask:45"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.a2a import A2ATask"
+    "status": "дубль"
   },
   {
     "no": "5.6",
@@ -1275,17 +1266,17 @@
     "product_paths": [
       "src/openspec_archaeologist/state.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Супервайзор + подагенты-специалисты.",
-    "product_does": "Shared state threaded through the agent crew.",
+    "original_ru": "Супервайзор + подагенты-специалисты.",
+    "product_ru": "Главный граф — иерархия: оркестратор (условные рёбра) над узлами-персонами; их обмен пишется в канал `a2a`.",
+    "product_doc": "Shared state threaded through the agent crew.",
     "symbols": [
       "src/openspec_archaeologist/state.py::ArchaeologistState:17",
       "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.state import ArchaeologistState"
+    "status": "дубль"
   },
   {
     "no": "5.7",
@@ -1298,16 +1289,16 @@
       "src/openspec_archaeologist/graph.py",
       "a2a.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Централизованная / децентрализованная / иерархическая.",
-    "product_does": "Reflector: 'revise' (loop) or 'curate' (done).",
+    "original_ru": "Централизованная / децентрализованная / иерархическая.",
+    "product_ru": "В крю смешанная: централизованный Router + децентрализованный A2A-обмен между парой агентов.",
+    "product_doc": "Reflector: 'revise' (loop) or 'curate' (done).",
     "symbols": [
       "src/openspec_archaeologist/crew/router.py::reflect:21"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import types"
+    "status": "дубль"
   },
   {
     "no": "5.8",
@@ -1319,16 +1310,16 @@
     "product_paths": [
       "src/openspec_archaeologist/graph.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Кто и как направляет работу агентов.",
-    "product_does": "Compile and return the archaeologist graph.",
+    "original_ru": "Кто и как направляет работу агентов.",
+    "product_ru": "Координация — граф LangGraph: условные рёбра Router/Reflector направляют поток между узлами.",
+    "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
       "src/openspec_archaeologist/graph.py::build_graph:19"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.graph import build_graph"
+    "status": "дубль"
   },
   {
     "no": "5.9",
@@ -1341,16 +1332,16 @@
       "src/openspec_archaeologist/crew/spec_author.py",
       "validator.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Узкая роль = меньше галлюцинаций, проще отладка.",
-    "product_does": "SYSTEM = 'Ты — SpecAuthor в агентской крю OpenSpec Archaeologist.\\nТы восстанавливаешь спе",
+    "original_ru": "Узкая роль = меньше галлюцинаций, проще отладка.",
+    "product_ru": "У LLM-узлов строгие SYSTEM-промпты с фиксированным выходом (structured output), у детерминированных — контракты функций.",
+    "product_doc": "",
     "symbols": [
       "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:16"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.crew import spec_author, validator"
+    "status": "дубль"
   },
   {
     "no": "5.10",
@@ -1362,14 +1353,14 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Промпты, дообучение, инструменты.",
-    "product_does": "В крю роль задаётся промптом + доступными инструментами; дообучение не используется.",
+    "original_ru": "Промпты, дообучение, инструменты.",
+    "product_ru": "В крю роль задаётся промптом + доступными инструментами; дообучение не используется.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import subprocess"
+    "status": "концепт"
   },
   {
     "no": "5.11",
@@ -1381,16 +1372,16 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/explorer.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Агенты делят общий конвейер/состояние.",
-    "product_does": "Node: produce ``code_map`` and record the analysis summary.",
+    "original_ru": "Агенты делят общий конвейер/состояние.",
+    "product_ru": "Explorer→Analyst→SpecAuthor работают как конвейер над общим `ArchaeologistState`.",
+    "product_doc": "Node: produce ``code_map`` and record the analysis summary.",
     "symbols": [
       "src/openspec_archaeologist/crew/explorer.py::explore:30"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import pathlib, openspec_archaeologist"
+    "status": "дубль"
   },
   {
     "no": "5.12",
@@ -1400,16 +1391,14 @@
     "requirement": "Матрица соответствия разделам",
     "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
     "product_paths": [],
-    "product_api": [
-      "src/openspec_archaeologist/crew/validator.py (критик)"
-    ],
     "product_ok": null,
-    "original_does": "Несколько кандидатов, побеждает лучший.",
-    "product_does": "Не порождается данным продуктом: реконструкция одна, а качество обеспечивает конкурентная проверка Validator'…",
+    "original_ru": "Несколько кандидатов, побеждает лучший.",
+    "product_ru": "Не порождается данным продуктом: реконструкция одна, а качество обеспечивает конкурентная проверка Validator'а (adversa…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "concept",
     "demo_uses_pkg": true,
-    "demo_api": "import subprocess"
+    "status": "концепт"
   },
   {
     "no": "5.13",
@@ -1421,16 +1410,16 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/router.py::reflect"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Агенты итеративно улучшают общий результат.",
-    "product_does": "Reflector: 'revise' (loop) or 'curate' (done).",
+    "original_ru": "Агенты итеративно улучшают общий результат.",
+    "product_ru": "Reflector-цикл: критика Validator'а возвращается SpecAuthor'у на доработку, пока ok или бюджет циклов.",
+    "product_doc": "Reflector: 'revise' (loop) or 'curate' (done).",
     "symbols": [
       "src/openspec_archaeologist/crew/router.py::reflect:21"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import types"
+    "status": "дубль"
   },
   {
     "no": "5.14",
@@ -1442,14 +1431,14 @@
     "product_paths": [
       "src/openspec_archaeologist/graph.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Сотрудничество / конкуренция / кооперация.",
-    "product_does": "Используются сотрудничество (конвейер) и кооперация (цикл правок); конкуренция кандидатов в крю не порождаетс…",
+    "original_ru": "Сотрудничество / конкуренция / кооперация.",
+    "product_ru": "Используются сотрудничество (конвейер) и кооперация (цикл правок); конкуренция кандидатов в крю не порождается.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import subprocess"
+    "status": "концепт"
   },
   {
     "no": "5.15",
@@ -1461,14 +1450,14 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Роль = зона ответственности агента.",
-    "product_does": "6 персон с узкими ролями: Explorer, Analyst, Router, SpecAuthor, Validator, Curator — каждый живёт в своём мо…",
+    "original_ru": "Роль = зона ответственности агента.",
+    "product_ru": "6 персон с узкими ролями: Explorer, Analyst, Router, SpecAuthor, Validator, Curator — каждый живёт в своём модуле `src/…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import pathlib, openspec_archaeologist"
+    "status": "концепт"
   },
   {
     "no": "5.16",
@@ -1480,17 +1469,17 @@
     "product_paths": [
       "src/openspec_archaeologist/a2a.py::A2ATask.transcript"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Наблюдаемость, воспроизводимость, замена транспорта.",
-    "product_does": "A task that flows between two agents, tracking its lifecycle history.",
+    "original_ru": "Наблюдаемость, воспроизводимость, замена транспорта.",
+    "product_ru": "Весь обмен — transcript задач: можно аудитить каждый шаг; транспорт in-process заменяется HTTP без изменения агентов.",
+    "product_doc": "A task that flows between two agents, tracking its lifecycle history.",
     "symbols": [
       "src/openspec_archaeologist/a2a.py::A2ATask.transcript",
       "src/openspec_archaeologist/a2a.py::A2ATask:45"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.a2a import A2ATask"
+    "status": "частично"
   },
   {
     "no": "5.17",
@@ -1502,16 +1491,16 @@
     "product_paths": [
       "src/openspec_archaeologist/a2a.py::A2AMessage.performative"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Классика речевых актов (request/inform/...).",
-    "product_does": "performative: str",
+    "original_ru": "Классика речевых актов (request/inform/...).",
+    "product_ru": "Перформативы конвертов — прямая калька с FIPA-ACL: request, inform, critique, revise, done.",
+    "product_doc": "",
     "symbols": [
       "src/openspec_archaeologist/a2a.py::A2AMessage.performative"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import subprocess"
+    "status": "дубль"
   },
   {
     "no": "5.18",
@@ -1523,16 +1512,16 @@
     "product_paths": [
       "src/openspec_archaeologist/a2a.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Протокол задач между автономными агентами.",
-    "product_does": "A task that flows between two agents, tracking its lifecycle history.",
+    "original_ru": "Протокол задач между автономными агентами.",
+    "product_ru": "Реализован жизненный цикл задачи submitted→working→input-required→completed/failed с историей сообщений.",
+    "product_doc": "A task that flows between two agents, tracking its lifecycle history.",
     "symbols": [
       "src/openspec_archaeologist/a2a.py::A2ATask:45"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.a2a import A2ATask"
+    "status": "дубль"
   },
   {
     "no": "5.19",
@@ -1544,14 +1533,14 @@
     "product_paths": [
       "docs/adr/ADR.md"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Протокол агент-платформенного чат-обмена.",
-    "product_does": "Не порождается данным продуктом: выбран A2A (ADR-006); ACP-совместимость не требуется критериями курса.",
+    "original_ru": "Протокол агент-платформенного чат-обмена.",
+    "product_ru": "Не порождается данным продуктом: выбран A2A (ADR-006); ACP-совместимость не требуется критериями курса.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import subprocess"
+    "status": "концепт"
   },
   {
     "no": "5.20",
@@ -1563,14 +1552,14 @@
     "product_paths": [
       "src/openspec_archaeologist/a2a.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "FIPA-ACL, A2A, ACP, KQML, ANP.",
-    "product_does": "Выбран A2A (ADR-006): минимальный жизненный цикл задачи + структурные конверты, без сетевого сервера.",
+    "original_ru": "FIPA-ACL, A2A, ACP, KQML, ANP.",
+    "product_ru": "Выбран A2A (ADR-006): минимальный жизненный цикл задачи + структурные конверты, без сетевого сервера.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import a2a"
+    "status": "концепт"
   },
   {
     "no": "5.21",
@@ -1582,16 +1571,16 @@
     "product_paths": [
       "src/openspec_archaeologist/a2a.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Формальный язык обмена между агентами.",
-    "product_does": "A task that flows between two agents, tracking its lifecycle history.",
+    "original_ru": "Формальный язык обмена между агентами.",
+    "product_ru": "A2A-конверты (sender/receiver/performative/state) делают обмен явным и инспектируемым.",
+    "product_doc": "A task that flows between two agents, tracking its lifecycle history.",
     "symbols": [
       "src/openspec_archaeologist/a2a.py::A2ATask:45"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.a2a import A2ATask"
+    "status": "дубль"
   },
   {
     "no": "5.22",
@@ -1604,14 +1593,14 @@
       "src/openspec_archaeologist/a2a.py",
       "crew/router.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Итоги занятия 4.",
-    "product_does": "Координация и протокол реализованы: Router/Reflector + A2A-обмен с transcript.",
+    "original_ru": "Итоги занятия 4.",
+    "product_ru": "Координация и протокол реализованы: Router/Reflector + A2A-обмен с transcript.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import a2a"
+    "status": "концепт"
   },
   {
     "no": "6.1",
@@ -1623,14 +1612,14 @@
     "product_paths": [
       "openspec/specs/course-alignment/spec.md"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Доп. материал к занятию 5.",
-    "product_does": "Соответствие фиксируется матрицей; RL-обучение и внешние vector DB в продукте не порождаются.",
+    "original_ru": "Доп. материал к занятию 5.",
+    "product_ru": "Соответствие фиксируется матрицей; RL-обучение и внешние vector DB в продукте не порождаются.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import tools"
+    "status": "концепт"
   },
   {
     "no": "6.2",
@@ -1642,14 +1631,14 @@
     "product_paths": [
       "pyproject.toml"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Установка зависимостей.",
-    "product_does": "Один пакет; numpy уже в зависимостях для векторного поиска.",
+    "original_ru": "Установка зависимостей.",
+    "product_ru": "Один пакет; numpy уже в зависимостях для векторного поиска.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "import numpy, importlib.metadata as md"
+    "status": "инфра"
   },
   {
     "no": "6.3",
@@ -1661,16 +1650,16 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/router.py::reflect"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Обучение с подкреплением для агентов.",
-    "product_does": "Reflector: 'revise' (loop) or 'curate' (done).",
+    "original_ru": "Обучение с подкреплением для агентов.",
+    "product_ru": "RL не порождается: обратную связь даёт детерминированный Reflector-цикл (критика → правка), без обучения весов.",
+    "product_doc": "Reflector: 'revise' (loop) or 'curate' (done).",
     "symbols": [
       "src/openspec_archaeologist/crew/router.py::reflect:21"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import subprocess"
+    "status": "дубль"
   },
   {
     "no": "6.4",
@@ -1682,16 +1671,16 @@
     "product_paths": [
       "src/openspec_archaeologist/tools.py::CodeIndex"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Демо векторной БД ChromaDB.",
-    "product_does": "Tiny local vector index: chunk → embed → cosine search.",
+    "original_ru": "Демо векторной БД ChromaDB.",
+    "product_ru": "ChromaDB не порождается: тот же паттерн chunk→embed→top-k реализован in-memory в `CodeIndex` (ADR-010).",
+    "product_doc": "Tiny local vector index: chunk → embed → cosine search.",
     "symbols": [
       "src/openspec_archaeologist/tools.py::CodeIndex:122"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import subprocess, pathlib, openspec_archaeologist"
+    "status": "уникальный"
   },
   {
     "no": "7.1",
@@ -1703,14 +1692,14 @@
     "product_paths": [
       "src/openspec_archaeologist/tools.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Вводная об инструментах и RAG.",
-    "product_does": "Занятие 5 закрывает критерий 5 курса: LLM + ≥2 инструмента, включая RAG-поиск по коду.",
+    "original_ru": "Вводная об инструментах и RAG.",
+    "product_ru": "Занятие 5 закрывает критерий 5 курса: LLM + ≥2 инструмента, включая RAG-поиск по коду.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import tools"
+    "status": "концепт"
   },
   {
     "no": "7.2",
@@ -1722,14 +1711,14 @@
     "product_paths": [
       "pyproject.toml"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Установка зависимостей.",
-    "product_does": "Инструменты — часть пакета; один `pip install -e .`.",
+    "original_ru": "Установка зависимостей.",
+    "product_ru": "Инструменты — часть пакета; один `pip install -e .`.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "import importlib.metadata as md"
+    "status": "инфра"
   },
   {
     "no": "7.3",
@@ -1741,16 +1730,16 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/explorer.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "LLM решает, какой инструмент вызвать, получает результат в контекст.",
-    "product_does": "Passive scan: OpenSpec presence + spec/changes evidence (no network, no LLM).",
+    "original_ru": "LLM решает, какой инструмент вызвать, получает результат в контекст.",
+    "product_ru": "Узлы крю вызывают инструменты и вкладывают результаты в промпт LLM (grounding).",
+    "product_doc": "Passive scan: OpenSpec presence + spec/changes evidence (no network, no LLM).",
     "symbols": [
       "src/openspec_archaeologist/tools.py::analyze_repo:43"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import tools"
+    "status": "уникальный"
   },
   {
     "no": "7.4",
@@ -1762,10 +1751,10 @@
     "product_paths": [
       "src/openspec_archaeologist/llm.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "SDK-инструменты: function calling, схемы.",
-    "product_does": "Providers that are configured *right now* (have a usable token).",
+    "original_ru": "SDK-инструменты: function calling, схемы.",
+    "product_ru": "Вместо свободного function-calling — pydantic-схемы: каждый LLM-шаг возвращает валидированный объект.",
+    "product_doc": "Providers that are configured *right now* (have a usable token).",
     "symbols": [
       "src/openspec_archaeologist/llm.py::available_providers:34",
       "src/openspec_archaeologist/llm.py::active_provider:29",
@@ -1773,7 +1762,7 @@
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import llm"
+    "status": "частично"
   },
   {
     "no": "7.5",
@@ -1785,14 +1774,14 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/spec_author.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Один вызов LLM + один инструмент.",
-    "product_does": "SpecAuthor в каждом шаге получает RAG-чанки через `CodeIndex.search` — инструмент внутри LLM-узла.",
+    "original_ru": "Один вызов LLM + один инструмент.",
+    "product_ru": "SpecAuthor в каждом шаге получает RAG-чанки через `CodeIndex.search` — инструмент внутри LLM-узла.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import pathlib, openspec_archaeologist, re"
+    "status": "концепт"
   },
   {
     "no": "7.6",
@@ -1804,16 +1793,16 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/explorer.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Несколько инструментов за один шаг.",
-    "product_does": "Node: produce ``code_map`` and record the analysis summary.",
+    "original_ru": "Несколько инструментов за один шаг.",
+    "product_ru": "Explorer за один проход комбинирует скан репозитория и подсчёт языков; SpecAuthor — RAG-поиск + чтение файлов.",
+    "product_doc": "Node: produce ``code_map`` and record the analysis summary.",
     "symbols": [
       "src/openspec_archaeologist/crew/explorer.py::explore:30"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import pathlib, openspec_archaeologist"
+    "status": "дубль"
   },
   {
     "no": "7.7",
@@ -1825,14 +1814,14 @@
     "product_paths": [
       "src/openspec_archaeologist/graph.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Цикл LLM↔инструменты до финального ответа.",
-    "product_does": "Автономный ReAct-цикл не порождается: инструменты вызывает детерминированный узел графа — воспроизводимее и д…",
+    "original_ru": "Цикл LLM↔инструменты до финального ответа.",
+    "product_ru": "Автономный ReAct-цикл не порождается: инструменты вызывает детерминированный узел графа — воспроизводимее и дешевле (AD…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import subprocess"
+    "status": "концепт"
   },
   {
     "no": "7.8",
@@ -1844,14 +1833,14 @@
     "product_paths": [
       "src/openspec_archaeologist/tools.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Баланс: больше инструментов — шире возможности, но шумнее выбор.",
-    "product_does": "В крю 5 компактных инструментов с узкими контрактами — по одному на тип вопроса.",
+    "original_ru": "Баланс: больше инструментов — шире возможности, но шумнее выбор.",
+    "product_ru": "В крю 5 компактных инструментов с узкими контрактами — по одному на тип вопроса.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import tools"
+    "status": "концепт"
   },
   {
     "no": "7.9",
@@ -1863,17 +1852,17 @@
     "product_paths": [
       "src/openspec_archaeologist/models.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Схема инструмента для модели (имя, описание, параметры).",
-    "product_does": "Passive filesystem scan of the target repository (adapted from sdd-trainer).",
+    "original_ru": "Схема инструмента для модели (имя, описание, параметры).",
+    "product_ru": "Контракты заданы docstrings + pydantic-моделями (`RepoAnalysis`, `DomainMap`, `Critique`) — LLM получает типизированный…",
+    "product_doc": "Passive filesystem scan of the target repository (adapted from sdd-trainer).",
     "symbols": [
       "src/openspec_archaeologist/models.py::RepoAnalysis:18",
       "src/openspec_archaeologist/models.py::RepoAnalysis.model_fields"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.models import RepoAnalysis"
+    "status": "уникальный"
   },
   {
     "no": "7.10",
@@ -1885,14 +1874,14 @@
     "product_paths": [
       "src/openspec_archaeologist/tools.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Функции, которые LLM-шаг может вызвать.",
-    "product_does": "5 инструментов: `analyze_repo`, `read_file`, `list_tree`, `clone_repo`, `search_code` (RAG) + `search_docs`.",
+    "original_ru": "Функции, которые LLM-шаг может вызвать.",
+    "product_ru": "5 инструментов: `analyze_repo`, `read_file`, `list_tree`, `clone_repo`, `search_code` (RAG) + `search_docs`.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import tools"
+    "status": "концепт"
   },
   {
     "no": "7.11",
@@ -1904,14 +1893,14 @@
     "product_paths": [
       "src/openspec_archaeologist/tools.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Практика: набор инструментов пакета.",
-    "product_does": "`tools.py` — единая точка: скан, чтение, дерево, клон, RAG-индекс, докпоиск, языки.",
+    "original_ru": "Практика: набор инструментов пакета.",
+    "product_ru": "`tools.py` — единая точка: скан, чтение, дерево, клон, RAG-индекс, докпоиск, языки.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import tools"
+    "status": "концепт"
   },
   {
     "no": "7.12",
@@ -1923,16 +1912,16 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/spec_author.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Генерация, обогащённая найденным контекстом.",
-    "product_does": "SYSTEM = 'Ты — SpecAuthor в агентской крю OpenSpec Archaeologist.\\nТы восстанавливаешь спе",
+    "original_ru": "Генерация, обогащённая найденным контекстом.",
+    "product_ru": "SpecAuthor генерирует требования только из найденных RAG-чанков — это анти-галлюцинационный механизм (evidence).",
+    "product_doc": "",
     "symbols": [
       "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:16"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.crew import spec_author"
+    "status": "дубль"
   },
   {
     "no": "7.13",
@@ -1944,16 +1933,16 @@
     "product_paths": [
       "src/openspec_archaeologist/tools.py::CodeIndex.search"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Поиск релевантного по векторному сходству.",
-    "product_does": "Top-k chunks by cosine similarity.",
+    "original_ru": "Поиск релевантного по векторному сходству.",
+    "product_ru": "Косинусная близость эмбеддингов запроса и чанков кода (`text-embedding-3-small`).",
+    "product_doc": "Top-k chunks by cosine similarity.",
     "symbols": [
       "src/openspec_archaeologist/tools.py::CodeIndex.search"
     ],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "import numpy as np"
+    "status": "уникальный"
   },
   {
     "no": "7.14",
@@ -1965,16 +1954,16 @@
     "product_paths": [
       "src/openspec_archaeologist/tools.py::CodeIndex"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Минимальный RAG: чанк → вектор → top-k.",
-    "product_does": "Tiny local vector index: chunk → embed → cosine search.",
+    "original_ru": "Минимальный RAG: чанк → вектор → top-k.",
+    "product_ru": "`CodeIndex` — ровно этот минимум: 60 строк на чанк, эмбед, top-k косинусом; без внешней БД.",
+    "product_doc": "Tiny local vector index: chunk → embed → cosine search.",
     "symbols": [
       "src/openspec_archaeologist/tools.py::CodeIndex:122"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import pathlib, openspec_archaeologist"
+    "status": "дубль"
   },
   {
     "no": "7.15",
@@ -1986,14 +1975,14 @@
     "product_paths": [
       "src/openspec_archaeologist/tools.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Chroma/Qdrant/FAISS — хранение векторов.",
-    "product_does": "Внешняя vector DB не порождается: in-memory numpy достаточно для корпуса одного репозитория (ADR-010).",
+    "original_ru": "Chroma/Qdrant/FAISS — хранение векторов.",
+    "product_ru": "Внешняя vector DB не порождается: in-memory numpy достаточно для корпуса одного репозитория (ADR-010).",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "import subprocess"
+    "status": "концепт"
   },
   {
     "no": "7.16",
@@ -2005,14 +1994,14 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/spec_author.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Поиск — равноправный инструмент агента.",
-    "product_does": "`search_code` вызывается узлами SpecAuthor/Validator из общего `_index` в состоянии графа.",
+    "original_ru": "Поиск — равноправный инструмент агента.",
+    "product_ru": "`search_code` вызывается узлами SpecAuthor/Validator из общего `_index` в состоянии графа.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import pathlib, openspec_archaeologist"
+    "status": "концепт"
   },
   {
     "no": "7.17",
@@ -2024,16 +2013,16 @@
     "product_paths": [
       "src/openspec_archaeologist/tools.py::CodeIndex"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Retrieval-Augmented Generation.",
-    "product_does": "Tiny local vector index: chunk → embed → cosine search.",
+    "original_ru": "Retrieval-Augmented Generation.",
+    "product_ru": "`CodeIndex`: чанкинг → эмбеддинги → косинусный поиск по коду репозитория (ADR-010).",
+    "product_doc": "Tiny local vector index: chunk → embed → cosine search.",
     "symbols": [
       "src/openspec_archaeologist/tools.py::CodeIndex:122"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import pathlib, openspec_archaeologist"
+    "status": "дубль"
   },
   {
     "no": "7.18",
@@ -2046,17 +2035,17 @@
       "src/openspec_archaeologist/tools.py",
       "crew/spec_author.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Итоги занятия 5.",
-    "product_does": "Tiny local vector index: chunk → embed → cosine search.",
+    "original_ru": "Итоги занятия 5.",
+    "product_ru": "Критерий 5 закрыт: LLM-узлы используют ≥2 инструмента, включая RAG-поиск по коду.",
+    "product_doc": "Tiny local vector index: chunk → embed → cosine search.",
     "symbols": [
       "src/openspec_archaeologist/tools.py::CodeIndex:122",
       "src/openspec_archaeologist/tools.py::CodeIndex.__name__"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import tools"
+    "status": "частично"
   },
   {
     "no": "7.19",
@@ -2068,14 +2057,14 @@
     "product_paths": [
       "notebooks/adapted/"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Заключение блока.",
-    "product_does": "Все ноутбуки курса прогоняются локально до рабочих выводов — этот включён.",
+    "original_ru": "Заключение блока.",
+    "product_ru": "Все ноутбуки курса прогоняются локально до рабочих выводов — этот включён.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "import pathlib"
+    "status": "концепт"
   },
   {
     "no": "8.1",
@@ -2087,14 +2076,14 @@
     "product_paths": [
       "src/openspec_archaeologist/mcp_server.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Вводная о MCP и внешних интеграциях.",
-    "product_does": "Занятие 6 закрывает требование «Экспозиция инструментов через MCP»: у крю есть рабочий MCP-сервер.",
+    "original_ru": "Вводная о MCP и внешних интеграциях.",
+    "product_ru": "Занятие 6 закрывает требование «Экспозиция инструментов через MCP»: у крю есть рабочий MCP-сервер.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import mcp_server"
+    "status": "концепт"
   },
   {
     "no": "8.2",
@@ -2106,14 +2095,14 @@
     "product_paths": [
       "pyproject.toml"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Установка зависимостей.",
-    "product_does": "MCP-сервер — часть пакета; SDK `mcp` уже в зависимостях.",
+    "original_ru": "Установка зависимостей.",
+    "product_ru": "MCP-сервер — часть пакета; SDK `mcp` уже в зависимостях.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "import importlib.metadata as md"
+    "status": "инфра"
   },
   {
     "no": "8.3",
@@ -2125,10 +2114,10 @@
     "product_paths": [
       "src/openspec_archaeologist/mcp_server.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Открытый протокол Model Context Protocol для инструментов агента.",
-    "product_does": "mcp = FastMCP('openspec-archaeologist')",
+    "original_ru": "Открытый протокол Model Context Protocol для инструментов агента.",
+    "product_ru": "Инструменты крю экспонированы внешним хостам через FastMCP-сервер (stdio-транспорт).",
+    "product_doc": "",
     "symbols": [
       "src/openspec_archaeologist/mcp_server.py::mcp:19",
       "src/openspec_archaeologist/mcp_server.py::mcp.list_tools",
@@ -2136,7 +2125,7 @@
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import asyncio"
+    "status": "уникальный"
   },
   {
     "no": "8.4",
@@ -2148,14 +2137,14 @@
     "product_paths": [
       "pyproject.toml"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Установка зависимостей демо.",
-    "product_does": "Зависимости фиксируются в `pyproject.toml`; отдельной установки не нужно.",
+    "original_ru": "Установка зависимостей демо.",
+    "product_ru": "Зависимости фиксируются в `pyproject.toml`; отдельной установки не нужно.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "from importlib import metadata"
+    "status": "инфра"
   },
   {
     "no": "8.5",
@@ -2167,16 +2156,16 @@
     "product_paths": [
       "src/openspec_archaeologist/tools.py::analyze_repo"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Тестовая БД для демо.",
-    "product_does": "Passive scan: OpenSpec presence + spec/changes evidence (no network, no LLM).",
+    "original_ru": "Тестовая БД для демо.",
+    "product_ru": "БД не порождается: источник данных крю — сам репозиторий (файловая система).",
+    "product_doc": "Passive scan: OpenSpec presence + spec/changes evidence (no network, no LLM).",
     "symbols": [
       "src/openspec_archaeologist/tools.py::analyze_repo:43"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import pathlib, openspec_archaeologist"
+    "status": "дубль"
   },
   {
     "no": "8.6",
@@ -2188,16 +2177,16 @@
     "product_paths": [
       "src/openspec_archaeologist/tools.py::list_tree"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Загрузка данных в таблицу.",
-    "product_does": "Relative paths of all files under the repo (bounded).",
+    "original_ru": "Загрузка данных в таблицу.",
+    "product_ru": "Таблицы не порождаются; аналог «данных» — дерево файлов репозитория.",
+    "product_doc": "Relative paths of all files under the repo (bounded).",
     "symbols": [
       "src/openspec_archaeologist/tools.py::list_tree:106"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import pathlib, openspec_archaeologist"
+    "status": "уникальный"
   },
   {
     "no": "8.7",
@@ -2209,14 +2198,14 @@
     "product_paths": [
       "src/openspec_archaeologist/mcp_server.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Курсовой пример: БД как MCP-ресурс.",
-    "product_does": "Postgres-демо не порождается: наш сервер экспонирует инструменты археолога, а не БД.",
+    "original_ru": "Курсовой пример: БД как MCP-ресурс.",
+    "product_ru": "Postgres-демо не порождается: наш сервер экспонирует инструменты археолога, а не БД.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "import subprocess"
+    "status": "концепт"
   },
   {
     "no": "8.8",
@@ -2228,14 +2217,14 @@
     "product_paths": [
       "tests/test_mcp_server.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Проверка связки клиент-сервер.",
-    "product_does": "Связка проверена автотестом `tests/test_mcp_server.py` (list_tools + call_tool).",
+    "original_ru": "Проверка связки клиент-сервер.",
+    "product_ru": "Связка проверена автотестом `tests/test_mcp_server.py` (list_tools + call_tool).",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "import pathlib"
+    "status": "концепт"
   },
   {
     "no": "8.9",
@@ -2247,17 +2236,17 @@
     "product_paths": [
       "src/openspec_archaeologist/mcp_server.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Клиент к источнику данных.",
-    "product_does": "mcp = FastMCP('openspec-archaeologist')",
+    "original_ru": "Клиент к источнику данных.",
+    "product_ru": "Клиент — любой MCP-хост; в процессе тоже можно вызывать инструменты сервера.",
+    "product_doc": "",
     "symbols": [
       "src/openspec_archaeologist/mcp_server.py::mcp:19",
       "src/openspec_archaeologist/mcp_server.py::mcp.call_tool"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import asyncio, pathlib, openspec_archaeologist"
+    "status": "частично"
   },
   {
     "no": "8.10",
@@ -2269,14 +2258,14 @@
     "product_paths": [
       "src/openspec_archaeologist/mcp_server.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Собственно сервер протокола.",
-    "product_does": "`mcp_server.py`: FastMCP + 4 инструмента; запуск `python -m openspec_archaeologist.mcp_server`.",
+    "original_ru": "Собственно сервер протокола.",
+    "product_ru": "`mcp_server.py`: FastMCP + 4 инструмента; запуск `python -m openspec_archaeologist.mcp_server`.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import pathlib"
+    "status": "концепт"
   },
   {
     "no": "8.11",
@@ -2288,17 +2277,17 @@
     "product_paths": [
       "src/openspec_archaeologist/mcp_server.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Разбор клиентского кода курса.",
-    "product_does": "mcp = FastMCP('openspec-archaeologist')",
+    "original_ru": "Разбор клиентского кода курса.",
+    "product_ru": "В продукте клиент — внешний MCP-хост; из пакета доступен in-process вызов (см. выше).",
+    "product_doc": "",
     "symbols": [
       "src/openspec_archaeologist/mcp_server.py::mcp:19",
       "src/openspec_archaeologist/mcp_server.py::mcp.call_tool"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import asyncio, pathlib, openspec_archaeologist"
+    "status": "дубль"
   },
   {
     "no": "8.12",
@@ -2310,17 +2299,17 @@
     "product_paths": [
       "src/openspec_archaeologist/models.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Конвертация MCP-инструмента в OpenAI tool schema.",
-    "product_does": "mcp = FastMCP('openspec-archaeologist')",
+    "original_ru": "Конвертация MCP-инструмента в OpenAI tool schema.",
+    "product_ru": "JSON-схемы инструментов совместимы с function calling; внутри крю — pydantic-контракты.",
+    "product_doc": "",
     "symbols": [
       "src/openspec_archaeologist/mcp_server.py::mcp:19",
       "src/openspec_archaeologist/mcp_server.py::mcp.list_tools"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import asyncio"
+    "status": "дубль"
   },
   {
     "no": "8.13",
@@ -2332,14 +2321,14 @@
     "product_paths": [
       "src/openspec_archaeologist/mcp_server.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Агент, вызывающий MCP-инструменты.",
-    "product_does": "Любой внешний агент может вызвать крю-инструменты; RAG остаётся in-process (нужен ключ эмбеддингов хоста).",
+    "original_ru": "Агент, вызывающий MCP-инструменты.",
+    "product_ru": "Любой внешний агент может вызвать крю-инструменты; RAG остаётся in-process (нужен ключ эмбеддингов хоста).",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import mcp_server"
+    "status": "концепт"
   },
   {
     "no": "8.14",
@@ -2351,17 +2340,17 @@
     "product_paths": [
       "src/openspec_archaeologist/mcp_server.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Ручной клиент протокола.",
-    "product_does": "mcp = FastMCP('openspec-archaeologist')",
+    "original_ru": "Ручной клиент протокола.",
+    "product_ru": "Внешний хост подключается по stdio и получает список инструментов с JSON-схемами.",
+    "product_doc": "",
     "symbols": [
       "src/openspec_archaeologist/mcp_server.py::mcp:19",
       "src/openspec_archaeologist/mcp_server.py::mcp.list_tools"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import asyncio, json"
+    "status": "дубль"
   },
   {
     "no": "9.1",
@@ -2373,14 +2362,14 @@
     "product_paths": [
       "src/openspec_archaeologist/metrics.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Вводная о метриках эффективности и качества MAS.",
-    "product_does": "Занятие 7 закрывает два требования: «Метрика эффективности» (токены и стоимость) и «Метрика качества» (reward…",
+    "original_ru": "Вводная о метриках эффективности и качества MAS.",
+    "product_ru": "Занятие 7 закрывает два требования: «Метрика эффективности» (токены и стоимость) и «Метрика качества» (reward, SR/ER, S…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import metrics"
+    "status": "концепт"
   },
   {
     "no": "9.2",
@@ -2392,14 +2381,14 @@
     "product_paths": [
       "pyproject.toml"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Установка зависимостей для подсчёта токенов.",
-    "product_does": "`tiktoken` уже в зависимостях пакета — метрики воспроизводимы из коробки.",
+    "original_ru": "Установка зависимостей для подсчёта токенов.",
+    "product_ru": "`tiktoken` уже в зависимостях пакета — метрики воспроизводимы из коробки.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "import importlib.metadata as md"
+    "status": "инфра"
   },
   {
     "no": "9.3",
@@ -2411,17 +2400,17 @@
     "product_paths": [
       "src/openspec_archaeologist/metrics.py::count_tokens"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Точный токенайзер OpenAI-моделей.",
-    "product_does": "Token count via tiktoken; falls back to ~4 chars/token offline.",
+    "original_ru": "Точный токенайзер OpenAI-моделей.",
+    "product_ru": "`count_tokens()` использует tiktoken, а при его отсутствии деградирует до эвристики ~4 символа/токен (та же, что в `mem…",
+    "product_doc": "Token count via tiktoken; falls back to ~4 chars/token offline.",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::count_tokens:56",
       "src/openspec_archaeologist/memory.py::approx_tokens:42"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.metrics import count_tokens"
+    "status": "частично"
   },
   {
     "no": "9.4",
@@ -2433,17 +2422,17 @@
     "product_paths": [
       "src/openspec_archaeologist/metrics.py::TokenMeter.record"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Reasoning-токены: модель думает перед ответом, это тоже оплаченные output-токены.",
-    "product_does": "Feed a LangChain AIMessage: reads usage_metadata if present.",
+    "original_ru": "Reasoning-токены: модель думает перед ответом, это тоже оплаченные output-токены.",
+    "product_ru": "`TokenMeter.record()` читает `usage_metadata.output_tokens_details.reasoning_tokens` из ответа шлюза и учитывает их отд…",
+    "product_doc": "Feed a LangChain AIMessage: reads usage_metadata if present.",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::TokenMeter.record",
       "src/openspec_archaeologist/metrics.py::TokenMeter:87"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "class R:"
+    "status": "уникальный"
   },
   {
     "no": "9.5",
@@ -2455,17 +2444,17 @@
     "product_paths": [
       "src/openspec_archaeologist/metrics.py::price_for"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Цена = prompt-токены × прайс_in + completion-токены × прайс_out (за 1M).",
-    "product_does": "(input, output) USD per 1M tokens; env overrides win.",
+    "original_ru": "Цена = prompt-токены × прайс_in + completion-токены × прайс_out (за 1M).",
+    "product_ru": "`PRICES` — таблица прайсов наших моделей; `price_for()` ищет по имени модели с env-оверрайдом.",
+    "product_doc": "(input, output) USD per 1M tokens; env overrides win.",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::price_for:44",
       "src/openspec_archaeologist/metrics.py::PRICES:27"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.metrics import PRICES, price_for"
+    "status": "уникальный"
   },
   {
     "no": "9.6",
@@ -2477,19 +2466,17 @@
     "product_paths": [
       "src/openspec_archaeologist/llm.py::ask"
     ],
-    "product_api": [
-      "metrics.METER"
-    ],
     "product_ok": true,
-    "original_does": "Живой вызов агента и подсчёт реальной цены.",
-    "product_does": "Plain text completion.",
+    "original_ru": "Живой вызов агента и подсчёт реальной цены.",
+    "product_ru": "`llm.ask()` автоматически пишет usage в модульный `METER` — каждый вызов агента учтён без ручного кода.",
+    "product_doc": "Plain text completion.",
     "symbols": [
       "src/openspec_archaeologist/llm.py::ask:135",
       "src/openspec_archaeologist/metrics.py::METER:150"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import llm, metrics"
+    "status": "частично"
   },
   {
     "no": "9.7",
@@ -2501,16 +2488,16 @@
     "product_paths": [
       "src/openspec_archaeologist/metrics.py::TokenMeter"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Учёт расхода токенов и стоимости вызовов LLM.",
-    "product_does": "Accumulates LLM usage per model and prices the run (course 7: efficiency).",
+    "original_ru": "Учёт расхода токенов и стоимости вызовов LLM.",
+    "product_ru": "`TokenMeter` пишет usage каждого вызова (включая reasoning-токены) и считает стоимость по прайсу за 1M токенов.",
+    "product_doc": "Accumulates LLM usage per model and prices the run (course 7: efficiency).",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::TokenMeter:87"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.metrics import TokenMeter"
+    "status": "дубль"
   },
   {
     "no": "9.8",
@@ -2522,10 +2509,10 @@
     "product_paths": [
       "src/openspec_archaeologist/metrics.py::TokenMeter.snapshot"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Серия вызовов — мини-эксперимент на эффективность.",
-    "product_does": "Flat JSON-friendly dict for reports (eval/ writes these).",
+    "original_ru": "Серия вызовов — мини-эксперимент на эффективность.",
+    "product_ru": "METER агрегирует серию: calls/total_tokens/cost_usd в одном snapshot — это и есть отчёт эксперимента.",
+    "product_doc": "Flat JSON-friendly dict for reports (eval/ writes these).",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::TokenMeter.snapshot",
       "src/openspec_archaeologist/llm.py::ask:135",
@@ -2533,7 +2520,7 @@
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import llm, metrics"
+    "status": "частично"
   },
   {
     "no": "9.9",
@@ -2546,14 +2533,14 @@
       "src/openspec_archaeologist/metrics.py",
       "eval/"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Обзор семейства метрик качества.",
-    "product_does": "Каждая курсовая метрика имеет реализацию или честное «не порождается» (Elo); precision/recall/F1 против groun…",
+    "original_ru": "Обзор семейства метрик качества.",
+    "product_ru": "Каждая курсовая метрика имеет реализацию или честное «не порождается» (Elo); precision/recall/F1 против ground truth жи…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import subprocess"
+    "status": "концепт"
   },
   {
     "no": "9.10",
@@ -2565,16 +2552,16 @@
     "product_paths": [
       "src/openspec_archaeologist/metrics.py::reward_simulation"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Награда без LLM — по совпадению токенов с эталоном.",
-    "product_does": "Automatic reward: Jaccard overlap of content tokens, 0..1 (no LLM).",
+    "original_ru": "Награда без LLM — по совпадению токенов с эталоном.",
+    "product_ru": "Дешёвая метрика для регрессионных прогонов: детерминированная, работает офлайн.",
+    "product_doc": "Automatic reward: Jaccard overlap of content tokens, 0..1 (no LLM).",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::reward_simulation:169"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.metrics import reward_simulation"
+    "status": "уникальный"
   },
   {
     "no": "9.11",
@@ -2586,16 +2573,16 @@
     "product_paths": [
       "src/openspec_archaeologist/metrics.py::llm_judge_reward"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Живой вызов LLM-судьи со structured output.",
-    "product_does": "Reward via LLM-as-a-judge (structured output; course 7).",
+    "original_ru": "Живой вызов LLM-судьи со structured output.",
+    "product_ru": "`JudgeVerdict` (pydantic): score 0..1 + rationale — контролируемая генерация для оценки.",
+    "product_doc": "Reward via LLM-as-a-judge (structured output; course 7).",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::llm_judge_reward:189"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import metrics as M"
+    "status": "уникальный"
   },
   {
     "no": "9.12",
@@ -2607,10 +2594,10 @@
     "product_paths": [
       "src/openspec_archaeologist/metrics.py::reward_simulation/llm_judge_reward"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Скалярная награда 0..1 за ответ агента.",
-    "product_does": "Automatic reward: Jaccard overlap of content tokens, 0..1 (no LLM).",
+    "original_ru": "Скалярная награда 0..1 за ответ агента.",
+    "product_ru": "Два способа: `reward_simulation` (Jaccard-пересечение токенов, без LLM) и `llm_judge_reward` (LLM-as-a-judge со structu…",
+    "product_doc": "Automatic reward: Jaccard overlap of content tokens, 0..1 (no LLM).",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::reward_simulation/llm_judge_reward",
       "src/openspec_archaeologist/metrics.py::reward_simulation:169",
@@ -2618,7 +2605,7 @@
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import inspect"
+    "status": "частично"
   },
   {
     "no": "9.13",
@@ -2630,17 +2617,17 @@
     "product_paths": [
       "src/openspec_archaeologist/metrics.py::error_rate"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Живая серия вызовов с try/except — ER по факту.",
-    "product_does": "Share of failed runs (course 7: Error Rate, ER).",
+    "original_ru": "Живая серия вызовов с try/except — ER по факту.",
+    "product_ru": "try/except вокруг каждого вызова — паттерн устойчивости; упавший вызов = False в серии.",
+    "product_doc": "Share of failed runs (course 7: Error Rate, ER).",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::error_rate:160",
       "src/openspec_archaeologist/llm.py::ask:135"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import llm"
+    "status": "частично"
   },
   {
     "no": "9.14",
@@ -2652,10 +2639,10 @@
     "product_paths": [
       "src/openspec_archaeologist/metrics.py::success_rate/error_rate"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Доля успешных и упавших запусков серии.",
-    "product_does": "Share of successful runs (course 7: Success Rate).",
+    "original_ru": "Доля успешных и упавших запусков серии.",
+    "product_ru": "`success_rate`/`error_rate` считают долю по списку исходов — базовая health-метрика пайплайна.",
+    "product_doc": "Share of successful runs (course 7: Success Rate).",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::success_rate/error_rate",
       "src/openspec_archaeologist/metrics.py::success_rate:155",
@@ -2663,7 +2650,7 @@
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.metrics import success_rate, error_rate"
+    "status": "частично"
   },
   {
     "no": "9.15",
@@ -2675,16 +2662,16 @@
     "product_paths": [
       "src/openspec_archaeologist/metrics.py::sbs_judge"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Живое парное сравнение двух ответов.",
-    "product_does": "Side-by-side comparison via LLM-as-a-judge: A, B or TIE.",
+    "original_ru": "Живое парное сравнение двух ответов.",
+    "product_ru": "`SbSVerdict`: winner A|B|TIE + rationale — та же схема structured output, что у агентов.",
+    "product_doc": "Side-by-side comparison via LLM-as-a-judge: A, B or TIE.",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::sbs_judge:201"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import metrics as M"
+    "status": "уникальный"
   },
   {
     "no": "9.16",
@@ -2696,16 +2683,16 @@
     "product_paths": [
       "src/openspec_archaeologist/metrics.py::sbs_judge"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Курсовой агент-судья для серии пар.",
-    "product_does": "Side-by-side comparison via LLM-as-a-judge: A, B or TIE.",
+    "original_ru": "Курсовой агент-судья для серии пар.",
+    "product_ru": "Роль агента-судьи — это `sbs_judge` в цикле: серию пар прогоняем одним вызовом на пару, вердикты собираем в список.",
+    "product_doc": "Side-by-side comparison via LLM-as-a-judge: A, B or TIE.",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::sbs_judge:201"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import metrics as M"
+    "status": "дубль"
   },
   {
     "no": "9.17",
@@ -2717,16 +2704,16 @@
     "product_paths": [
       "src/openspec_archaeologist/metrics.py::win_rate"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Доля побед одной из сторон по серии SbS-вердиктов.",
-    "product_does": "Share of judged pairs won by `winner` ('A'|'B'|'TIE' counted separately).",
+    "original_ru": "Доля побед одной из сторон по серии SbS-вердиктов.",
+    "product_ru": "`win_rate(judgments, winner)` — терминальная агрегация серии парных сравнений.",
+    "product_doc": "Share of judged pairs won by `winner` ('A'|'B'|'TIE' counted separately).",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::win_rate:213"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.metrics import win_rate"
+    "status": "уникальный"
   },
   {
     "no": "9.18",
@@ -2738,16 +2725,16 @@
     "product_paths": [
       "src/openspec_archaeologist/metrics.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Итоговая сводка SbS-эксперимента.",
-    "product_does": "Share of judged pairs won by `winner` ('A'|'B'|'TIE' counted separately).",
+    "original_ru": "Итоговая сводка SbS-эксперимента.",
+    "product_ru": "Вердикты + win rate собираются в JSON — формат для eval-отчётов.",
+    "product_doc": "Share of judged pairs won by `winner` ('A'|'B'|'TIE' counted separately).",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::win_rate:213"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import json"
+    "status": "дубль"
   },
   {
     "no": "9.19",
@@ -2757,14 +2744,14 @@
     "requirement": "Матрица соответствия разделам",
     "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
     "product_paths": [],
-    "product_api": [],
     "product_ok": null,
-    "original_does": "Рейтинг игроков по итогам многих матчей.",
-    "product_does": "Elo не порождается: нужна лига из нескольких систем и много матчей; у нас одна система против ground truth (e…",
+    "original_ru": "Рейтинг игроков по итогам многих матчей.",
+    "product_ru": "Elo не порождается: нужна лига из нескольких систем и много матчей; у нас одна система против ground truth (eval-harnes…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "concept",
     "demo_uses_pkg": false,
-    "demo_api": "import subprocess"
+    "status": "концепт"
   },
   {
     "no": "9.20",
@@ -2776,10 +2763,10 @@
     "product_paths": [
       "src/openspec_archaeologist/metrics.py::sbs_judge/win_rate"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Парное сравнение двух ответов (side-by-side) и доля побед (win rate).",
-    "product_does": "Side-by-side comparison via LLM-as-a-judge: A, B or TIE.",
+    "original_ru": "Парное сравнение двух ответов (side-by-side) и доля побед (win rate).",
+    "product_ru": "`sbs_judge` возвращает вердикт A/B/TIE со structured output; `win_rate` агрегирует серию вердиктов.",
+    "product_doc": "Side-by-side comparison via LLM-as-a-judge: A, B or TIE.",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::sbs_judge/win_rate",
       "src/openspec_archaeologist/metrics.py::sbs_judge:201",
@@ -2787,7 +2774,7 @@
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import inspect"
+    "status": "частично"
   },
   {
     "no": "9.21",
@@ -2799,14 +2786,14 @@
     "product_paths": [
       "eval/"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Точностные метрики против эталона.",
-    "product_does": "eval-harness (ADR-012) считает precision/recall/F1 реконструкции против скрытых спек — главная метрика продук…",
+    "original_ru": "Точностные метрики против эталона.",
+    "product_ru": "eval-harness (ADR-012) считает precision/recall/F1 реконструкции против скрытых спек — главная метрика продукта, живёт…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "import json, pathlib"
+    "status": "концепт"
   },
   {
     "no": "9.22",
@@ -2818,14 +2805,14 @@
     "product_paths": [
       "src/openspec_archaeologist/metrics.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Вводная о метриках качества работы MAS.",
-    "product_does": "В `metrics.py` реализованы: reward (симуляция + LLM-as-a-judge), Success/Error Rate, SbS-сравнение и Win Rate.",
+    "original_ru": "Вводная о метриках качества работы MAS.",
+    "product_ru": "В `metrics.py` реализованы: reward (симуляция + LLM-as-a-judge), Success/Error Rate, SbS-сравнение и Win Rate.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import metrics as M"
+    "status": "концепт"
   },
   {
     "no": "9.23",
@@ -2837,10 +2824,10 @@
     "product_paths": [
       "src/openspec_archaeologist/metrics.py::TokenMeter.snapshot"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Финальный эксперимент: сводка метрик серии.",
-    "product_does": "Flat JSON-friendly dict for reports (eval/ writes these).",
+    "original_ru": "Финальный эксперимент: сводка метрик серии.",
+    "product_ru": "Snapshot METER пишется в `eval/runs/z7-demo/metrics.json` — воспроизводимый артефакт эксперимента.",
+    "product_doc": "Flat JSON-friendly dict for reports (eval/ writes these).",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::TokenMeter.snapshot",
       "src/openspec_archaeologist/metrics.py::METER:150",
@@ -2848,7 +2835,7 @@
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import json, pathlib"
+    "status": "частично"
   },
   {
     "no": "9.24",
@@ -2860,14 +2847,14 @@
     "product_paths": [
       "src/openspec_archaeologist/metrics.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Выводы занятия.",
-    "product_does": "Обе половины З7 закрыты кодом: эффективность (TokenMeter/PRICES) и качество (reward/ER/SbS/WR).",
+    "original_ru": "Выводы занятия.",
+    "product_ru": "Обе половины З7 закрыты кодом: эффективность (TokenMeter/PRICES) и качество (reward/ER/SbS/WR).",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "print('закрыто: эффективность + качество; артефакт: eval/runs/z7-demo/metrics.json')"
+    "status": "концепт"
   },
   {
     "no": "9.25",
@@ -2880,14 +2867,14 @@
       "src/openspec_archaeologist/metrics.py",
       "tests/test_metrics.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Итоговая матрица занятия.",
-    "product_does": "Требования «Метрика эффективности» и «Метрика качества» закрыты этим занятием; матрица соответствия ведётся в…",
+    "original_ru": "Итоговая матрица занятия.",
+    "product_ru": "Требования «Метрика эффективности» и «Метрика качества» закрыты этим занятием; матрица соответствия ведётся в spec.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "print('требования закрыты: Метрика эффективности, Метрика качества')"
+    "status": "концепт"
   },
   {
     "no": "10.1",
@@ -2899,14 +2886,14 @@
     "product_paths": [
       "src/openspec_archaeologist/graph.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Практикум: инкрементальная разработка мультиагентной e-commerce системы.",
-    "product_does": "Продукт и есть выполненный практикум: LangGraph-граф из шести агентов, RAG, инструменты, память, протоколы и…",
+    "original_ru": "Практикум: инкрементальная разработка мультиагентной e-commerce системы.",
+    "product_ru": "Продукт и есть выполненный практикум: LangGraph-граф из шести агентов, RAG, инструменты, память, протоколы и метрики —…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import graph"
+    "status": "концепт"
   },
   {
     "no": "10.2",
@@ -2918,14 +2905,14 @@
     "product_paths": [
       "pyproject.toml"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Установка зависимостей практикума.",
-    "product_does": "Пакет ставится одной командой из pyproject; все зависимости зафиксированы версиями.",
+    "original_ru": "Установка зависимостей практикума.",
+    "product_ru": "Пакет ставится одной командой из pyproject; все зависимости зафиксированы версиями.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "import importlib.metadata as md"
+    "status": "инфра"
   },
   {
     "no": "10.3",
@@ -2937,16 +2924,16 @@
     "product_paths": [
       "src/openspec_archaeologist/graph.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Схема MAS практикума: основной граф + подграфы RAG и tools.",
-    "product_does": "Compile and return the archaeologist graph.",
+    "original_ru": "Схема MAS практикума: основной граф + подграфы RAG и tools.",
+    "product_ru": "Наша архитектура: Router маршрутизирует, Explorer (RAG) собирает факты, Analyst синтезирует, SpecAuthor пишет спеку, Va…",
+    "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
       "src/openspec_archaeologist/graph.py::build_graph:19"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import graph"
+    "status": "дубль"
   },
   {
     "no": "10.4",
@@ -2958,17 +2945,17 @@
     "product_paths": [
       "src/openspec_archaeologist/config.py::Settings"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Настройки моделей и поведения MAS.",
-    "product_does": "Immutable snapshot of the runtime configuration.",
+    "original_ru": "Настройки моделей и поведения MAS.",
+    "product_ru": "`Settings.from_env()` — единая точка конфигурации: провайдер, модели strong/fast, базовые URL.",
+    "product_doc": "Immutable snapshot of the runtime configuration.",
     "symbols": [
       "src/openspec_archaeologist/config.py::Settings:29",
       "src/openspec_archaeologist/config.py::Settings.from_env"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.config import Settings"
+    "status": "дубль"
   },
   {
     "no": "10.5",
@@ -2980,16 +2967,16 @@
     "product_paths": [
       "src/openspec_archaeologist/metrics.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Метрики практикума: токены, цена, время.",
-    "product_does": "METER = TokenMeter()",
+    "original_ru": "Метрики практикума: токены, цена, время.",
+    "product_ru": "`metrics.METER` уже собирает usage каждого вызова — метрики без вспомогательного кода в агентах (З7).",
+    "product_doc": "",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::METER:150"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import metrics"
+    "status": "дубль"
   },
   {
     "no": "10.6",
@@ -3001,17 +2988,17 @@
     "product_paths": [
       "src/openspec_archaeologist/llm.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Единые обертки: llm_call и embeddings.",
-    "product_does": "PROVIDERS = ('litellm', 'gigachat')",
+    "original_ru": "Единые обертки: llm_call и embeddings.",
+    "product_ru": "`src/openspec_archaeologist/llm.py` — один клиент на два провайдера (litellm/gigachat) с structured output; embeddings…",
+    "product_doc": "Return the selected provider (``litellm`` | ``gigachat``).",
     "symbols": [
       "src/openspec_archaeologist/llm.py::PROVIDERS:26",
       "src/openspec_archaeologist/llm.py::active_provider:29"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import llm"
+    "status": "частично"
   },
   {
     "no": "10.7",
@@ -3023,14 +3010,14 @@
     "product_paths": [
       "src/openspec_archaeologist/a2a.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "FIPA-ACL перформативы для обмена между агентами/подграфами.",
-    "product_does": "`src/openspec_archaeologist/a2a.py` — A2AMessage/A2ATask с перформативами (З4): запрос/ответ/делегирование ка…",
+    "original_ru": "FIPA-ACL перформативы для обмена между агентами/подграфами.",
+    "product_ru": "`src/openspec_archaeologist/a2a.py` — A2AMessage/A2ATask с перформативами (З4): запрос/ответ/делегирование как типизиро…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import a2a"
+    "status": "концепт"
   },
   {
     "no": "10.8",
@@ -3042,16 +3029,16 @@
     "product_paths": [
       "src/openspec_archaeologist/tools.py::CodeIndex"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Корпус документов для индексации.",
-    "product_does": "Tiny local vector index: chunk → embed → cosine search.",
+    "original_ru": "Корпус документов для индексации.",
+    "product_ru": "Корпус — исходники и спеки самого репо: CodeIndex индексирует код и markdown, RAG заземляет ответы агентов в факты кода.",
+    "product_doc": "Tiny local vector index: chunk → embed → cosine search.",
     "symbols": [
       "src/openspec_archaeologist/tools.py::CodeIndex:122"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import pathlib, openspec_archaeologist"
+    "status": "дубль"
   },
   {
     "no": "10.9",
@@ -3063,17 +3050,17 @@
     "product_paths": [
       "src/openspec_archaeologist/tools.py::CodeIndex.build"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Чанкинг документов для эмбеддингов.",
-    "product_does": "Tiny local vector index: chunk → embed → cosine search.",
+    "original_ru": "Чанкинг документов для эмбеддингов.",
+    "product_ru": "CodeIndex режет файлы на чанки по ~60 строк с путями и номерами строк — чанк атомарен для поиска.",
+    "product_doc": "Tiny local vector index: chunk → embed → cosine search.",
     "symbols": [
       "src/openspec_archaeologist/tools.py::CodeIndex.build",
       "src/openspec_archaeologist/tools.py::CodeIndex:122"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import pathlib, openspec_archaeologist"
+    "status": "частично"
   },
   {
     "no": "10.10",
@@ -3085,16 +3072,16 @@
     "product_paths": [
       "src/openspec_archaeologist/tools.py::CodeIndex"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "In-memory хранилище векторов чанков.",
-    "product_does": "Tiny local vector index: chunk → embed → cosine search.",
+    "original_ru": "In-memory хранилище векторов чанков.",
+    "product_ru": "Векторы чанков живут в памяти процесса (ADR-010): без внешней БД, детерминированно, воспроизводимо.",
+    "product_doc": "Tiny local vector index: chunk → embed → cosine search.",
     "symbols": [
       "src/openspec_archaeologist/tools.py::CodeIndex:122"
     ],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "print('store:', type(idx).__name__, '| чанков:', len(idx.chunks))"
+    "status": "дубль"
   },
   {
     "no": "10.11",
@@ -3106,16 +3093,16 @@
     "product_paths": [
       "src/openspec_archaeologist/tools.py::CodeIndex.search"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Семантический top-k поиск по корпусу.",
-    "product_does": "Top-k chunks by cosine similarity.",
+    "original_ru": "Семантический top-k поиск по корпусу.",
+    "product_ru": "`CodeIndex.search(query, k)` — эмбеддинг запроса + косинусное сходство; это и есть RAG-поиск агента.",
+    "product_doc": "Top-k chunks by cosine similarity.",
     "symbols": [
       "src/openspec_archaeologist/tools.py::CodeIndex.search"
     ],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "rs = idx.search('токены и стоимость вызова', k=3)"
+    "status": "дубль"
   },
   {
     "no": "10.12",
@@ -3125,14 +3112,14 @@
     "requirement": "Матрица соответствия разделам",
     "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
     "product_paths": [],
-    "product_api": [],
     "product_ok": null,
-    "original_does": "SQLite-таблицы e-commerce демо.",
-    "product_does": "SQLite-стор не порождается: состояние графа — TypedDict in-memory, долгосрочная память — файлы наблюдений (me…",
+    "original_ru": "SQLite-таблицы e-commerce демо.",
+    "product_ru": "SQLite-стор не порождается: состояние графа — TypedDict in-memory, долгосрочная память — файлы наблюдений (memory.py, З…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "concept",
     "demo_uses_pkg": false,
-    "demo_api": "import subprocess"
+    "status": "концепт"
   },
   {
     "no": "10.13",
@@ -3144,14 +3131,14 @@
     "product_paths": [
       "src/openspec_archaeologist/tools.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Python-функции-инструменты для tool-calling агента.",
-    "product_does": "`tools.py`: analyze_repo, read_file, list_tree, detect_languages + CodeIndex — те же инструменты экспонирован…",
+    "original_ru": "Python-функции-инструменты для tool-calling агента.",
+    "product_ru": "`tools.py`: analyze_repo, read_file, list_tree, detect_languages + CodeIndex — те же инструменты экспонированы через MC…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import tools"
+    "status": "концепт"
   },
   {
     "no": "10.14",
@@ -3163,14 +3150,14 @@
     "product_paths": [
       "src/openspec_archaeologist/models.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Pydantic-схемы аргументов инструментов.",
-    "product_does": "`src/openspec_archaeologist/models.py` — схемы структурированного вывода агентов (RepoAnalysis, DomainMap, Cr…",
+    "original_ru": "Pydantic-схемы аргументов инструментов.",
+    "product_ru": "`src/openspec_archaeologist/models.py` — схемы структурированного вывода агентов (RepoAnalysis, DomainMap, Critique, Re…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import models"
+    "status": "концепт"
   },
   {
     "no": "10.15",
@@ -3182,17 +3169,17 @@
     "product_paths": [
       "src/openspec_archaeologist/state.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "TypedDict-состояния графов агентов.",
-    "product_does": "Shared state threaded through the agent crew.",
+    "original_ru": "TypedDict-состояния графов агентов.",
+    "product_ru": "`src/openspec_archaeologist/state.py::ArchaeologistState` — единое состояние с add_messages для краткосрочной памяти ди…",
+    "product_doc": "Shared state threaded through the agent crew.",
     "symbols": [
       "src/openspec_archaeologist/state.py::ArchaeologistState:17",
       "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.state import ArchaeologistState"
+    "status": "дубль"
   },
   {
     "no": "10.16",
@@ -3204,14 +3191,14 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Функции-ноды LangGraph подграфов.",
-    "product_does": "Ноды — агенты crew: explorer, analyst, curator, router, spec_author, validator; каждая нода = один LLM-шаг со…",
+    "original_ru": "Функции-ноды LangGraph подграфов.",
+    "product_ru": "Ноды — агенты crew: explorer, analyst, curator, router, spec_author, validator; каждая нода = один LLM-шаг со structure…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import pkgutil"
+    "status": "концепт"
   },
   {
     "no": "10.17",
@@ -3223,16 +3210,16 @@
     "product_paths": [
       "src/openspec_archaeologist/graph.py::build_graph"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Компиляция подграфа RAG-агента.",
-    "product_does": "Compile and return the archaeologist graph.",
+    "original_ru": "Компиляция подграфа RAG-агента.",
+    "product_ru": "RAG-шаг вшит в общий граф: Explorer получает top-k чанков из CodeIndex на каждом цикле.",
+    "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
       "src/openspec_archaeologist/graph.py::build_graph:19"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import graph"
+    "status": "дубль"
   },
   {
     "no": "10.18",
@@ -3244,16 +3231,16 @@
     "product_paths": [
       "src/openspec_archaeologist/tools.py::CodeIndex.search"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Живой пример RAG-поиска.",
-    "product_does": "Top-k chunks by cosine similarity.",
+    "original_ru": "Живой пример RAG-поиска.",
+    "product_ru": "Тот же search вызывается из Explorer: запрос агента → чанки → обоснованный ответ.",
+    "product_doc": "Top-k chunks by cosine similarity.",
     "symbols": [
       "src/openspec_archaeologist/tools.py::CodeIndex.search"
     ],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "rs = idx.search('память агента и тримминг сообщений', k=2)"
+    "status": "дубль"
   },
   {
     "no": "10.19",
@@ -3265,14 +3252,14 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/explorer.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Подграф ответов с поиском по корпусу.",
-    "product_does": "Роль RAG-агента выполняет Explorer: CodeIndex.search заземляет его наблюдения в код репозитория.",
+    "original_ru": "Подграф ответов с поиском по корпусу.",
+    "product_ru": "Роль RAG-агента выполняет Explorer: CodeIndex.search заземляет его наблюдения в код репозитория.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.crew import explorer"
+    "status": "концепт"
   },
   {
     "no": "10.20",
@@ -3284,14 +3271,14 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Функции-ноды LangGraph подграфов.",
-    "product_does": "Ноды — агенты crew: explorer, analyst, curator, router, spec_author, validator; каждая нода = один LLM-шаг со…",
+    "original_ru": "Функции-ноды LangGraph подграфов.",
+    "product_ru": "Ноды — агенты crew: explorer, analyst, curator, router, spec_author, validator; каждая нода = один LLM-шаг со structure…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import pkgutil"
+    "status": "концепт"
   },
   {
     "no": "10.21",
@@ -3303,16 +3290,16 @@
     "product_paths": [
       "src/openspec_archaeologist/graph.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Компиляция tool-calling подграфа.",
-    "product_does": "Compile and return the archaeologist graph.",
+    "original_ru": "Компиляция tool-calling подграфа.",
+    "product_ru": "Инструментный цикл встроен в Explorer/Analyst: вызовы инструментов и синтез идут в одном узле графа.",
+    "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
       "src/openspec_archaeologist/graph.py::build_graph:19"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import graph"
+    "status": "дубль"
   },
   {
     "no": "10.22",
@@ -3324,14 +3311,14 @@
     "product_paths": [
       "eval/runs/openspec-fw/report.json"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Следы работы tool-calling агента.",
-    "product_does": "Полные прогоны с инструментами зафиксированы в eval-артефактах: report.json содержит результаты analyze_repo.",
+    "original_ru": "Следы работы tool-calling агента.",
+    "product_ru": "Полные прогоны с инструментами зафиксированы в eval-артефактах: report.json содержит результаты analyze_repo.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "import json, pathlib"
+    "status": "концепт"
   },
   {
     "no": "10.23",
@@ -3344,16 +3331,16 @@
       "src/openspec_archaeologist/crew/explorer.py",
       "tools.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Агент с вызовом Python-инструментов.",
-    "product_does": "Passive scan: OpenSpec presence + spec/changes evidence (no network, no LLM).",
+    "original_ru": "Агент с вызовом Python-инструментов.",
+    "product_ru": "Multi-tool шаг (З5): один вызов LLM возвращает список инструментных вызовов — analyze_repo + read_file в одном раунде.",
+    "product_doc": "Passive scan: OpenSpec presence + spec/changes evidence (no network, no LLM).",
     "symbols": [
       "src/openspec_archaeologist/tools.py::analyze_repo:43"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import inspect"
+    "status": "дубль"
   },
   {
     "no": "10.24",
@@ -3365,14 +3352,14 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/router.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Условное ветвление по意图 запроса.",
-    "product_does": "`src/openspec_archaeologist/crew/router.py` — классификация запроса (structured output) и выбор следующего уз…",
+    "original_ru": "Условное ветвление по意图 запроса.",
+    "product_ru": "`src/openspec_archaeologist/crew/router.py` — классификация запроса (structured output) и выбор следующего узла: коорди…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.crew import router"
+    "status": "концепт"
   },
   {
     "no": "10.25",
@@ -3384,16 +3371,16 @@
     "product_paths": [
       "src/openspec_archaeologist/graph.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Ноды основного графа.",
-    "product_does": "Compile and return the archaeologist graph.",
+    "original_ru": "Ноды основного графа.",
+    "product_ru": "Каждая нода — агент crew с pydantic-контрактом; сигнатуры едины: state → state.",
+    "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
       "src/openspec_archaeologist/graph.py::build_graph:19"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import graph"
+    "status": "дубль"
   },
   {
     "no": "10.26",
@@ -3405,14 +3392,14 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/validator.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Контроль качества финального ответа.",
-    "product_does": "Validator — наш guardrail: критика реконструкции, цикл исправлений max_cycles, только валидный результат выхо…",
+    "original_ru": "Контроль качества финального ответа.",
+    "product_ru": "Validator — наш guardrail: критика реконструкции, цикл исправлений max_cycles, только валидный результат выходит наружу.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.crew import validator"
+    "status": "концепт"
   },
   {
     "no": "10.27",
@@ -3424,16 +3411,16 @@
     "product_paths": [
       "src/openspec_archaeologist/graph.py::build_graph"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Сборка и компиляция основного графа.",
-    "product_does": "Compile and return the archaeologist graph.",
+    "original_ru": "Сборка и компиляция основного графа.",
+    "product_ru": "`build_graph()` возвращает скомпилированный LangGraph-раннер — одна точка входа для CLI и MCP.",
+    "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
       "src/openspec_archaeologist/graph.py::build_graph:19"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import graph"
+    "status": "дубль"
   },
   {
     "no": "10.28",
@@ -3445,16 +3432,16 @@
     "product_paths": [
       "src/openspec_archaeologist/graph.py::build_graph"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Главный граф-оркестратор практикума.",
-    "product_does": "Compile and return the archaeologist graph.",
+    "original_ru": "Главный граф-оркестратор практикума.",
+    "product_ru": "Основной граф собирает всё: маршрутизация Router → цикл Explorer/Analyst → авторство → валидация → curator-память.",
+    "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
       "src/openspec_archaeologist/graph.py::build_graph:19"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import graph"
+    "status": "дубль"
   },
   {
     "no": "10.29",
@@ -3466,16 +3453,16 @@
     "product_paths": [
       "src/openspec_archaeologist/cli.py::run"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Запуск полного MAS одним вызовом.",
-    "product_does": "`cli.run(repo_path)` — полный прогон: клон/анализ → граф → спеки → отчёт; та же функция за MCP-инструментом a…",
+    "original_ru": "Запуск полного MAS одним вызовом.",
+    "product_ru": "`cli.run(repo_path)` — полный прогон: клон/анализ → граф → спеки → отчёт; та же функция за MCP-инструментом analyze_rep…",
+    "product_doc": "",
     "symbols": [
       "src/openspec_archaeologist/cli.py::run"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import inspect"
+    "status": "уникальный"
   },
   {
     "no": "10.30",
@@ -3487,14 +3474,14 @@
     "product_paths": [
       "eval/runs/"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Полные прогоны ассистента.",
-    "product_does": "Прогоны зафиксированы артефактами eval: реконструированные спеки и отчёты лежат в eval/runs/ — воспроизводимо…",
+    "original_ru": "Полные прогоны ассистента.",
+    "product_ru": "Прогоны зафиксированы артефактами eval: реконструированные спеки и отчёты лежат в eval/runs/ — воспроизводимость без по…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "import pathlib"
+    "status": "концепт"
   },
   {
     "no": "10.31",
@@ -3507,16 +3494,16 @@
       "src/openspec_archaeologist/metrics.py",
       "eval/"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Итоговый отчёт метрик запусков.",
-    "product_does": "METER = TokenMeter()",
+    "original_ru": "Итоговый отчёт метрик запусков.",
+    "product_ru": "METER-снапшот сериализуется в metrics.json (З7); precision/recall/F1 — в eval-harness (ADR-012).",
+    "product_doc": "",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::METER:150"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import metrics"
+    "status": "дубль"
   },
   {
     "no": "10.32",
@@ -3528,14 +3515,14 @@
     "product_paths": [
       "src/openspec_archaeologist/"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Итоги практикума.",
-    "product_does": "Все компоненты практикума имеют соответствие в продукте: граф, RAG, инструменты, состояние, протоколы, метрик…",
+    "original_ru": "Итоги практикума.",
+    "product_ru": "Все компоненты практикума имеют соответствие в продукте: граф, RAG, инструменты, состояние, протоколы, метрики — матриц…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import pkgutil, openspec_archaeologist as oa"
+    "status": "концепт"
   },
   {
     "no": "10.33",
@@ -3547,14 +3534,14 @@
     "product_paths": [
       "src/openspec_archaeologist/"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Финал курса.",
-    "product_does": "Продукт закрывает все 6 обязательных критериев проекта: LangGraph+structured output, ≥2 паттерна MAS, состоян…",
+    "original_ru": "Финал курса.",
+    "product_ru": "Продукт закрывает все 6 обязательных критериев проекта: LangGraph+structured output, ≥2 паттерна MAS, состояние+память,…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "print('курс пройден: З1–З8 + доп; продукт готов к сдаче')"
+    "status": "концепт"
   },
   {
     "no": "11.1",
@@ -3567,14 +3554,14 @@
       "src/openspec_archaeologist/diagram.py",
       "cli.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Доп. материал о мультимодальности LLM (vision/audio/video).",
-    "product_does": "Закрывает требование «Мультимодальный артефакт»: по восстановленным спекам строится SVG-диаграмма архитектуры…",
+    "original_ru": "Доп. материал о мультимодальности LLM (vision/audio/video).",
+    "product_ru": "Закрывает требование «Мультимодальный артефакт»: по восстановленным спекам строится SVG-диаграмма архитектуры (`diagram…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import diagram"
+    "status": "концепт"
   },
   {
     "no": "11.2",
@@ -3586,14 +3573,14 @@
     "product_paths": [
       "pyproject.toml"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Зависимости для мультимодальных демо.",
-    "product_does": "Наш артефакт — чистый SVG без внешних рендереров: генерируется офлайн, детерминированно, воспроизводимо.",
+    "original_ru": "Зависимости для мультимодальных демо.",
+    "product_ru": "Наш артефакт — чистый SVG без внешних рендереров: генерируется офлайн, детерминированно, воспроизводимо.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "import importlib.metadata as md"
+    "status": "инфра"
   },
   {
     "no": "11.3",
@@ -3605,16 +3592,16 @@
     "product_paths": [
       "src/openspec_archaeologist/diagram.py::render_domain_svg"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Зачем MAS обрабатывать не только текст.",
-    "product_does": "Write an SVG diagram of domains/relations; returns the written path.",
+    "original_ru": "Зачем MAS обрабатывать не только текст.",
+    "product_ru": "Один канал (текст) + один артефакт-изображение: SVG-диаграмма доменов — то, что человек читает глазами, а модель пишет…",
+    "product_doc": "Write an SVG diagram of domains/relations; returns the written path.",
     "symbols": [
       "src/openspec_archaeologist/diagram.py::render_domain_svg:47"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import inspect"
+    "status": "уникальный"
   },
   {
     "no": "11.4",
@@ -3626,10 +3613,10 @@
     "product_paths": [
       "src/openspec_archaeologist/diagram.py::mermaid"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Схема, где модальности имеют свои кодировки и координируются на уровне выхода.",
-    "product_does": "Mermaid ``graph LR`` source for the domain map.",
+    "original_ru": "Схема, где модальности имеют свои кодировки и координируются на уровне выхода.",
+    "product_ru": "Текст (спеки) и изображение (диаграмма) — координированные представления одного домена: `mermaid`-текст и SVG рисуют од…",
+    "product_doc": "Mermaid ``graph LR`` source for the domain map.",
     "symbols": [
       "src/openspec_archaeologist/diagram.py::mermaid:37",
       "src/openspec_archaeologist/models.py::DomainMap:56",
@@ -3637,7 +3624,7 @@
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.diagram import mermaid"
+    "status": "частично"
   },
   {
     "no": "11.5",
@@ -3649,17 +3636,17 @@
     "product_paths": [
       "src/openspec_archaeologist/diagram.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Раннее/позднее слияние модальностей.",
-    "product_does": "Output of the Analyst persona: the domain decomposition of the repo.",
+    "original_ru": "Раннее/позднее слияние модальностей.",
+    "product_ru": "Поздний fusion: домены и связи (текст) собираются в модели `DomainMap`, рендер SVG — отдельный детерминированный шаг по…",
+    "product_doc": "Output of the Analyst persona: the domain decomposition of the repo.",
     "symbols": [
       "src/openspec_archaeologist/models.py::DomainMap:56",
       "src/openspec_archaeologist/models.py::DomainMap.model_fields"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.models import DomainMap"
+    "status": "частично"
   },
   {
     "no": "11.6",
@@ -3671,17 +3658,17 @@
     "product_paths": [
       "src/openspec_archaeologist/llm.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Обзор VLM/SpeechLM-моделей.",
-    "product_does": "PROVIDERS = ('litellm', 'gigachat')",
+    "original_ru": "Обзор VLM/SpeechLM-моделей.",
+    "product_ru": "Через OpenAI-совместимый шлюз доступны vision-вызовы (курсовой пример с фото ниже идёт на gpt-5-mini); product-артефакт…",
+    "product_doc": "Return the selected provider (``litellm`` | ``gigachat``).",
     "symbols": [
       "src/openspec_archaeologist/llm.py::PROVIDERS:26",
       "src/openspec_archaeologist/llm.py::active_provider:29"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import llm"
+    "status": "дубль"
   },
   {
     "no": "11.7",
@@ -3693,10 +3680,10 @@
     "product_paths": [
       "src/openspec_archaeologist/diagram.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Вводная секция про несколько модальностей в одной модели.",
-    "product_does": "Write an SVG diagram of domains/relations; returns the written path.",
+    "original_ru": "Вводная секция про несколько модальностей в одной модели.",
+    "product_ru": "Мостик к нашему артефакту: живая генерация SVG-диаграммы ниже демонстрирует «вторую модальность» продукта.",
+    "product_doc": "Write an SVG diagram of domains/relations; returns the written path.",
     "symbols": [
       "src/openspec_archaeologist/diagram.py::render_domain_svg:47",
       "src/openspec_archaeologist/models.py::DomainMap:56",
@@ -3704,7 +3691,7 @@
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.diagram import render_domain_svg"
+    "status": "дубль"
   },
   {
     "no": "11.8",
@@ -3716,14 +3703,14 @@
     "product_paths": [
       "src/openspec_archaeologist/diagram.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Классы vision-задач: описание, QA, локализация.",
-    "product_does": "Наша «VLM-задача» — автоматическая: описать архитектуру по доменам; курсовой live-пример с фото кошки — ниже…",
+    "original_ru": "Классы vision-задач: описание, QA, локализация.",
+    "product_ru": "Наша «VLM-задача» — автоматическая: описать архитектуру по доменам; курсовой live-пример с фото кошки — ниже по тексту.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from pathlib import Path"
+    "status": "концепт"
   },
   {
     "no": "11.9",
@@ -3735,14 +3722,14 @@
     "product_paths": [
       "src/openspec_archaeologist/cli.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Где vision помогает агентам.",
-    "product_does": "Наш агент-«глаз»: CLI после реконструкции рисует `architecture.svg` — артефакт для человека; сценарий SHALL и…",
+    "original_ru": "Где vision помогает агентам.",
+    "product_ru": "Наш агент-«глаз»: CLI после реконструкции рисует `architecture.svg` — артефакт для человека; сценарий SHALL из spec вып…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import subprocess"
+    "status": "концепт"
   },
   {
     "no": "11.10",
@@ -3752,14 +3739,14 @@
     "requirement": "Матрица соответствия разделам",
     "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
     "product_paths": [],
-    "product_api": [],
     "product_ok": null,
-    "original_does": "Speech-модальности: транскрипция, TTS.",
-    "product_does": "Не порождается: домен продукта — код и спеки; аудио-входа нет. Трассировка и отчёты — текстовые артефакты.",
+    "original_ru": "Speech-модальности: транскрипция, TTS.",
+    "product_ru": "Не порождается: домен продукта — код и спеки; аудио-входа нет. Трассировка и отчёты — текстовые артефакты.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "concept",
     "demo_uses_pkg": false,
-    "demo_api": "print('audio в продукте: не порождается — домен: код/спеки')"
+    "status": "концепт"
   },
   {
     "no": "11.11",
@@ -3769,14 +3756,14 @@
     "requirement": "Матрица соответствия разделам",
     "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
     "product_paths": [],
-    "product_api": [],
     "product_ok": null,
-    "original_does": "ASR/TTS/диалог со звуком.",
-    "product_does": "Не порождается: тот же аргумент, что для SpeechLM выше.",
+    "original_ru": "ASR/TTS/диалог со звуком.",
+    "product_ru": "Не порождается: тот же аргумент, что для SpeechLM выше.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "concept",
     "demo_uses_pkg": false,
-    "demo_api": "print('audio-задачи: не порождается')"
+    "status": "концепт"
   },
   {
     "no": "11.12",
@@ -3786,14 +3773,14 @@
     "requirement": "Матрица соответствия разделам",
     "shall": "Проект SHALL содержать матрицу «раздел ноутбука → как используется → обоснование → код → требование",
     "product_paths": [],
-    "product_api": [],
     "product_ok": null,
-    "original_does": "Голосовые интерфейсы MAS.",
-    "product_does": "Не порождается: голосовой интерфейс вне скоупа археолога; интерфейсы — CLI/MCP.",
+    "original_ru": "Голосовые интерфейсы MAS.",
+    "product_ru": "Не порождается: голосовой интерфейс вне скоупа археолога; интерфейсы — CLI/MCP.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "concept",
     "demo_uses_pkg": false,
-    "demo_api": "print('голосовой интерфейс: не порождается — интерфейсы: CLI/MCP')"
+    "status": "концепт"
   },
   {
     "no": "11.13",
@@ -3803,14 +3790,14 @@
     "requirement": "Мультимодальный артефакт",
     "shall": "Система SHALL формировать хотя бы один мультимодальный артефакт — диаграмму архитектуры по восстановленным спекам (доп. материал по мультимодальности).",
     "product_paths": [],
-    "product_api": [],
     "product_ok": null,
-    "original_does": "Видео как последовательность кадров.",
-    "product_does": "Не порождается: видео-вход не нужен для реконструкции спек из кода.",
+    "original_ru": "Видео как последовательность кадров.",
+    "product_ru": "Не порождается: видео-вход не нужен для реконструкции спек из кода.",
+    "product_doc": "",
     "symbols": [],
     "reuse": "concept",
     "demo_uses_pkg": false,
-    "demo_api": "print('video: не порождается')"
+    "status": "концепт"
   },
   {
     "no": "12.1",
@@ -3822,17 +3809,17 @@
     "product_paths": [
       "src/openspec_archaeologist/config.py::Settings"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Список моделей провайдера.",
-    "product_does": "Immutable snapshot of the runtime configuration.",
+    "original_ru": "Список моделей провайдера.",
+    "product_ru": "`Settings.from_env()` читает `LLM_PROVIDER` из окружения: gigachat → `GigaChat/GigaChat-3-Pro`; переключение без правок…",
+    "product_doc": "Immutable snapshot of the runtime configuration.",
     "symbols": [
       "src/openspec_archaeologist/config.py::Settings:29",
       "src/openspec_archaeologist/config.py::Settings.from_env"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.config import Settings"
+    "status": "дубль"
   },
   {
     "no": "12.2",
@@ -3844,16 +3831,16 @@
     "product_paths": [
       "src/openspec_archaeologist/llm.py::ask"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Живой вызов GigaChat.",
-    "product_does": "Plain text completion.",
+    "original_ru": "Живой вызов GigaChat.",
+    "product_ru": "`llm.ask()` под `LLM_PROVIDER=gigachat` — тот же вызов, что и для litellm; usage пишется в общий METER.",
+    "product_doc": "Plain text completion.",
     "symbols": [
       "src/openspec_archaeologist/llm.py::ask:135"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import os"
+    "status": "дубль"
   },
   {
     "no": "12.3",
@@ -3865,17 +3852,17 @@
     "product_paths": [
       "src/openspec_archaeologist/state.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Мультиходовый диалог с провайдером.",
-    "product_does": "Shared state threaded through the agent crew.",
+    "original_ru": "Мультиходовый диалог с провайдером.",
+    "product_ru": "Диалог агентов — список сообщений в `ArchaeologistState` (add_messages); провайдер прозрачен для формата.",
+    "product_doc": "Shared state threaded through the agent crew.",
     "symbols": [
       "src/openspec_archaeologist/state.py::ArchaeologistState:17",
       "src/openspec_archaeologist/state.py::ArchaeologistState.__annotations__"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.state import ArchaeologistState"
+    "status": "дубль"
   },
   {
     "no": "12.4",
@@ -3887,16 +3874,16 @@
     "product_paths": [
       "src/openspec_archaeologist/llm.py::structured"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Вызов инструментов через GigaChat.",
-    "product_does": "Return a validated ``schema`` instance (structured/controlled generation).",
+    "original_ru": "Вызов инструментов через GigaChat.",
+    "product_ru": "structured() строится на tool-calling; смена провайдера не меняет контракт pydantic-схем — контролируемая генерация на…",
+    "product_doc": "Return a validated ``schema`` instance (structured/controlled generation).",
     "symbols": [
       "src/openspec_archaeologist/llm.py::structured:145"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import inspect"
+    "status": "дубль"
   },
   {
     "no": "12.5",
@@ -3908,16 +3895,16 @@
     "product_paths": [
       "src/openspec_archaeologist/mcp_server.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "MCP-стек поверх GigaChat.",
-    "product_does": "mcp = FastMCP('openspec-archaeologist')",
+    "original_ru": "MCP-стек поверх GigaChat.",
+    "product_ru": "MCP-сервер провайдер-агностичен (З6): инструменты археолога доступны любому хосту; полный стек — в Занятии 6.",
+    "product_doc": "",
     "symbols": [
       "src/openspec_archaeologist/mcp_server.py::mcp:19"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import mcp_server"
+    "status": "дубль"
   },
   {
     "no": "12.6",
@@ -3929,10 +3916,10 @@
     "product_paths": [
       "src/openspec_archaeologist/llm.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Работа со вторым провайдером LLM.",
-    "product_does": "PROVIDERS = ('litellm', 'gigachat')",
+    "original_ru": "Работа со вторым провайдером LLM.",
+    "product_ru": "Требование «Второй провайдер LLM»: тот же `src/openspec_archaeologist/llm.py`-интерфейс поверх cloud.ru (OpenAI-совмест…",
+    "product_doc": "Return the selected provider (``litellm`` | ``gigachat``).",
     "symbols": [
       "src/openspec_archaeologist/llm.py::PROVIDERS:26",
       "src/openspec_archaeologist/llm.py::active_provider:29",
@@ -3940,7 +3927,7 @@
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import llm"
+    "status": "дубль"
   },
   {
     "no": "13.1",
@@ -3954,16 +3941,16 @@
       "src/openspec_archaeologist/crew/validator.py",
       "src/openspec_archaeologist/a2a.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Доп. материал об ошибках MAS: галлюцинации, конфликты, память, уязвимости, трассировка.",
-    "product_does": "Run ``fn`` with bounded exponential-backoff retries (course: error handling).",
+    "original_ru": "Доп. материал об ошибках MAS: галлюцинации, конфликты, память, уязвимости, трассировка.",
+    "product_ru": "Требование «Обработка ошибок и трассировка»: evidence-grounding + fidelity-gate Validator'а, `with_retry` на LLM-вызова…",
+    "product_doc": "Run ``fn`` with bounded exponential-backoff retries (course: error handling).",
     "symbols": [
       "src/openspec_archaeologist/llm.py::with_retry:92"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist import llm"
+    "status": "уникальный"
   },
   {
     "no": "13.2",
@@ -3975,14 +3962,14 @@
     "product_paths": [
       "pyproject.toml"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Библиотеки демо: guardrails, langmem, langfuse.",
-    "product_does": "Курсовые библиотеки стоят в venv для воспроизведения ноутбука; в продукте их роли закрывают собственные механ…",
+    "original_ru": "Библиотеки демо: guardrails, langmem, langfuse.",
+    "product_ru": "Курсовые библиотеки стоят в venv для воспроизведения ноутбука; в продукте их роли закрывают собственные механизмы (retr…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "import importlib.metadata as md"
+    "status": "инфра"
   },
   {
     "no": "13.3",
@@ -3994,14 +3981,14 @@
     "product_paths": [
       "src/openspec_archaeologist/crew/validator.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Выдумывание фактов моделью и борьба с ними.",
-    "product_does": "Наш анти-галлюцинационный барьер: каждое требование обязано иметь evidence из кода, Validator помечает неподт…",
+    "original_ru": "Выдумывание фактов моделью и борьба с ними.",
+    "product_ru": "Наш анти-галлюцинационный барьер: каждое требование обязано иметь evidence из кода, Validator помечает неподтверждённое…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import subprocess"
+    "status": "концепт"
   },
   {
     "no": "13.4",
@@ -4014,14 +4001,14 @@
       "src/openspec_archaeologist/crew/router.py",
       "src/openspec_archaeologist/graph.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Агенты противоречат друг другу.",
-    "product_does": "Конфликт разруливается координацией: Router выбирает следующий шаг, Reflector ограничивает циклы (max_cycles)…",
+    "original_ru": "Агенты противоречат друг другу.",
+    "product_ru": "Конфликт разруливается координацией: Router выбирает следующий шаг, Reflector ограничивает циклы (max_cycles), Validato…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import subprocess"
+    "status": "концепт"
   },
   {
     "no": "13.5",
@@ -4033,16 +4020,16 @@
     "product_paths": [
       "src/openspec_archaeologist/llm.py::with_retry"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Weak/strong модели и fallback.",
-    "product_does": "Run ``fn`` with bounded exponential-backoff retries (course: error handling).",
+    "original_ru": "Weak/strong модели и fallback.",
+    "product_ru": "Две модели (strong/fast) + `with_retry`: transient-сбои шлюза (5xx) ретраятся с экспоненциальной задержкой, последняя о…",
+    "product_doc": "Run ``fn`` with bounded exponential-backoff retries (course: error handling).",
     "symbols": [
       "src/openspec_archaeologist/llm.py::with_retry:92"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.llm import with_retry"
+    "status": "дубль"
   },
   {
     "no": "13.6",
@@ -4054,17 +4041,17 @@
     "product_paths": [
       "src/openspec_archaeologist/memory.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Порча состояния/памяти в длинных диалогах.",
-    "product_does": "KEEP_LAST = 8",
+    "original_ru": "Порча состояния/памяти в длинных диалогах.",
+    "product_ru": "Защита: тримминг лога (KEEP_LAST=8), бюджеты токенов, rolling summary (З3) — состояние не переполняется.",
+    "product_doc": "",
     "symbols": [
       "src/openspec_archaeologist/memory.py::KEEP_LAST:21",
       "src/openspec_archaeologist/memory.py::SCRATCH_BUDGET:24"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "from openspec_archaeologist.memory import KEEP_LAST, SCRATCH_BUDGET"
+    "status": "уникальный"
   },
   {
     "no": "13.7",
@@ -4076,14 +4063,14 @@
     "product_paths": [
       "src/openspec_archaeologist/memory.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Prompt injection и защита.",
-    "product_does": "Вход агента — код репозитория; structured output (pydantic-контракты) не даёт свободному тексту менять логику…",
+    "original_ru": "Prompt injection и защита.",
+    "product_ru": "Вход агента — код репозитория; structured output (pydantic-контракты) не даёт свободному тексту менять логику; секреты…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": true,
-    "demo_api": "import subprocess"
+    "status": "концепт"
   },
   {
     "no": "13.8",
@@ -4096,14 +4083,14 @@
       "src/openspec_archaeologist/graph.py",
       "src/openspec_archaeologist/a2a.py"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "LangFuse и аналоги.",
-    "product_does": "Собственная трассировка без внешней платформы: лог узлов в финальном state, A2A-транскрипт, JSON-отчёт с метр…",
+    "original_ru": "LangFuse и аналоги.",
+    "product_ru": "Собственная трассировка без внешней платформы: лог узлов в финальном state, A2A-транскрипт, JSON-отчёт с метриками (ADR…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "import json, pathlib"
+    "status": "концепт"
   },
   {
     "no": "13.9",
@@ -4115,13 +4102,13 @@
     "product_paths": [
       "src/openspec_archaeologist/"
     ],
-    "product_api": [],
     "product_ok": true,
-    "original_does": "Выводы доп. материала.",
-    "product_does": "Все типы ошибок имеют продуктовый ответ: retry для transient, fidelity-gate для галлюцинаций, координация для…",
+    "original_ru": "Выводы доп. материала.",
+    "product_ru": "Все типы ошибок имеют продуктовый ответ: retry для transient, fidelity-gate для галлюцинаций, координация для конфликто…",
+    "product_doc": "",
     "symbols": [],
     "reuse": "code",
     "demo_uses_pkg": false,
-    "demo_api": "print('закрыто: retry + fidelity-gate + координация + тримминг + транскрипт')"
+    "status": "концепт"
   }
 ]
