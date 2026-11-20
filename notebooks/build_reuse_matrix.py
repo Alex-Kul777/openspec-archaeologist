@@ -216,6 +216,12 @@ def norm(sym: str) -> str:
     return re.sub(r":\d+$", "", sym)
 
 
+def no_key(no: str):
+    """Sort '1.x' < '2.x' < '10.x' by (notebook, position) numerically."""
+    a, _, b = no.partition(".")
+    return (int(a), int(b or 0))
+
+
 #: Attribute-access pseudo-symbols that are not real product code artifacts.
 _NOISE = re.compile(r"\.(__\w+__|model_fields|__dataclass_fields__)$")
 
@@ -307,7 +313,7 @@ def main() -> int:
             "чистые концепты исключены — это аудит, а не продукт.", "",
             "| № источника | Раздел (блок) | Что делает в продукте | Символ продукта (строка) | Ещё ссылок |",
             "|---|---|---|---|---|"]
-    for k in sorted(owners, key=lambda k: owners[k]["no"]):
+    for k in sorted(owners, key=lambda k: no_key(owners[k]["no"])):
         o = owners[k]
         extra = len(o["refs"]) - 1
         prod.append(f"| {o['no']} | {o['section']} | {o['does'] or '—'} | `{o['symbol']}` | {extra if extra else '—'} |")
