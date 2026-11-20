@@ -148,6 +148,180 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
                    "- **Файл требований:** `openspec/changes/add-course-alignment/specs/course-alignment/spec.md`."),
         ],
     },
+    "З2": {
+        "Введение": [
+            ("md", "### Введение_adopted\n\n"
+                   "**Что это.** Вводная о паттернах мультиагентных систем.\n\n"
+                   "**Зачем в продукте.** Наш граф реализует минимум два паттерна — Router и Reflector — "
+                   "как условные ребра `graph.py`.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS` — "
+                   "_«Система SHALL быть графом LangGraph и SHALL реализовывать не менее двух паттернов MAS, включая Router и Reflector»._\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/graph.py`"),
+            ("code", "from openspec_archaeologist import graph as G\n"
+                     "print(G.__doc__.split('Flow::')[1].split('Conditional')[0].strip())"),
+        ],
+        "Установка зависимостей": [
+            ("md", "### Установка зависимостей_adopted\n\n"
+                   "**Что это.** Установка зависимостей ноутбука.\n\n"
+                   "**Зачем в продукте.** Зависимости — пакетом из `pyproject.toml` (`langgraph`, `langchain-*`, ...).\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Воспроизводимость ноутбуков курса`.\n\n"
+                   "- **Код в продукте:** `pyproject.toml`"),
+            ("code", "import importlib.metadata as md\n"
+                     "for pkg in ('langgraph', 'langchain-core', 'openspec-archaeologist'):\n"
+                     "    try: print(pkg, md.version(pkg))\n"
+                     "    except Exception as e: print(pkg, ':', e)"),
+        ],
+        "LangGraph": [
+            ("md", "### LangGraph_adopted\n\n"
+                   "**Что это.** LangGraph — фреймворк для агентов как графа (State/Nodes/Edges).\n\n"
+                   "**Зачем в продукте.** Это скелет крю: `build_graph()` собирает и компилирует граф персон.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/graph.py::build_graph`"),
+            ("code", "from openspec_archaeologist.graph import build_graph\n"
+                     "g = build_graph()\n"
+                     "try:\n"
+                     "    print('nodes:', list(g.get_graph().nodes))\n"
+                     "except Exception as e:\n"
+                     "    print('graph built:', type(g).__name__, '|', e)"),
+        ],
+        "Ключевые понятия": [
+            ("md", "### Ключевые понятия_adopted\n\n"
+                   "**Что это.** State / Nodes / Edges — базовые понятия графа.\n\n"
+                   "**Зачем в продукте.** Узлы — персоны (explore, analyze, spec_author, validate, curator), "
+                   "ребра — порядок и ветвления.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`.\n\n"
+                   "- **Код в продукте:** `graph.py` (add_node/add_edge/add_conditional_edges)"),
+            ("code", "from openspec_archaeologist.graph import build_graph\n"
+                     "gg = build_graph().get_graph()\n"
+                     "print('nodes :', list(gg.nodes))\n"
+                     "print('edges :', [(e.source, e.target) for e in gg.edges][:8])"),
+        ],
+        "State": [
+            ("md", "### State_adopted\n\n"
+                   "**Что это.** State — общее состояние графа (TypedDict с каналами).\n\n"
+                   "**Зачем в продукте.** `ArchaeologistState` — единый источник правды по ходу графа "
+                   "(repo, domains, reconstruction, critique, log, a2a, metrics).\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Состояние и краткосрочная память`.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/state.py`"),
+            ("code", "from openspec_archaeologist.state import ArchaeologistState\n"
+                     "print('channels:', list(ArchaeologistState.__annotations__))\n"),
+        ],
+        "Узлы (Nodes)": [
+            ("md", "### Узлы (Nodes)_adopted\n\n"
+                   "**Что это.** Узлы — функции-шаги графа.\n\n"
+                   "**Зачем в продукте.** Каждая персона — узел: `explore/analyze/spec_author/validate/curator`.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/*.py`"),
+            ("code", "from openspec_archaeologist.crew import analyst, curator, explorer, spec_author, validator\n"
+                     "print('personas:', [m.__name__.split('.')[-1] for m in (explorer, analyst, spec_author, validator, curator)])"),
+        ],
+        "Специальные узлы": [
+            ("md", "### Специальные узлы_adopted\n\n"
+                   "**Что это.** Специальные узлы `START`/`END`.\n\n"
+                   "**Зачем в продукте.** Задают вход (`START → explore`) и выход (`curator → END`).\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`.\n\n"
+                   "- **Код в продукте:** `graph.py` (`add_edge(START, ...)`, `add_edge(..., END)`)"),
+            ("code", "from langgraph.graph import START, END\nprint('special nodes:', START, END)"),
+        ],
+        "Ребра (Edges)": [
+            ("md", "### Ребра (Edges)_adopted\n\n"
+                   "**Что это.** Ребра — переходы между узлами; условные — ветвление.\n\n"
+                   "**Зачем в продукте.** Именно условные ребра дают паттерны: `analyze →(Router)→ …` "
+                   "и `validate →(Reflector)→ spec_author|curator`.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`.\n\n"
+                   "- **Код в продукте:** `graph.py` (`add_conditional_edges`), `crew/router.py`"),
+            ("code", "from openspec_archaeologist.crew import router\n"
+                     "print('route ->', router.route.__doc__.splitlines()[0])\n"
+                     "print('reflect ->', router.reflect.__doc__.splitlines()[0])"),
+        ],
+        "Генератор запроса (Query generator)": [
+            ("md", "### Генератор запроса (Query generator)_adopted\n\n"
+                   "**Что это.** Паттерн «генератор запроса» — превращение сырья в структурированный план.\n\n"
+                   "**Зачем в продукте.** Analyst превращает карту кода в плановое разложение на домены (DomainMap).\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Структурированный вывод LLM`.\n\n"
+                   "- **Код в продукте:** `crew/analyst.py` (structured → `DomainMap`)"),
+            ("code", "from openspec_archaeologist.models import DomainMap, DomainCandidate\n"
+                     "dm = DomainMap(domains=[DomainCandidate(name='trade-market', description='order matching')])\n"
+                     "print(dm.model_dump())"),
+        ],
+        "Роутер (Router)": [
+            ("md", "### Роутер (Router)_adopted\n\n"
+                   "**Что это.** Router — выбор ветки по состоянию.\n\n"
+                   "**Зачем в продукте.** Если домены найдены — идём в `spec_author`, иначе сразу в `curator`. "
+                   "Это **паттерн №1** из критерия курса 2.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`.\n"
+                   "> **WHEN** граф доходит до узла анализа → **THEN** условное ребро маршрутизирует к генерации или к сборке.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/router.py::route`"),
+            ("code", "from openspec_archaeologist.crew import router\n"
+                     "from openspec_archaeologist.models import DomainMap, DomainCandidate\n"
+                     "empty = DomainMap(domains=[])\n"
+                     "full  = DomainMap(domains=[DomainCandidate(name='trade-market', description='matching')])\n"
+                     "print('no domains ->', router.route({'domains': empty}))\n"
+                     "print('has domains ->', router.route({'domains': full}))"),
+        ],
+        "Chain-of-thought-запрос (CoT quering)": [
+            ("md", "### Chain-of-thought-запрос (CoT quering)_adopted\n\n"
+                   "**Что это.** CoT — пошаговые инструкции модели.\n\n"
+                   "**Зачем в продукте.** Промпты Analyst/SpecAuthor задают пошаговый разбор (сначала сигналы, потом вывод).\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Структурированный вывод LLM`.\n\n"
+                   "- **Код в продукте:** `crew/analyst.py`, `crew/spec_author.py` (промпты)"),
+            ("code", "from openspec_archaeologist.llm import ask\n"
+                     "print(ask('Think step by step, then answer briefly.',\n"
+                     "          'Is a repo with only tests and no docs specced? Reason then answer.'))\n"),
+        ],
+        "Рефлектор (Reflector)": [
+            ("md", "### Рефлектор (Reflector)_adopted\n\n"
+                   "**Что это.** Reflector — цикл «критика → ревизия» до `ok` или лимита.\n\n"
+                   "**Зачем в продукте.** Если Validator вернул `ok=false` и бюджет циклов не исчерпан — "
+                   "возврат к SpecAuthor. Это **паттерн №2** критерия 2.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/router.py::reflect`"),
+            ("code", "from openspec_archaeologist.crew import router\n"
+                     "from openspec_archaeologist.models import Critique\n"
+                     "print('ok        ->', router.reflect({'critique': Critique(ok=True), 'cycles': 0, 'max_cycles': 2}))\n"
+                     "print('bad,0/2  ->', router.reflect({'critique': Critique(ok=False), 'cycles': 0, 'max_cycles': 2}))\n"
+                     "print('bad,2/2  ->', router.reflect({'critique': Critique(ok=False), 'cycles': 2, 'max_cycles': 2}))"),
+        ],
+        "Human-in-the-loop (HITL)": [
+            ("md", "### Human-in-the-loop (HITL)_adopted\n\n"
+                   "**Что это.** HITL — подтверждение шага человеком.\n\n"
+                   "**Зачем в продукте.** Пока **не реализовано** (опционально; в design отмечено как возможное расширение).\n\n"
+                   "**→ Что идёт в OpenSpec.** Требование **не порождается** — помечается в матрице как «вне скоупа v1».\n\n"
+                   "- **Код в продукте:** — (нет)"),
+        ],
+        "Cамосогласованность (Self-consistency)": [
+            ("md", "### Cамосогласованность (Self-consistency)_adopted\n\n"
+                   "**Что это.** Self-consistency — N прогонов + мажоритарный выбор.\n\n"
+                   "**Зачем в продукте.** Кандидат на улучшение стабильности разложения доменов; **пока не реализовано**.\n\n"
+                   "**→ Что идёт в OpenSpec.** Требование **не порождается** (adv, вне скоупа v1).\n\n"
+                   "- **Код в продукте:** — (нет)"),
+        ],
+        "Фильтр (Guardrails)": [
+            ("md", "### Фильтр (Guardrails)_adopted\n\n"
+                   "**Что это.** Guardrails — фильтр невалидного/выдуманного.\n\n"
+                   "**Зачем в продукте.** Validator считает fidelity/coverage и помечает `fabricated`/`contradiction`; "
+                   "плюс машинная проверка формы — `openspec validate`.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Обработка ошибок и трассировка`.\n"
+                   "> **WHEN** требование не подтверждается кодом → **THEN** Validator помечает его `fabricated`, а `ok` не выставляется.\n\n"
+                   "- **Код в продукте:** `src/openspec_archaeologist/crew/validator.py`"),
+            ("code", "from openspec_archaeologist.crew import validator\n"
+                     "print('validator API:', [f for f in dir(validator) if not f.startswith('_')])\n"),
+        ],
+        "Итоги": [
+            ("md", "### Итоги_adopted\n\n"
+                   "**Что это.** Итоги занятия 2.\n\n"
+                   "**Зачем в продукте.** Фиксирует реализацию критерия курса **2** (Router + Reflector).\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`.\n\n"
+                   "- **Код в продукте:** `graph.py`, `crew/router.py`, `crew/validator.py`"),
+        ],
+        "Заключение": [
+            ("md", "### Заключение_adopted\n\n"
+                   "**Что это.** Заключение занятия 2.\n\n"
+                   "**Зачем в продукте.** Замыкает трассировку «раздел → код → требование» для занятия 2.\n\n"
+                   "**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`.\n\n"
+                   "- **Файл требований:** `openspec/changes/add-course-alignment/specs/course-alignment/spec.md`."),
+        ],
+    },
 }
 
 HEAD_RE = re.compile(r"^(#{1,6})\s+(.*\S)\s*$")
@@ -161,6 +335,35 @@ def _heading_level(cell) -> tuple[int, str] | None:
         if m:
             return len(m.group(1)), m.group(2)
     return None
+
+
+def split_multi_heading_cells(nb):
+    """Split markdown cells that pack several headings into one cell."""
+    out: list = []
+    for c in nb.cells:
+        if c.cell_type != "markdown":
+            out.append(c)
+            continue
+        lines = "".join(c.source).splitlines()
+        segs: list[list[str]] = []
+        cur: list[str] = []
+        for ln in lines:
+            if HEAD_RE.match(ln.strip()) and any(x.strip() for x in cur):
+                segs.append(cur)
+                cur = [ln]
+            else:
+                cur.append(ln)
+        if cur:
+            segs.append(cur)
+        if len(segs) <= 1:
+            out.append(c)
+        else:
+            for seg in segs:
+                text = "\n".join(seg)
+                if text.strip():
+                    out.append(nbf.v4.new_markdown_cell(text))
+    nb.cells = out
+    return nb
 
 
 def inject(nb, content: dict[str, list[tuple[str, str]]]):
@@ -206,6 +409,7 @@ def main() -> None:
     if mapping is None:
         raise SystemExit(f"no ADOPTED entry for key={key!r}")
     n_before = len(nb.cells)
+    split_multi_heading_cells(nb)
     inject(nb, mapping)
     nbf.write(nb, out)
     print(f"[adopt] {key}: {n_before} -> {len(nb.cells)} cells (+{len(nb.cells) - n_before})")
