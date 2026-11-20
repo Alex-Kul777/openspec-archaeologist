@@ -1,16 +1,16 @@
 {
  "models": {
   "gpt-5-mini": {
-   "calls": 7,
-   "prompt_tokens": 196,
-   "completion_tokens": 462,
+   "calls": 11,
+   "prompt_tokens": 859,
+   "completion_tokens": 1541,
    "reasoning_tokens": 0,
-   "total_tokens": 658
+   "total_tokens": 2400
   }
  },
  "totals": {
-  "calls": 7,
-  "total_tokens": 658
+  "calls": 11,
+  "total_tokens": 2400
  },
- "cost_usd": 0.000973
+ "cost_usd": 0.003297
 }
