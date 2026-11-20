@@ -1601,6 +1601,108 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
                      "print(\"инструменты:\", [n for n in dir(mcp_server) if not n.startswith(\"_\") and callable(getattr(mcp_server, n))])"),
         ],
     },
+    "З7": {
+        "Введение": [
+            ("md", "### Введение_adopted\n\n**Что это.** Вводная о метриках эффективности и качества MAS.\n\n**Зачем в продукте.** Занятие 7 закрывает два требования: «Метрика эффективности» (токены и стоимость) и «Метрика качества» (reward, SR/ER, SbS/WR).\n\n**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py`"),
+            ("code", "from openspec_archaeologist import metrics\nprint(metrics.__doc__.splitlines()[0])"),
+        ],
+        "Установка зависимостей": [
+            ("md", "### Установка зависимостей_adopted\n\n**Что это.** Установка зависимостей для подсчёта токенов.\n\n**Зачем в продукте.** `tiktoken` уже в зависимостях пакета — метрики воспроизводимы из коробки.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Воспроизводимость ноутбуков курса`\n\n- **Код в продукте:** `pyproject.toml`"),
+            ("code", "import importlib.metadata as md\nprint('tiktoken', md.version('tiktoken'), '| pydantic', md.version('pydantic'))"),
+        ],
+        "Метрики эффективности": [
+            ("md", "### Метрики эффективности_adopted\n\n**Что это.** Учёт расхода токенов и стоимости вызовов LLM.\n\n**Зачем в продукте.** `TokenMeter` пишет usage каждого вызова (включая reasoning-токены) и считает стоимость по прайсу за 1M токенов.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика эффективности`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py::TokenMeter`"),
+            ("code", "from openspec_archaeologist.metrics import TokenMeter\nm = TokenMeter()\nm.add('gpt-5.1', 1200, 300, 50)\nprint('usage:', m.snapshot())\nprint('cost $:', m.cost_usd())"),
+        ],
+        "Количество токенов и стоимость вызова LLM": [
+            ("md", "### Количество токенов и стоимость вызова LLM_adopted\n\n**Что это.** Цена = prompt-токены × прайс_in + completion-токены × прайс_out (за 1M).\n\n**Зачем в продукте.** `PRICES` — таблица прайсов наших моделей; `price_for()` ищет по имени модели с env-оверрайдом.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика эффективности`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py::price_for`"),
+            ("code", "from openspec_archaeologist.metrics import PRICES, price_for\nprint('прайсы за 1M токенов:', PRICES)\nprint('неизвестная модель → fallback:', price_for('mystery-model'))"),
+        ],
+        "Библиотека tiktoken": [
+            ("md", "### Библиотека tiktoken_adopted\n\n**Что это.** Точный токенайзер OpenAI-моделей.\n\n**Зачем в продукте.** `count_tokens()` использует tiktoken, а при его отсутствии деградирует до эвристики ~4 символа/токен (та же, что в `memory.approx_tokens`).\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика эффективности`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py::count_tokens`"),
+            ("code", "from openspec_archaeologist.metrics import count_tokens\nfrom openspec_archaeologist.memory import approx_tokens\ntext = 'Токенизация разбивает текст на куски, которые видит модель.'\nprint('tiktoken:', count_tokens(text), '| approx:', approx_tokens(text))"),
+        ],
+        "Токены в reasoning-моделях": [
+            ("md", "### Токены в reasoning-моделях_adopted\n\n**Что это.** Reasoning-токены: модель думает перед ответом, это тоже оплаченные output-токены.\n\n**Зачем в продукте.** `TokenMeter.record()` читает `usage_metadata.output_tokens_details.reasoning_tokens` из ответа шлюза и учитывает их отдельно.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика эффективности`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py::TokenMeter.record`"),
+            ("code", "class R:\n    usage_metadata = {'input_tokens': 100, 'output_tokens': 40, 'output_tokens_details': {'reasoning_tokens': 25}}\nfrom openspec_archaeologist.metrics import TokenMeter\nm2 = TokenMeter()\nm2.record(R(), 'gpt-5.1')\nprint(m2.snapshot()['models'])"),
+        ],
+        "Подсчет токенов и цены работы LLM-агента": [
+            ("md", "### Подсчет токенов и цены работы LLM-агента_adopted\n\n**Что это.** Живой вызов агента и подсчёт реальной цены.\n\n**Зачем в продукте.** `llm.ask()` автоматически пишет usage в модульный `METER` — каждый вызов агента учтён без ручного кода.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика эффективности`\n\n- **Код в продукте:** `src/openspec_archaeologist/llm.py::ask` + `metrics.METER`"),
+            ("code", "from openspec_archaeologist import llm, metrics\nout = llm.ask('Ты телеграфный помощник.', 'Ответь одним словом: столица Франции?', model='fast')\nprint('ответ:', out.strip()[:40])\nsnap = metrics.METER.snapshot()\nprint('после вызова:', snap['totals'], '| $', snap['cost_usd'])"),
+        ],
+        "Проведение экспериментов": [
+            ("md", "### Проведение экспериментов_adopted\n\n**Что это.** Серия вызовов — мини-эксперимент на эффективность.\n\n**Зачем в продукте.** METER агрегирует серию: calls/total_tokens/cost_usd в одном snapshot — это и есть отчёт эксперимента.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика эффективности`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py::TokenMeter.snapshot`"),
+            ("code", "from openspec_archaeologist import llm, metrics\nqs = ['Сколько будет 2+2? Ответь числом.', 'Столица Японии? Одно слово.', 'Самая большая планета Солнечной системы? Одно слово.']\nfor q in qs:\n    llm.ask('Отвечай максимально коротко.', q, model='fast')\nprint(metrics.METER.snapshot())"),
+        ],
+        "Метрики качества": [
+            ("md", "### Метрики качества_adopted\n\n**Что это.** Вводная о метриках качества работы MAS.\n\n**Зачем в продукте.** В `metrics.py` реализованы: reward (симуляция + LLM-as-a-judge), Success/Error Rate, SbS-сравнение и Win Rate.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика качества`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py`"),
+            ("code", "from openspec_archaeologist import metrics as M\nprint('quality API:', [n for n in ('success_rate', 'error_rate', 'reward_simulation', 'llm_judge_reward', 'sbs_judge', 'win_rate') if hasattr(M, n)])"),
+        ],
+        "Основные метрики качества работы MAS": [
+            ("md", "### Основные метрики качества работы MAS_adopted\n\n**Что это.** Обзор семейства метрик качества.\n\n**Зачем в продукте.** Каждая курсовая метрика имеет реализацию или честное «не порождается» (Elo); precision/recall/F1 против ground truth живут в eval-harness (ADR-012).\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика качества`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py`, `eval/`"),
+            ("code", "import subprocess\nr = subprocess.run(['grep', '-rn', 'def ', 'src/openspec_archaeologist/metrics.py'], capture_output=True, text=True)\nprint(r.stdout)"),
+        ],
+        "Reward (score)": [
+            ("md", "### Reward (score)_adopted\n\n**Что это.** Скалярная награда 0..1 за ответ агента.\n\n**Зачем в продукте.** Два способа: `reward_simulation` (Jaccard-пересечение токенов, без LLM) и `llm_judge_reward` (LLM-as-a-judge со structured output).\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика качества`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py::reward_simulation/llm_judge_reward`"),
+            ("code", "import inspect\nfrom openspec_archaeologist import metrics as M\nprint('sim :', inspect.signature(M.reward_simulation))\nprint('llm :', inspect.signature(M.llm_judge_reward))"),
+        ],
+        "Пример: автоматическая награда (симуляция)": [
+            ("md", "### Пример: автоматическая награда (симуляция)_adopted\n\n**Что это.** Награда без LLM — по совпадению токенов с эталоном.\n\n**Зачем в продукте.** Дешёвая метрика для регрессионных прогонов: детерминированная, работает офлайн.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика качества`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py::reward_simulation`"),
+            ("code", "from openspec_archaeologist.metrics import reward_simulation\nref = 'Agent memory хранит историю сообщений и суммаризует старое'\nprint('попадание:', reward_simulation('memory хранит историю и суммаризует старое', ref))\nprint('мимо:', reward_simulation('нейросеть обучается на данных', ref))"),
+        ],
+        "Пример: награда через LLM-as-a-judge": [
+            ("md", "### Пример: награда через LLM-as-a-judge_adopted\n\n**Что это.** Живой вызов LLM-судьи со structured output.\n\n**Зачем в продукте.** `JudgeVerdict` (pydantic): score 0..1 + rationale — контролируемая генерация для оценки.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика качества`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py::llm_judge_reward`"),
+            ("code", "from openspec_archaeologist import metrics as M\nv = M.llm_judge_reward('Что такое MCP?', 'MCP — протокол подключения инструментов к модели.', 'MCP — открытый протокол, через который модель получает инструменты и ресурсы внешних серверов.')\nprint('score:', v.score, '| rationale:', v.rationale[:80])"),
+        ],
+        "Success/Error rate": [
+            ("md", "### Success/Error rate_adopted\n\n**Что это.** Доля успешных и упавших запусков серии.\n\n**Зачем в продукте.** `success_rate`/`error_rate` считают долю по списку исходов — базовая health-метрика пайплайна.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика качества`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py::success_rate/error_rate`"),
+            ("code", "from openspec_archaeologist.metrics import success_rate, error_rate\nrs = [True, True, False, True]\nprint('SR:', success_rate(rs), '| ER:', error_rate(rs))"),
+        ],
+        "Пример: автоматический Error Rate (ER)": [
+            ("md", "### Пример: автоматический Error Rate (ER)_adopted\n\n**Что это.** Живая серия вызовов с try/except — ER по факту.\n\n**Зачем в продукте.** try/except вокруг каждого вызова — паттерн устойчивости; упавший вызов = False в серии.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика качества`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py::error_rate`"),
+            ("code", "from openspec_archaeologist import llm\nfrom openspec_archaeologist.metrics import error_rate\nruns = []\nfor q in ['число π с точностью 0.01?', 'корень из 144?', '7*8?']:\n    try:\n        a = llm.ask('Отвечай коротко, только результат.', q, model='fast')\n        runs.append(len(a.strip()) > 0)\n    except Exception:\n        runs.append(False)\nprint('успехи:', runs, '| ER:', error_rate(runs))"),
+        ],
+        "Оценка SbS/WR": [
+            ("md", "### Оценка SbS/WR_adopted\n\n**Что это.** Парное сравнение двух ответов (side-by-side) и доля побед (win rate).\n\n**Зачем в продукте.** `sbs_judge` возвращает вердикт A/B/TIE со structured output; `win_rate` агрегирует серию вердиктов.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика качества`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py::sbs_judge/win_rate`"),
+            ("code", "import inspect\nfrom openspec_archaeologist import metrics as M\nprint('sbs :', inspect.signature(M.sbs_judge))\nprint('wr  :', inspect.signature(M.win_rate))"),
+        ],
+        "Пример: SbS-оценка через LLM-as-a-judge": [
+            ("md", "### Пример: SbS-оценка через LLM-as-a-judge_adopted\n\n**Что это.** Живое парное сравнение двух ответов.\n\n**Зачем в продукте.** `SbSVerdict`: winner A|B|TIE + rationale — та же схема structured output, что у агентов.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика качества`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py::sbs_judge`"),
+            ("code", "from openspec_archaeologist import metrics as M\nv = M.sbs_judge('Что такое OpenSpec?', 'OpenSpec — способ хранить требования к коду.', 'OpenSpec — формат спецификаций: требования, сценарии и изменения для проекта в git.')\nprint('winner:', v.winner, '| rationale:', v.rationale[:80])"),
+        ],
+        "Агент для SbS-оценки": [
+            ("md", "### Агент для SbS-оценки_adopted\n\n**Что это.** Курсовой агент-судья для серии пар.\n\n**Зачем в продукте.** Роль агента-судьи — это `sbs_judge` в цикле: серию пар прогоняем одним вызовом на пару, вердикты собираем в список.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика качества`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py::sbs_judge`"),
+            ("code", "from openspec_archaeologist import metrics as M\npairs = [('Что такое RAG?', 'Поиск документов + генерация ответа.', 'Генерация текста моделью.'), ('Зачем агенту память?', 'Хранить контекст между шагами.', 'Классифицировать изображения.')]\njudgments = [M.sbs_judge(q, a, b).winner for q, a, b in pairs]\nprint('вердикты:', judgments)"),
+        ],
+        "Win Rate-оценка": [
+            ("md", "### Win Rate-оценка_adopted\n\n**Что это.** Доля побед одной из сторон по серии SbS-вердиктов.\n\n**Зачем в продукте.** `win_rate(judgments, winner)` — терминальная агрегация серии парных сравнений.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика качества`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py::win_rate`"),
+            ("code", "from openspec_archaeologist.metrics import win_rate\nprint('WR(A):', win_rate(judgments, 'A'), '| WR(B):', win_rate(judgments, 'B'), '| TIE:', win_rate(judgments, 'TIE'))"),
+        ],
+        "Side-by-side-оценка": [
+            ("md", "### Side-by-side-оценка_adopted\n\n**Что это.** Итоговая сводка SbS-эксперимента.\n\n**Зачем в продукте.** Вердикты + win rate собираются в JSON — формат для eval-отчётов.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика качества`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py`"),
+            ("code", "import json\nfrom openspec_archaeologist.metrics import win_rate\nprint(json.dumps({'judgments': judgments, 'win_rate_A': win_rate(judgments, 'A')}, ensure_ascii=False))"),
+        ],
+        "Elo-рейтинг": [
+            ("md", "### Elo-рейтинг_adopted\n\n**Что это.** Рейтинг игроков по итогам многих матчей.\n\n**Зачем в продукте.** Elo не порождается: нужна лига из нескольких систем и много матчей; у нас одна система против ground truth (eval-harness, ADR-012), вместо лиги — win rate на конечной серии.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n\n- **Код в продукте:** не порождается (обоснование выше)"),
+            ("code", "import subprocess\nr = subprocess.run(['grep', '-rli', 'elo', 'src/'], capture_output=True, text=True)\nprint('elo в коде:', r.stdout.strip() or 'не найдено — не порождается; используется win_rate')"),
+        ],
+        "Прочие метрики качества": [
+            ("md", "### Прочие метрики качества_adopted\n\n**Что это.** Точностные метрики против эталона.\n\n**Зачем в продукте.** eval-harness (ADR-012) считает precision/recall/F1 реконструкции против скрытых спек — главная метрика продукта, живёт в `eval/`.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика качества`\n\n- **Код в продукте:** `eval/` (harness, runs)"),
+            ("code", "import json, pathlib\np = pathlib.Path('eval/runs/openspec-fw/metrics.json')\nprint(json.loads(p.read_text()) if p.exists() else 'eval-прогон: precision/recall/f1 в eval/ (ADR-012)')"),
+        ],
+        "Проведение экспериментов (2)": [
+            ("md", "### Проведение экспериментов (2)_adopted\n\n**Что это.** Финальный эксперимент: сводка метрик серии.\n\n**Зачем в продукте.** Snapshot METER пишется в `eval/runs/z7-demo/metrics.json` — воспроизводимый артефакт эксперимента.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика эффективности`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py::TokenMeter.snapshot`"),
+            ("code", "import json, pathlib\nfrom openspec_archaeologist import metrics\nsnap = metrics.METER.snapshot()\nout_dir = pathlib.Path('eval/runs/z7-demo')\nout_dir.mkdir(parents=True, exist_ok=True)\n(out_dir / 'metrics.json').write_text(json.dumps(snap, ensure_ascii=False, indent=1))\nprint('итог серии:', json.dumps(snap['totals'], ensure_ascii=False), '| $', snap['cost_usd'])"),
+        ],
+        "Заключение": [
+            ("md", "### Заключение_adopted\n\n**Что это.** Выводы занятия.\n\n**Зачем в продукте.** Обе половины З7 закрыты кодом: эффективность (TokenMeter/PRICES) и качество (reward/ER/SbS/WR).\n\n**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py`"),
+            ("code", "print('закрыто: эффективность + качество; артефакт: eval/runs/z7-demo/metrics.json')"),
+        ],
+        "Итоги": [
+            ("md", "### Итоги_adopted\n\n**Что это.** Итоговая матрица занятия.\n\n**Зачем в продукте.** Требования «Метрика эффективности» и «Метрика качества» закрыты этим занятием; матрица соответствия ведётся в spec.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py`, `tests/test_metrics.py`"),
+            ("code", "print('требования закрыты: Метрика эффективности, Метрика качества')"),
+        ],
+    },
 }
 
 HEAD_RE = re.compile(r"^(#{1,6})\s+(.*\S)\s*$")

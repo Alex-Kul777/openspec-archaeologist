@@ -53,6 +53,10 @@ INPUT_RE = re.compile(r"(?<![\w.])input\s*\(")
 GETPASS_RE = re.compile(r"getpass\.getpass\s*\([^)]*\)")
 NGROK_RE = re.compile(r"\bpyngrok\b|\bngrok\b")
 MCPURL_RE = re.compile(r"\bmcp_url\b")
+#: course notebooks reference models absent from our gateway; map to closest available
+MODEL_FIX_RE = re.compile(r"gpt-5\.4-2026-03-05")
+#: guard the course's win-rate aggregation against settings with zero pairs
+SAFEDIV_RE = re.compile(r"wins/alls\*100")
 COLAB_PATH_RE = re.compile(r"/content/sample_data/")
 DATA_DIR = Path(__file__).parent / "data"
 HOUSING_CSV = "california_housing_train.csv"
@@ -122,6 +126,12 @@ def adapt(nb) -> int:
         elif MCPURL_RE.search(src):
             # OpenAI hosted-MCP demo needs the public ngrok URL; see _adopted blocks
             src = "print('[adapted] skipped: hosted-MCP demo (нужен публичный ngrok URL); локальный вызов — в блоке MCP Tool Caller_adopted')  # was: " + src.splitlines()[0][:80]
+        if MODEL_FIX_RE.search(src):
+            # STRONG course model is not on our gateway; use the closest available
+            src = MODEL_FIX_RE.sub("gpt-5.1", src)
+        if SAFEDIV_RE.search(src):
+            # course win-rate divides by zero for settings with no pairs
+            src = SAFEDIV_RE.sub("(wins/alls*100 if alls else 0.0)", src)
         if src != orig:
             cell["source"] = src
     nb.cells.insert(0, nbformat.v4.new_code_cell(PREAMBLE))

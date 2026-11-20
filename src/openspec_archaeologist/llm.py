@@ -70,6 +70,9 @@ def ask(system: str, user: str, *, model: str = "strong", temperature: float = 0
     """Plain text completion."""
     llm = strong(temperature) if model == "strong" else fast(temperature)
     reply = llm.invoke([SystemMessage(content=system), HumanMessage(content=user)])
+    from . import metrics
+
+    metrics.METER.record(reply, getattr(llm, "model_name", "unknown"))
     return reply.content if isinstance(reply.content, str) else str(reply.content)
 
 
@@ -84,4 +87,5 @@ def structured(
     """Return a validated ``schema`` instance (structured/controlled generation)."""
     llm = strong(temperature) if model == "strong" else fast(temperature)
     runnable = llm.with_structured_output(schema)
-    return runnable.invoke([SystemMessage(content=system), HumanMessage(content=user)])
+    out = runnable.invoke([SystemMessage(content=system), HumanMessage(content=user)])
+    return out
