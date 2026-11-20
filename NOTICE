@@ -20,4 +20,7 @@ This project reuses/adapts the following material.
      inspired by the crew template; persona cards live under `agents/`.
 
 4) mattpocock/skills (MIT)
-   - Workflow discipline (grilling/design-tree, to-spec) informed the planning.
+   - Vendored into `.agents/skills/` via the official installer
+     (`npx skills@latest add mattpocock/skills -a opencode --copy -y`).
+     39 skills, pinned commit recorded in `skills-lock.json`.
+   - The planning workflow (grilling/design-tree, to-spec) also informed this project.

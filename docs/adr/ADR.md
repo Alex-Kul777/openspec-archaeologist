@@ -129,3 +129,13 @@ Consequences:
   - + все 3 прогона: 7/7 items valid (6 specs + 1 change)
   - + критерий 6 получает машинную проверку, а не только LLM-judge
   - - тянет node_modules (в .gitignore); нужен Node для повторной валидации
+
+## ADR-015: Вендоринг mattpocock/skills в .agents/skills/
+Date: 2026-11-20
+Status: accepted
+Context: Владелец попросил установить набор инженерных agent-skills mattpocock/skills в проект.
+Decision: Установка официальным установщиком в режиме editable-copy: `npx skills@latest add mattpocock/skills -a opencode --copy -y` → `.agents/skills/` (39 скиллов) + `skills-lock.json` (pinned commit, MIT).
+Consequences:
+  - + скиллы редактируемы и лежат в проекте; версии воспроизводимы (lock)
+  - + скиллы планирования (grill-with-docs, to-spec) соответствуют тому, что уже используется
+  - - +920 КБ в репозитории; обновление — вручную (`npx skills@latest update`)

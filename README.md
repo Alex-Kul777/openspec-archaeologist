@@ -77,7 +77,14 @@ START → explore → analyze →「Router」→ spec_author → validate →「
 
 Python 3.12 · LangGraph · langchain-openai · pydantic (structured output) ·
 OpenAI-совместимый API (`litellm.standard-data.ru`) · RAG на `text-embedding-3-small` ·
-A2A-протокол · git.
+A2A-протокол · git · OpenSpec CLI (валидация).
+
+## Инструменты разработки
+
+- **OpenSpec CLI** (`@fission-ai/openspec`, devDependency) — валидация сгенерированных спеков
+  (`npm run validate`).
+- **Agent skills** (`mattpocock/skills`, MIT) — вендорены в `.agents/skills/` (39 скиллов,
+  commit зафиксирован в `skills-lock.json`); обновление — `npx skills@latest update`.
 
 ## Ограничения
 
