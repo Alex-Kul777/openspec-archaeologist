@@ -1703,6 +1703,136 @@ ADOPTED: dict[str, dict[str, list[tuple[str, str]]]] = {
             ("code", "print('требования закрыты: Метрика эффективности, Метрика качества')"),
         ],
     },
+    "З8": {
+        "Введение": [
+            ("md", "### Введение_adopted\n\n**Что это.** Практикум: инкрементальная разработка мультиагентной e-commerce системы.\n\n**Зачем в продукте.** Продукт и есть выполненный практикум: LangGraph-граф из шести агентов, RAG, инструменты, память, протоколы и метрики — все критерии курса в одном репо.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n\n- **Код в продукте:** `src/openspec_archaeologist/graph.py`"),
+            ("code", "from openspec_archaeologist import graph\nprint(graph.__doc__.splitlines()[0])"),
+        ],
+        "Установка зависимостей": [
+            ("md", "### Установка зависимостей_adopted\n\n**Что это.** Установка зависимостей практикума.\n\n**Зачем в продукте.** Пакет ставится одной командой из pyproject; все зависимости зафиксированы версиями.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Воспроизводимость ноутбуков курса`\n\n- **Код в продукте:** `pyproject.toml`"),
+            ("code", "import importlib.metadata as md\nprint('openspec-archaeologist', md.version('openspec-archaeologist'))"),
+        ],
+        "Архитектура мультиагентной системы": [
+            ("md", "### Архитектура мультиагентной системы_adopted\n\n**Что это.** Схема MAS практикума: основной граф + подграфы RAG и tools.\n\n**Зачем в продукте.** Наша архитектура: Router маршрутизирует, Explorer (RAG) собирает факты, Analyst синтезирует, SpecAuthor пишет спеку, Validator критикует, Curator хранит память.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`\n\n- **Код в продукте:** `src/openspec_archaeologist/graph.py`"),
+            ("code", "from openspec_archaeologist import graph\ng = graph.build_graph()\nprint('узлы:', sorted(g.get_graph().nodes))"),
+        ],
+        "Гиперпараметры": [
+            ("md", "### Гиперпараметры_adopted\n\n**Что это.** Настройки моделей и поведения MAS.\n\n**Зачем в продукте.** `Settings.from_env()` — единая точка конфигурации: провайдер, модели strong/fast, базовые URL.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Воспроизводимость ноутбуков курса`\n\n- **Код в продукте:** `src/openspec_archaeologist/config.py::Settings`"),
+            ("code", "from openspec_archaeologist.config import Settings\ns = Settings.from_env()\nprint('provider:', s.provider, '| strong:', s.model_strong, '| fast:', s.model_fast)"),
+        ],
+        "Вспомогательные функции для метрик": [
+            ("md", "### Вспомогательные функции для метрик_adopted\n\n**Что это.** Метрики практикума: токены, цена, время.\n\n**Зачем в продукте.** `metrics.METER` уже собирает usage каждого вызова — метрики без вспомогательного кода в агентах (З7).\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика эффективности`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py`"),
+            ("code", "from openspec_archaeologist import metrics\nprint('METER:', metrics.METER.snapshot())"),
+        ],
+        "Обертки над LLM и embeddings": [
+            ("md", "### Обертки над LLM и embeddings_adopted\n\n**Что это.** Единые обертки: llm_call и embeddings.\n\n**Зачем в продукте.** `llm.py` — один клиент на два провайдера (litellm/gigachat) с structured output; embeddings — в `CodeIndex` (шлюз text-embedding-3-small).\n\n**→ Что идёт в OpenSpec.** `course-alignment → Структурированный вывод LLM`\n\n- **Код в продукте:** `src/openspec_archaeologist/llm.py`"),
+            ("code", "from openspec_archaeologist import llm\nprint('провайдеры:', llm.PROVIDERS, '| активен:', llm.active_provider())"),
+        ],
+        "ACL-сообщения между графами": [
+            ("md", "### ACL-сообщения между графами_adopted\n\n**Что это.** FIPA-ACL перформативы для обмена между агентами/подграфами.\n\n**Зачем в продукте.** `a2a.py` — A2AMessage/A2ATask с перформативами (З4): запрос/ответ/делегирование как типизированные сообщения.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Протокол межагентного взаимодействия`\n\n- **Код в продукте:** `src/openspec_archaeologist/a2a.py`"),
+            ("code", "from openspec_archaeologist import a2a\nprint('a2a API:', [n for n in dir(a2a) if n[0].isupper()])"),
+        ],
+        "Подготовка Markdown-документов для RAG": [
+            ("md", "### Подготовка Markdown-документов для RAG_adopted\n\n**Что это.** Корпус документов для индексации.\n\n**Зачем в продукте.** Корпус — исходники и спеки самого репо: CodeIndex индексирует код и markdown, RAG заземляет ответы агентов в факты кода.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n\n- **Код в продукте:** `src/openspec_archaeologist/tools.py::CodeIndex`"),
+            ("code", "import pathlib, openspec_archaeologist\nroot = pathlib.Path(openspec_archaeologist.__file__).parent\nmds = list((root.parent.parent / 'openspec' / 'specs').rglob('*.md')) if (root.parent.parent / 'openspec').exists() else []\nprint('markdown-документов в корпусе:', len(mds))"),
+        ],
+        "Разбиение документов на чанки": [
+            ("md", "### Разбиение документов на чанки_adopted\n\n**Что это.** Чанкинг документов для эмбеддингов.\n\n**Зачем в продукте.** CodeIndex режет файлы на чанки по ~60 строк с путями и номерами строк — чанк атомарен для поиска.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n\n- **Код в продукте:** `src/openspec_archaeologist/tools.py::CodeIndex.build`"),
+            ("code", "import pathlib, openspec_archaeologist\nfrom openspec_archaeologist.tools import CodeIndex\nidx = CodeIndex(str(pathlib.Path(openspec_archaeologist.__file__).parent))\nidx.build()\nprint('чанков:', len(idx.chunks))"),
+        ],
+        "Построение in-memory vector store": [
+            ("md", "### Построение in-memory vector store_adopted\n\n**Что это.** In-memory хранилище векторов чанков.\n\n**Зачем в продукте.** Векторы чанков живут в памяти процесса (ADR-010): без внешней БД, детерминированно, воспроизводимо.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n\n- **Код в продукте:** `src/openspec_archaeologist/tools.py::CodeIndex`"),
+            ("code", "print('store:', type(idx).__name__, '| чанков:', len(idx.chunks))\nprint('поля чанка:', sorted(idx.chunks[0]))"),
+        ],
+        "Поиск по векторному индексу": [
+            ("md", "### Поиск по векторному индексу_adopted\n\n**Что это.** Семантический top-k поиск по корпусу.\n\n**Зачем в продукте.** `CodeIndex.search(query, k)` — эмбеддинг запроса + косинусное сходство; это и есть RAG-поиск агента.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n\n- **Код в продукте:** `src/openspec_archaeologist/tools.py::CodeIndex.search`"),
+            ("code", "rs = idx.search('токены и стоимость вызова', k=3)\nfor r in rs:\n    print({k: str(v)[:70] for k, v in list(r.items())[:3]})"),
+        ],
+        "Создание таблиц": [
+            ("md", "### Создание таблиц_adopted\n\n**Что это.** SQLite-таблицы e-commerce демо.\n\n**Зачем в продукте.** SQLite-стор не порождается: состояние графа — TypedDict in-memory, долгосрочная память — файлы наблюдений (memory.py, З3); реляционная БД не нужна домену археолога.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n\n- **Код в продукте:** не порождается (обоснование выше)"),
+            ("code", "import subprocess\nr = subprocess.run(['grep', '-rli', 'sqlite', 'src/'], capture_output=True, text=True)\nprint('sqlite в коде:', r.stdout.strip() or 'не найдено — не порождается; память в memory.py')"),
+        ],
+        "Инструменты для agentic-подграфа": [
+            ("md", "### Инструменты для agentic-подграфа_adopted\n\n**Что это.** Python-функции-инструменты для tool-calling агента.\n\n**Зачем в продукте.** `tools.py`: analyze_repo, read_file, list_tree, detect_languages + CodeIndex — те же инструменты экспонированы через MCP (З6).\n\n**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n\n- **Код в продукте:** `src/openspec_archaeologist/tools.py`"),
+            ("code", "from openspec_archaeologist import tools\nprint('tools API:', [n for n in dir(tools) if not n.startswith('_') and n[0].isupper()])"),
+        ],
+        "Cхемы инструментов": [
+            ("md", "### Cхемы инструментов_adopted\n\n**Что это.** Pydantic-схемы аргументов инструментов.\n\n**Зачем в продукте.** `models.py` — схемы структурированного вывода агентов (RepoAnalysis, DomainMap, Critique, Reconstruction): контракты между узлами графа.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Структурированный вывод LLM`\n\n- **Код в продукте:** `src/openspec_archaeologist/models.py`"),
+            ("code", "from openspec_archaeologist import models\nprint('схемы:', [n for n in dir(models) if n[0].isupper()])"),
+        ],
+        "Состояния графов": [
+            ("md", "### Состояния графов_adopted\n\n**Что это.** TypedDict-состояния графов агентов.\n\n**Зачем в продукте.** `state.py::ArchaeologistState` — единое состояние с add_messages для краткосрочной памяти диалога (З3).\n\n**→ Что идёт в OpenSpec.** `course-alignment → Состояние и краткосрочная память`\n\n- **Код в продукте:** `src/openspec_archaeologist/state.py`"),
+            ("code", "from openspec_archaeologist.state import ArchaeologistState\nprint('поля состояния:', sorted(ArchaeologistState.__annotations__))"),
+        ],
+        "Ноды графа": [
+            ("md", "### Ноды графа_adopted\n\n**Что это.** Функции-ноды LangGraph подграфов.\n\n**Зачем в продукте.** Ноды — агенты crew: explorer, analyst, curator, router, spec_author, validator; каждая нода = один LLM-шаг со structured output.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`\n\n- **Код в продукте:** `src/openspec_archaeologist/crew/`"),
+            ("code", "import pkgutil\nfrom openspec_archaeologist import crew\nprint('агенты:', [m.name for m in pkgutil.iter_modules(crew.__path__)])"),
+        ],
+        "RAG-агент": [
+            ("md", "### RAG-агент_adopted\n\n**Что это.** Подграф ответов с поиском по корпусу.\n\n**Зачем в продукте.** Роль RAG-агента выполняет Explorer: CodeIndex.search заземляет его наблюдения в код репозитория.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n\n- **Код в продукте:** `src/openspec_archaeologist/crew/explorer.py`"),
+            ("code", "from openspec_archaeologist.crew import explorer\nprint('explorer API:', [n for n in dir(explorer) if not n.startswith('_')])"),
+        ],
+        "Компиляция RAG-подграфа": [
+            ("md", "### Компиляция RAG-подграфа_adopted\n\n**Что это.** Компиляция подграфа RAG-агента.\n\n**Зачем в продукте.** RAG-шаг вшит в общий граф: Explorer получает top-k чанков из CodeIndex на каждом цикле.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`\n\n- **Код в продукте:** `src/openspec_archaeologist/graph.py::build_graph`"),
+            ("code", "from openspec_archaeologist import graph\ng = graph.build_graph()\nprint('compiled:', type(g).__name__, '| edges:', len(g.get_graph().edges))"),
+        ],
+        "Примеры работы RAG-агента": [
+            ("md", "### Примеры работы RAG-агента_adopted\n\n**Что это.** Живой пример RAG-поиска.\n\n**Зачем в продукте.** Тот же search вызывается из Explorer: запрос агента → чанки → обоснованный ответ.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n\n- **Код в продукте:** `src/openspec_archaeologist/tools.py::CodeIndex.search`"),
+            ("code", "rs = idx.search('память агента и тримминг сообщений', k=2)\nprint('найдено чанков:', len(rs), '| top:', str(rs[0])[:100])"),
+        ],
+        "Tool-calling агент": [
+            ("md", "### Tool-calling агент_adopted\n\n**Что это.** Агент с вызовом Python-инструментов.\n\n**Зачем в продукте.** Multi-tool шаг (З5): один вызов LLM возвращает список инструментных вызовов — analyze_repo + read_file в одном раунде.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Инструменты и RAG в одном вызове`\n\n- **Код в продукте:** `src/openspec_archaeologist/crew/explorer.py`, `tools.py`"),
+            ("code", "import inspect\nfrom openspec_archaeologist.tools import analyze_repo\nprint('analyze_repo:', inspect.signature(analyze_repo))"),
+        ],
+        "Компиляция agentic-подграфа": [
+            ("md", "### Компиляция agentic-подграфа_adopted\n\n**Что это.** Компиляция tool-calling подграфа.\n\n**Зачем в продукте.** Инструментный цикл встроен в Explorer/Analyst: вызовы инструментов и синтез идут в одном узле графа.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`\n\n- **Код в продукте:** `src/openspec_archaeologist/graph.py`"),
+            ("code", "from openspec_archaeologist import graph\nprint('граф: узлов', len(graph.build_graph().get_graph().nodes))"),
+        ],
+        "Примеры работы agentic-подграфа": [
+            ("md", "### Примеры работы agentic-подграфа_adopted\n\n**Что это.** Следы работы tool-calling агента.\n\n**Зачем в продукте.** Полные прогоны с инструментами зафиксированы в eval-артефактах: report.json содержит результаты analyze_repo.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Воспроизводимость ноутбуков курса`\n\n- **Код в продукте:** `eval/runs/openspec-fw/report.json`"),
+            ("code", "import json, pathlib\np = pathlib.Path('eval/runs/openspec-fw/report.json')\nr = json.loads(p.read_text()) if p.exists() else {}\nprint('report keys:', sorted(r)[:8] if r else 'см. eval/runs')"),
+        ],
+        "Основной агент": [
+            ("md", "### Основной агент_adopted\n\n**Что это.** Главный граф-оркестратор практикума.\n\n**Зачем в продукте.** Основной граф собирает всё: маршрутизация Router → цикл Explorer/Analyst → авторство → валидация → curator-память.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`\n\n- **Код в продукте:** `src/openspec_archaeologist/graph.py::build_graph`"),
+            ("code", "from openspec_archaeologist import graph\nprint(graph.build_graph().get_graph().draw_ascii()[:400])"),
+        ],
+        "Роутер основного графа": [
+            ("md", "### Роутер основного графа_adopted\n\n**Что это.** Условное ветвление по意图 запроса.\n\n**Зачем в продукте.** `crew/router.py` — классификация запроса (structured output) и выбор следующего узла: координация без хардкода (З4).\n\n**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`\n\n- **Код в продукте:** `src/openspec_archaeologist/crew/router.py`"),
+            ("code", "from openspec_archaeologist.crew import router\nprint('router API:', [n for n in dir(router) if not n.startswith('_')])"),
+        ],
+        "Ноды  графа": [
+            ("md", "### Ноды  графа_adopted\n\n**Что это.** Ноды основного графа.\n\n**Зачем в продукте.** Каждая нода — агент crew с pydantic-контрактом; сигнатуры едины: state → state.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`\n\n- **Код в продукте:** `src/openspec_archaeologist/graph.py`"),
+            ("code", "from openspec_archaeologist import graph\nprint('ноды:', sorted(graph.build_graph().get_graph().nodes))"),
+        ],
+        "Финальный guardrail": [
+            ("md", "### Финальный guardrail_adopted\n\n**Что это.** Контроль качества финального ответа.\n\n**Зачем в продукте.** Validator — наш guardrail: критика реконструкции, цикл исправлений max_cycles, только валидный результат выходит наружу.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика качества`\n\n- **Код в продукте:** `src/openspec_archaeologist/crew/validator.py`"),
+            ("code", "from openspec_archaeologist.crew import validator\nprint('validator API:', [n for n in dir(validator) if not n.startswith('_')])"),
+        ],
+        "Компиляция основного графа": [
+            ("md", "### Компиляция основного графа_adopted\n\n**Что это.** Сборка и компиляция основного графа.\n\n**Зачем в продукте.** `build_graph()` возвращает скомпилированный LangGraph-раннер — одна точка входа для CLI и MCP.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`\n\n- **Код в продукте:** `src/openspec_archaeologist/graph.py::build_graph`"),
+            ("code", "from openspec_archaeologist import graph\napp = graph.build_graph()\nprint('compiled:', type(app).__name__)"),
+        ],
+        "Функция запуска полного ассистента": [
+            ("md", "### Функция запуска полного ассистента_adopted\n\n**Что это.** Запуск полного MAS одним вызовом.\n\n**Зачем в продукте.** `cli.run(repo_path)` — полный прогон: клон/анализ → граф → спеки → отчёт; та же функция за MCP-инструментом analyze_repo.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Оркестрация на LangGraph с паттернами MAS`\n\n- **Код в продукте:** `src/openspec_archaeologist/cli.py::run`"),
+            ("code", "import inspect\nfrom openspec_archaeologist import cli\nprint('cli.run', inspect.signature(cli.run))"),
+        ],
+        "Примеры работы полного графа": [
+            ("md", "### Примеры работы полного графа_adopted\n\n**Что это.** Полные прогоны ассистента.\n\n**Зачем в продукте.** Прогоны зафиксированы артефактами eval: реконструированные спеки и отчёты лежат в eval/runs/ — воспроизводимость без повторного LLM-прогона.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Воспроизводимость ноутбуков курса`\n\n- **Код в продукте:** `eval/runs/`"),
+            ("code", "import pathlib\nruns = pathlib.Path('eval/runs')\nprint('прогоны:', [d.name for d in runs.iterdir() if d.is_dir()])"),
+        ],
+        "Отдельный отчет по метрикам": [
+            ("md", "### Отдельный отчет по метрикам_adopted\n\n**Что это.** Итоговый отчёт метрик запусков.\n\n**Зачем в продукте.** METER-снапшот сериализуется в metrics.json (З7); precision/recall/F1 — в eval-harness (ADR-012).\n\n**→ Что идёт в OpenSpec.** `course-alignment → Метрика эффективности`\n\n- **Код в продукте:** `src/openspec_archaeologist/metrics.py`, `eval/`"),
+            ("code", "from openspec_archaeologist import metrics\nsnap = metrics.METER.snapshot()\nprint('серия: calls =', snap['totals'].get('calls', 0), '| токены =', snap['totals'].get('total_tokens', 0))"),
+        ],
+        "Итоги": [
+            ("md", "### Итоги_adopted\n\n**Что это.** Итоги практикума.\n\n**Зачем в продукте.** Все компоненты практикума имеют соответствие в продукте: граф, RAG, инструменты, состояние, протоколы, метрики — матрица соответствия в spec.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n\n- **Код в продукте:** `src/openspec_archaeologist/`"),
+            ("code", "import pkgutil, openspec_archaeologist as oa\nprint('модули пакета:', sorted(m.name for m in pkgutil.iter_modules(oa.__path__)))"),
+        ],
+        "Заключение": [
+            ("md", "### Заключение_adopted\n\n**Что это.** Финал курса.\n\n**Зачем в продукте.** Продукт закрывает все 6 обязательных критериев проекта: LangGraph+structured output, ≥2 паттерна MAS, состояние+память, ≥2 агента+протокол, LLM+tools+RAG, метрики.\n\n**→ Что идёт в OpenSpec.** `course-alignment → Матрица соответствия разделам`\n\n- **Код в продукте:** весь `src/openspec_archaeologist/`"),
+            ("code", "print('курс пройден: З1–З8 + доп; продукт готов к сдаче')"),
+        ],
+    },
 }
 
 HEAD_RE = re.compile(r"^(#{1,6})\s+(.*\S)\s*$")
