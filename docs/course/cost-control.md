@@ -33,10 +33,13 @@
 
 ## Что изменено в продукте (коммит)
 
-- **Жёсткие потолки в `llm._client`** (course 7 / ADR): `max_tokens` (**2048** по
-  умолчанию), `request_timeout` (120 c), `max_retries` (1), `reasoning_effort=low`
-  для `gpt-5.x`/o-series. Настраивается в `.env`: `LLM_MAX_TOKENS`, `LLM_TIMEOUT_S`,
-  `LLM_MAX_RETRIES`, `LLM_REASONING_EFFORT`.
+- **Жёсткие потолки в `llm._client`** (course 7 / ADR): `max_tokens` (**16384** по
+  умолчанию — потолок, не цель; должен вмещать JSON-спеки crew и reasoning),
+  `request_timeout` (120 c), `max_retries` (1), `reasoning_effort` для `gpt-5.x`/o-series
+  (**opt-in, по умолчанию ВЫКЛ** — шлюз отвергает для части моделей). Настраивается в
+  `.env`: `LLM_MAX_TOKENS`, `LLM_TIMEOUT_S`, `LLM_MAX_RETRIES`, `LLM_REASONING_EFFORT`.
+  > Урок (2026-11-26): `reasoning_effort` слать нельзя (400 у gpt-5-mini), а `max_tokens=2048`
+  > ломает crew (все токены уходят в reasoning → `LengthFinishReasonError`).
 - **Бюджет-стоп**: `metrics.BudgetExceeded` + проверка в `TokenMeter` — прогон
   прерывается, если накопленная стоимость прошла `LLM_BUDGET_USD`. `with_retry` не
   ретраит эту ошибку.

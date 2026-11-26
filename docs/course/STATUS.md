@@ -1,37 +1,45 @@
 # STATUS — где остановились (для продолжения)
 
-**Обновлено:** 2026-11-20 23:35 MSK · **Репозиторий:** `openspec-archaeologist`
-**HEAD:** `83852cb` (main, чисто, запушено в `github.com/Alex-Kul777/openspec-archaeologist`)
+**Обновлено:** 2026-11-26 17:20 MSK · **Репозиторий:** `openspec-archaeologist`
+**HEAD:** `48ca7bc` (main, запушено)
 
-## ✅ Сделано (всё в main)
-- **Ноутбуки 13/13** с `_adopted`-блоками, прогон 0 ошибок; ре-прогон против фикс-кода: З7/З8 + 3 доп.
-- **Ревью adopted-кода 3 субагентами** (ядро SHIP-WITH-FIXES; ноутбуки PASS 13/13; spec-alignment PASS с условиями).
-- **Фиксы по ревью** (`ee34db2`): B1 curator-guard, M1 `structured()` метрит токены, M2 reasoning не задваивается, M3 `scratch` в промпт, M4 tool-calling `search_code`+`read_file`, N1 retry только transient. + housekeeping путей.
-- **OpenSpec**: `tasks.md` чек-марки; change `add-course-alignment` **заархивирован** → `openspec/specs/course-alignment/spec.md` (14 требований, `openspec validate` ✓) (`06f5263`).
-- **Матрицы переиспользования** (`docs/course/reuse-matrix*.{md,json}` + генератор `notebooks/build_reuse_matrix.py` + страж `tests/test_reuse_matrix.py`):
-  - аудит (200 блоков, вклад: уникальный/частично/дубль/концепт/инфра);
-  - **product-facing** = **64 уникальных символа** (`reuse-matrix-product.md`) — «что несём в продукт».
-- **Cost control** (`0321baf`): `max_tokens=2048`, `request_timeout=120`, `max_retries=1`, `reasoning_effort=low` в `llm._client`; `metrics.BudgetExceeded` стоп; `docs/course/cost-control.md` (разбор: один вызов 128k output = $3.07).
-- **Тесты: 38/38** (вкл. `test_review_fixes.py`, `test_reuse_matrix.py`, `test_cost_guards.py`).
+## ✅ Главное: блокер снят, курс закрыт по всем обязательным пунктам
+- **Бюджет LLM-ключа поднят $10 → $20** (spend был 10.01). Блокер 422 снят.
+- **Все 13 ноутбуков прогнаны против финального кода, 0 ошибок.** Сегодня догнаны
+  **З2 / З4 / З4доп / З5** (были отложены из-за бюджета): 116/119/61/153 cells, 0 error-outputs.
+- **eval-refresh (4.2) сделан**: `report.json` + `metrics.json` теперь содержат `usage`
+  (токены/стоимость): openspec-fw — 23 вызова / 65 277 ток / **$0.060**; sdd-trainer —
+  48 / 176 679 / **$0.150**.
 
-## ⛔ Блокер
-LLM-ключ курса (`litellm.standard-data.ru`) — бюджет `$10` исчерпан (`422 budget_exceeded`).
-Из-за него **не выполнены**: `eval-refresh` (задача **4.2** — токены/стоимость в `eval/runs/*`) и **ре-прогон З2/З4/З4доп/З5**. Нужно поднять/сбросить бюджет у организаторов курса.
+## 🔎 Важный вывод по качеству (решение за тобой)
+Переключение `MODEL_STRONG → gpt-5-mini` (для экономии) **снизило качество crew**:
+на sdd-trainer fidelity упала **0.78 → 0.27**, `ok=False` (6 issues — «fabricated»).
+> Рекомендация: для **финальных/оценочных** прогонов crew вернуть `MODEL_STRONG=gpt-5.1`;
+> `gpt-5-mini` держать для дешёвых демо, ноутбуков и регрессий.
+На openspec-fw mini дал fidelity 1.00 — то есть просадка проявляется на «глубоких» Python-спеках.
 
-## 🔧 Среда (уже настроено, обратимо)
-`.env`: `MODEL_STRONG=gpt-5-mini`, `MODEL_FAST=gpt-5-mini`, `LLM_MAX_TOKENS=2048`, `LLM_TIMEOUT_S=120`,
-`LLM_MAX_RETRIES=1`, `LLM_REASONING_EFFORT=low`. Бэкап прежнего: `/tmp/.env.bak.*`.
+## 🛠️ Исправленные регрессии my cost-guards (внесены 2026-11-20, пойманы сегодня)
+1. **`reasoning_effort`** — шлюз отвергает для `gpt-5-mini` (`400 UnsupportedParamsError`).
+   → сделан **opt-in** (по умолчанию выкл.). Коммит `178017b`.
+2. **`max_tokens=2048`** — мало для JSON-спек crew (все 2048 уходили в reasoning →
+   `LengthFinishReasonError`). → поднят до **16384** (потолок, не цель). Коммит `59ad35e`.
 
-## ▶️ Как продолжить (когда бюджет вернётся)
-1. `set -a; . ./.env; set +a` · `. .venv/bin/activate`
-2. **Ре-прогон**: З2, З4, З4доп, З5 —
-   `python notebooks/adopt_sections.py <src.ipynb> /tmp/n.ipynb <key> && python notebooks/adapt_and_run.py /tmp/n.ipynb "notebooks/adapted/<имя>.ipynb" --timeout 1200`
-   (для З8/З6 с SQLite — сперва удалить генерируемые БД: `rm -rf ecommerce_support_lesson`)
-3. **eval-refresh (4.2)**: прогон `openspec_archaeologist.cli` по `openspec-fw` и `sdd-trainer` → отчёты с `usage`/токенами/стоимостью.
-4. `python notebooks/build_reuse_matrix.py` (перегенерировать номера строк) · `pytest -q` · commit+push.
-5. Опционально: разнести композитные символы `A/B`; свернуть 64 символа → **14 требований**.
+## 🛠️ Cost control (итог)
+`llm._client`: `max_tokens=16384`, `request_timeout=120`, `max_retries=1`,
+`reasoning_effort` (opt-in, выкл.). `metrics.BudgetExceeded` — стоп прогона при
+`LLM_BUDGET_USD`. Разбор: `docs/course/cost-control.md`. Тесты: **39/39**.
 
-## 📌 Где что лежит
-- Отчёт-статус: этот файл · разбор расхода: `docs/course/cost-control.md` · QA: `docs/course/review-fixes-2026-11-20.md`
-- Трекер ноутбуков: `TASKS-PERMANENT/2026-11-19-nastroyka-course-multiagent/notes/09_трекер_ноутбуков.md`
-- Дневник: `memory/2026-11-20.md`
+## Среда
+`.env`: `MODEL_STRONG=gpt-5-mini`, `MODEL_FAST=gpt-5-mini`, `LLM_MAX_TOKENS=16384`,
+`LLM_TIMEOUT_S=120`, `LLM_MAX_RETRIES=1`. Бэкапы: `/tmp/.env.bak.*`.
+
+## ▶️ Следующие шаги (на выбор)
+1. **Вернуть `MODEL_STRONG=gpt-5.1`** и перегнать eval (4.2) + критичные ноутбуки для финального качества.
+2. Сдать пакет на ревью (ждёт пакетный апрув Алекса).
+3. Косметика: разнести композитные символы `A/B` в reuse-матрице; свернуть 64 символа → 14 требований.
+
+## 📌 Ключевые файлы
+- Отчёты eval: `eval/runs/{openspec-fw,sdd-trainer}/{report.json,metrics.json,README.md}`
+- Cost: `docs/course/cost-control.md` · QA: `docs/course/review-fixes-2026-11-20.md`
+- Матрицы: `docs/course/reuse-matrix*.{md,json}` · Прогоны: `docs/course/notebook-runs.md`
+- Трекер: `TASKS-PERMANENT/2026-11-19-nastroyka-course-multiagent/notes/09_трекер_ноутбуков.md`
