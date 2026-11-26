@@ -38,7 +38,9 @@ class Settings:
     tavily_api_key: str | None
     temperature: float = 0.0
     #: Safety caps — guard against runaway generations (see docs/adr/ADR.md).
-    max_tokens: int = 2048
+    #: ``max_tokens`` must be generous enough for the crew's structured spec JSON
+    #: (reasoning tokens count toward it); it is a ceiling, not a target.
+    max_tokens: int = 16384
     request_timeout: float = 120.0
     max_retries: int = 1
     reasoning_effort: str | None = None   # off by default (gateway rejects it for some models)
@@ -78,7 +80,7 @@ class Settings:
             model_fast=model_fast,
             embedding_model=os.environ.get("EMBEDDING_MODEL", "text-embedding-3-small"),
             tavily_api_key=os.environ.get("TAVILY_API_KEY") or None,
-            max_tokens=int(os.environ.get("LLM_MAX_TOKENS", "2048")),
+            max_tokens=int(os.environ.get("LLM_MAX_TOKENS", "16384")),
             request_timeout=float(os.environ.get("LLM_TIMEOUT_S", "120")),
             max_retries=int(os.environ.get("LLM_MAX_RETRIES", "1")),
             reasoning_effort=(os.environ.get("LLM_REASONING_EFFORT", "").strip() or None),
