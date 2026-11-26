@@ -2,7 +2,7 @@
   "version": "0.1.0",
   "repo_path": "/tmp/openspec-fw",
   "repo_url": "",
-  "elapsed_sec": 265.9,
+  "elapsed_sec": 236.8,
   "analysis": {
     "repo_path": "/tmp/openspec-fw",
     "has_openspec": false,
@@ -15,11 +15,9 @@
   "domains": {
     "domains": [
       {
-        "name": "cli-and-commands",
-        "description": "CLI entrypoint and user-facing command definitions for managing OpenSpec projects. Handles parsing CLI arguments, wiring subcommands, and delegating to core services (artifact graph, store, schemas, workflows). Includes both the published binary and TypeScript command handlers.",
+        "name": "command-line",
+        "description": "Command-line interface surface: parsing user input, wiring top-level binary to command implementations, and exposing subcommands (spec, schema, store, workset, context, doctor, completion, etc.). This domain contains the CLI entrypoints, command definitions and the code that maps CLI flags/args to internal actions.",
         "evidence": [
-          "bin/openspec.js",
-          "src/index.ts",
           "src/cli/index.ts",
           "src/cli/commands/config.ts",
           "src/cli/commands/context.ts",
@@ -28,80 +26,46 @@
           "src/cli/commands/spec.ts",
           "src/cli/commands/store.ts",
           "src/cli/commands/workset.ts",
-          "src/commands/change.ts",
-          "src/commands/completion.ts",
-          "src/commands/config.ts",
-          "src/commands/context.ts",
-          "src/commands/doctor.ts",
-          "src/commands/feedback.ts",
-          "src/commands/install-standalone.ts",
-          "src/commands/schema.ts",
-          "src/commands/shared-gather.ts",
-          "src/commands/shared-output.ts",
-          "src/commands/show.ts",
-          "src/commands/spec.ts",
-          "src/commands/store.ts",
-          "src/commands/validate.ts",
+          "bin/openspec.js",
+          "src/index.ts",
+          "build.js",
           "docs/cli.md",
           "docs-lab/reference/cli.md"
         ]
       },
       {
-        "name": "artifact-graph-and-schemas",
-        "description": "Core representation and processing of the artifact graph that models specs, designs, tasks, and other OpenSpec artifacts. Responsible for loading instruction files, resolving dependencies between artifacts, computing graph state and outputs, and exposing APIs used by CLI commands and workflows.",
+        "name": "artifact-graph",
+        "description": "Artifact graph subsystem: models and resolves the graph of artifacts/instructions, loads instruction files, computes outputs and state. This is the execution model for 'apply'/'outputs' and the central resolver that interconnects artifacts and their derived assets.",
         "evidence": [
           "src/core/artifact-graph/index.ts",
           "src/core/artifact-graph/graph.ts",
+          "src/core/artifact-graph/resolver.ts",
           "src/core/artifact-graph/instruction-loader.ts",
           "src/core/artifact-graph/outputs.ts",
-          "src/core/artifact-graph/resolver.ts",
-          "src/core/artifact-graph/schema.ts",
           "src/core/artifact-graph/state.ts",
           "src/core/artifact-graph/types.ts",
-          "src/core/index.ts",
-          "docs-lab/reference/architecture/index.md",
-          "docs-lab/reference/schemas/index.md",
-          "docs-lab/reference/schemas/spec-driven/index.md",
-          "schemas/spec-driven/schema.yaml",
-          "schemas/spec-driven/templates/design.md",
-          "schemas/spec-driven/templates/proposal.md",
-          "schemas/spec-driven/templates/spec.md",
-          "schemas/spec-driven/templates/tasks.md"
+          "src/core/artifact-graph/schema.ts"
         ]
       },
       {
-        "name": "change-metadata-and-status",
-        "description": "Management of change metadata and status policies for OpenSpec changes (e.g., proposals, in-flight work, archived changes). Encodes how change records are represented, validated, and how their lifecycle/status is enforced across the system.",
+        "name": "change-workflow",
+        "description": "Change management and workflow: creating, proposing, progressing and archiving changes (the openspec/changes workflow), change metadata and policies that drive how changes are validated and transitioned. Commands and workflow helpers live here.",
         "evidence": [
           "src/core/change-metadata/index.ts",
           "src/core/change-metadata/schema.ts",
           "src/core/change-status-policy.ts",
-          "skills/openspec-new-change/SKILL.md",
-          "skills/openspec-continue-change/SKILL.md",
-          "skills/openspec-ff-change/SKILL.md",
-          "skills/openspec-archive-change/SKILL.md",
-          "skills/openspec-bulk-archive-change/SKILL.md",
-          "skills/openspec-apply-change/SKILL.md",
-          "skills/openspec-propose/SKILL.md",
-          "skills/openspec-onboard/SKILL.md",
-          "openspec-parallel-merge-plan.md",
-          "README.md (section showing /openspec-propose and /openspec-archive-change workflows)"
+          "src/commands/workflow/index.ts",
+          "src/commands/workflow/new-change.ts",
+          "src/commands/workflow/status.ts",
+          "src/commands/workflow/templates.ts",
+          "src/commands/workflow/instructions.ts",
+          "src/commands/change.ts",
+          "README.md (workflow examples in README)"
         ]
       },
       {
-        "name": "store-and-configuration",
-        "description": "Persistent storage abstraction for OpenSpec data such as specs, changes, and related artifacts. Provides store configuration, access, and operations used by CLI commands and workflows, independent of the underlying filesystem or backing store.",
-        "evidence": [
-          "src/core/store/index.ts",
-          "src/cli/commands/store.ts",
-          "src/commands/store.ts",
-          "docs-lab/reference/configuration/index.md",
-          "docs-lab/reference/schemas/index.md"
-        ]
-      },
-      {
-        "name": "ai-command-generation-and-adapters",
-        "description": "Cross-provider command generation for AI tools that operate on OpenSpec projects. Defines adapters for different AI/code assistant environments and a common interface used to generate commands, prompts, or instructions for those tools.",
+        "name": "command-generation",
+        "description": "Command generation and adapters: machinery that generates commands/actions from specifications and adapters that translate generated commands to various tool surfaces (multiple adapters live under adapters/*). This subsystem implements a plugin-like adapter surface for external tools.",
         "evidence": [
           "src/core/command-generation/index.ts",
           "src/core/command-generation/adapters/index.ts",
@@ -115,297 +79,215 @@
           "src/core/command-generation/adapters/codeassistant.ts",
           "src/core/command-generation/adapters/codebuddy.ts",
           "src/core/command-generation/adapters/codestudio.ts",
-          "src/core/command-generation/adapters/command-code.ts",
-          "src/core/available-tools.ts",
-          ".agents/skills/write-openspec-docs/SKILL.md",
-          ".agents/skills/verify-openspec-docs/SKILL.md",
-          ".agents/skills/draft-openspec-docs/SKILL.md",
-          ".agents/skills/release-openspec/SKILL.md",
-          ".agents/skills/write-openspec-docs/full-process.md",
-          ".agents/skills/write-openspec-docs/writing.md"
+          "src/core/command-generation/adapters/command-code.ts"
         ]
       },
       {
-        "name": "workflow-and-worksets",
-        "description": "Workflow orchestration around OpenSpec changes and worksets: default workflow schema, instructions, status inspection, template management, and handling of workset inputs/prompts. This ties together artifact graph, change metadata, and CLI to power higher-level flows like proposing, implementing, and tracking changes.",
+        "name": "schemas-and-templates",
+        "description": "Schemas, templates and spec-driven utilities: schema definitions, validation and template helpers used to author and validate specs and generated artifacts. This includes the schema index and template rendering helpers plus the repository documentation referencing spec-driven schemas.",
         "evidence": [
-          "src/commands/workflow/index.ts",
-          "src/commands/workflow/default-schema.ts",
-          "src/commands/workflow/instructions.ts",
-          "src/commands/workflow/schemas.ts",
-          "src/commands/workflow/new-change.ts",
-          "src/commands/workflow/shared.ts",
-          "src/commands/workflow/status.ts",
-          "src/commands/workflow/templates.ts",
-          "src/commands/workset.ts",
-          "src/commands/workset-input.ts",
-          "src/commands/workset-prompts.ts",
-          "skills/openspec-explore/SKILL.md",
-          "skills/openspec-continue-change/SKILL.md",
-          "skills/openspec-new-change/SKILL.md",
-          "skills/openspec-apply-change/SKILL.md",
-          "skills/openspec-archive-change/SKILL.md",
-          "skills/openspec-bulk-archive-change/SKILL.md",
-          "docs/writing-specs.md",
-          "README.md workflow example (/openspec-explore → /openspec-propose → /openspec-apply-change → /openspec-archive-change)"
-        ]
-      },
-      {
-        "name": "shared-core-and-templates",
-        "description": "Shared utilities, templates, and archival helpers that support the rest of the system but are not themselves primary domains: general-purpose core helpers, archiving logic, and reusable template handling.",
-        "evidence": [
-          "src/core/shared/index.ts",
+          "src/core/schemas/index.ts",
           "src/core/templates/index.ts",
+          "docs-lab/reference/schemas/index.md",
+          "docs-lab/reference/schemas/spec-driven/index.md",
+          "src/commands/workflow/schemas.ts"
+        ]
+      },
+      {
+        "name": "store-and-state",
+        "description": "Storage and state layer: persistence of store/state, archive helpers and the central store API used by CLI and artifact graph to read/write workspace and cached state.",
+        "evidence": [
+          "src/core/store/index.ts",
           "src/core/archive.ts",
-          "docs-lab/reference/architecture/index.md"
+          "src/core/index.ts",
+          "src/core/shared/index.ts"
         ]
       }
     ],
     "out_of_scope": [
-      "assets/ (images and branding assets like assets/openspec_bg.png, assets/openspec_dashboard.png, assets/openspec_pixel_*.svg) — presentation only, no behavior to specify.",
-      "website/ — separate website/docs app, likely a documentation or marketing site, not core OpenSpec engine behavior.",
-      ".github/, .devcontainer/, .changeset/, .actrc, .coderabbit.yaml, CI and dev tooling configuration — build, CI, and contributor tooling, not runtime domain logic.",
-      "eslint.config.js, tsconfig.json, vitest.config.ts, vitest.setup.ts, flake.nix, flake.lock, pnpm-workspace.yaml, pnpm-lock.yaml — tooling and dependency management, not part of OpenSpec domain behavior.",
-      "scripts/* (including scripts/binary/build.mjs) and build.js — build/release utilities for packaging the CLI, not core runtime logic.",
-      "docs-lab/* where purely experimental or explanatory; they inform understanding but are not behavior to be specified themselves.",
-      ".agents/* automation skills for this repo’s maintenance (e.g., release-openspec, verify-openspec-docs) — meta-automation around the project, not end-user OpenSpec behavior."
+      "website/ and docs/ (site content and marketing documentation) — documentation site generation is deliberately not being specified here.",
+      "build tooling and packaging: build.js, scripts/*, bin/openspec.js (build and packaging pipelines) — CI/build details and packaging are implementation concerns, not product behavior to spec here.",
+      "third-party & vendor code and lockfiles: node_modules, pnpm-lock.yaml, package install specifics — dependency management is out of scope.",
+      ".agents/ and tests harness (agent skills, example agents) — these are test/automation artifacts used to exercise the product, not parts of the runtime spec surface.",
+      ".openspec_hidden/ (archived/change-history todos) — these are internal change drafts/history and already contain specs; we do not re-specify archived proposals here."
     ],
-    "summary": "The repository centers on a CLI-driven spec framework. The main domains are: (1) CLI and command handlers, (2) artifact graph and spec schemas, (3) change metadata and status policy, (4) store and configuration, (5) AI command-generation adapters, (6) workflows and worksets integrating AI-driven changes, and (7) shared core utilities and templates. Tooling, website, and CI-related files are treated as out of scope."
+    "summary": "I propose 6 domains covering the user-facing CLI, the artifact-graph execution model, change/workflow management, command-generation adapters, schemas & templates, and the store/state layer. Each domain is grounded in concrete source files so the next step is creating openspec/specs/<domain>/spec.md for each, targeting the behavior surfaced by the referenced files."
   },
   "reconstruction": {
     "specs": [
       {
-        "domain": "cli-and-commands",
-        "purpose": "Provide a command-line interface for managing OpenSpec projects, exposing user-facing commands through a single entrypoint. Coordinate parsing of CLI arguments and delegation to per-command handlers implemented in TypeScript.",
+        "domain": "command-line",
+        "purpose": "Provide the CLI entrypoint and command wiring: parse argv, expose subcommands and flags, allow passthrough of unknown options where intended, emit deprecation guidance for noun-based commands, and generate shell completion helpers.",
         "requirements": [
           {
-            "name": "Single CLI entrypoint for OpenSpec commands",
-            "text": "The OpenSpec CLI SHALL expose a single top-level entrypoint that accepts subcommands as documented and routes them to their respective handlers.",
+            "name": "CLI entrypoint argument parsing",
+            "text": "The CLI SHALL expose a runCli(argv) entrypoint that calls program.parse(argv) to parse command-line arguments.",
             "scenarios": [
               {
-                "name": "Invoking the CLI without subcommands",
-                "when": "WHEN a user invokes the openspec binary with no subcommand and with standard help flags (such as --help as documented).",
-                "then": "THEN the CLI SHALL display general usage information for the openspec tool and exit with a non-error status."
-              },
-              {
-                "name": "Invoking a documented subcommand",
-                "when": "WHEN a user runs the openspec binary with a subcommand name that is described in the CLI documentation.",
-                "then": "THEN the CLI SHALL route execution to the corresponding command handler so that the subcommand’s documented behavior is performed."
+                "name": "runCli parses argv",
+                "when": "WHEN runCli is called with an argv array",
+                "then": "THEN program.parse(argv) is invoked to drive Commander.js parsing and action dispatch"
               }
             ],
             "evidence": [
-              "src/cli/index.ts",
-              "docs/cli.md",
-              "docs-lab/reference/cli.md"
+              "src/cli/index.ts: export function runCli(argv = process.argv) { program.parse(argv); }",
+              "src/cli/index.ts: export { program };"
             ]
           },
           {
-            "name": "Per-command handler modules",
-            "text": "Each supported CLI subcommand (such as config, context, doctor, schema, spec, store, and workset) SHALL have its behavior implemented in a dedicated command module under src/cli/commands that the CLI entrypoint calls into.",
+            "name": "Published binary invokes built CLI",
+            "text": "The published binary SHALL import the built CLI entrypoint (dist/cli/index.js) and call runCli() to start the CLI.",
             "scenarios": [
               {
-                "name": "Executing a configuration-related command",
-                "when": "WHEN a user runs the openspec CLI with arguments that select the config subcommand.",
-                "then": "THEN the CLI SHALL delegate execution to the implementation exported from the corresponding config command module."
-              },
-              {
-                "name": "Executing a schema-related command",
-                "when": "WHEN a user runs the openspec CLI with arguments that select the schema subcommand.",
-                "then": "THEN the CLI SHALL delegate execution to the implementation exported from the corresponding schema command module."
+                "name": "Binary starts CLI",
+                "when": "WHEN the top-level bin/openspec.js is executed as the program entry",
+                "then": "THEN runCli() is invoked and the CLI begins parsing and dispatching"
               }
             ],
             "evidence": [
-              "src/cli/index.ts",
-              "src/cli/commands/config.ts",
-              "src/cli/commands/context.ts",
-              "src/cli/commands/doctor.ts",
-              "src/cli/commands/schema.ts",
-              "src/cli/commands/spec.ts",
-              "src/cli/commands/store.ts",
-              "src/cli/commands/workset.ts"
+              "bin/openspec.js: import { runCli } from '../dist/cli/index.js';",
+              "bin/openspec.js: runCli();"
             ]
           },
           {
-            "name": "Shared command helper utilities",
-            "text": "Command implementation modules under src/commands SHALL rely on shared helper utilities (such as shared-gather and shared-output) for common behaviors like input gathering and output formatting to maintain consistency across commands.",
+            "name": "Deprecation hook for noun commands",
+            "text": "Noun-based commands (e.g., the 'spec' command) SHALL attach a preAction hook that emits a deprecation warning to stderr.",
             "scenarios": [
               {
-                "name": "Producing human-readable output",
-                "when": "WHEN a command needs to render structured data or messages to the terminal.",
-                "then": "THEN the command implementation SHALL use the shared output helper to format and emit results consistently with other commands."
-              },
-              {
-                "name": "Gathering contextual input",
-                "when": "WHEN a command requires additional input or project context beyond the raw CLI flags.",
-                "then": "THEN the command implementation SHALL use the shared gather helper to collect any required context or arguments from the user or environment in a standardized way."
+                "name": "Spec noun command warns",
+                "when": "WHEN any `openspec spec ...` subcommand is invoked (preAction hook fires)",
+                "then": "THEN a deprecation warning is written to stderr before the command action runs"
               }
             ],
             "evidence": [
-              "src/cli/index.ts",
-              "src/commands/config.ts",
-              "src/commands/context.ts",
-              "src/commands/doctor.ts",
-              "src/commands/schema.ts",
-              "src/commands/spec.ts",
-              "src/commands/store.ts",
-              "src/commands/change.ts",
-              "src/commands/completion.ts",
-              "src/commands/feedback.ts",
-              "src/commands/install-standalone.ts",
-              "src/commands/shared-gather.ts",
-              "src/commands/shared-output.ts",
-              "src/commands/show.ts",
-              "src/commands/validate.ts"
+              "src/cli/commands/spec.ts: specCommand.hook('preAction', () => { console.error('Warning: The \"openspec spec ...\" commands are deprecated. Prefer verb-first commands ...'); });",
+              "src/cli/commands/spec.ts: const specCommand = rootProgram.command('spec').description('Manage and view OpenSpec specifications');"
             ]
           },
           {
-            "name": "Documented options and flags per command",
-            "text": "For each CLI command described in the CLI documentation, the corresponding handler module SHALL define options and flags that align with the documented usage and semantics.",
+            "name": "Show command allows passthrough",
+            "text": "The top-level 'show' command SHALL be configured to allow unknown options to pass through to the underlying implementation and SHALL explicitly add a hidden --store-path option to avoid silent swallowing.",
             "scenarios": [
               {
-                "name": "Using documented options for a command",
-                "when": "WHEN a user specifies options or flags on a subcommand that are listed in the CLI reference documentation.",
-                "then": "THEN the command implementation SHALL interpret those options in a manner consistent with their description in the documentation."
+                "name": "Allow unknown flags",
+                "when": "WHEN the top-level 'show' command is executed with flags not explicitly defined on the parent command",
+                "then": "THEN unknown options are not rejected by Commander and are available to the underlying action implementation"
               },
               {
-                "name": "Requesting help for a specific command",
-                "when": "WHEN a user requests help for a subcommand using the documented help mechanism (such as a --help flag).",
-                "then": "THEN the CLI SHALL display help content that reflects the command’s available options and usage as defined by its handler module and documentation."
+                "name": "Hidden option prevents silent swallow",
+                "when": "WHEN hiddenStorePathOption() is added to the 'show' command",
+                "then": "THEN an explicitly added hidden option prevents Commander from silently swallowing similarly named options"
               }
             ],
             "evidence": [
-              "docs/cli.md",
-              "docs-lab/reference/cli.md",
-              "src/cli/commands/*.ts",
-              "src/commands/*.ts"
+              "src/cli/index.ts: .addOption(hiddenStorePathOption())",
+              "src/cli/index.ts: .allowUnknownOption(true)",
+              "src/cli/index.ts: .action(async (itemName?: string, options?: { json?: boolean; type?: string; noInteractive?: boolean; [k: string]: any }) => { ... });",
+              "src/cli/index.ts: program.command('show [item-name]').description('Show a change or spec').option('--json', 'Output as JSON')"
             ]
           },
           {
-            "name": "Published binary delegating to TypeScript entrypoint",
-            "text": "The published openspec binary (bin/openspec.js) SHALL invoke the compiled form of the TypeScript CLI entrypoint (originating from src/cli/index.ts via src/index.ts) so that end users can access CLI functionality without running Node.js manually.",
+            "name": "Shell completion generation",
+            "text": "Completion generators SHALL produce shell-specific completion scripts by iterating CommandDefinition metadata (flags, subcommands, positionals) and emitting per-shell function/case logic.",
             "scenarios": [
               {
-                "name": "Running the installed openspec binary",
-                "when": "WHEN a user runs the openspec executable installed from the project or package manager.",
-                "then": "THEN the binary SHALL delegate to the compiled JavaScript produced from the TypeScript entrypoint so that the documented CLI commands are available."
+                "name": "Zsh subcommand functions",
+                "when": "WHEN generating zsh completions for a CommandDefinition with subcommands",
+                "then": "THEN a per-subcommand zsh completion function is emitted that calls the sanitised function name"
               },
               {
-                "name": "Building the CLI from sources",
-                "when": "WHEN the project is built according to its documented build process.",
-                "then": "THEN the build output SHALL produce an executable entry that is functionally equivalent to invoking the TypeScript CLI entrypoint via Node.js."
+                "name": "Bash command cases include flags and subcommands",
+                "when": "WHEN generating bash completions from CommandDefinition metadata",
+                "then": "THEN bash completion code emits a top-level command list and per-command case blocks that suggest flags and subcommands"
               }
             ],
             "evidence": [
-              "docs/cli.md",
-              "docs-lab/reference/cli.md",
-              "bin/openspec.js",
-              "src/index.ts",
-              "src/cli/index.ts"
+              "src/core/completions/types.ts: export interface CommandDefinition { name: string; description: string; flags: FlagDefinition[]; subcommands?: CommandDefinition[]; acceptsPositional?: boolean; positionalType?: PositionalType; positionals?: PositionalDefinition[]; }",
+              "src/core/completions/generators/zsh-generator.ts: for (const subcmd of cmd.subcommands) { lines.push(`        ${subcmd.name})`); lines.push(`          _openspec_${this.sanitizeFunctionName(cmd.name)}_${this.sanitizeFunctionName(subcmd.name)}`); }",
+              "src/core/completions/generators/zsh-generator.ts: if (cmd.subcommands) { for (const subcmd of cmd.subcommands) { lines.push(''); lines.push(...this.generateSubcommandFunction(cmd.name, subcmd)); } }",
+              "src/core/completions/generators/bash-generator.ts: if [[ $cword -eq 1 ]]; then local commands=\"${commandList}\"; ... case \"$cmd\" in ${commandCases} esac"
             ]
           }
         ],
-        "design": "The CLI is implemented as a TypeScript entrypoint in src/cli/index.ts, which is compiled into the binary launched by bin/openspec.js. The entrypoint is responsible for parsing process arguments, registering available subcommands, and delegating execution to per-command handlers defined under src/cli/commands/* and src/commands/*. The design separates user-facing command definitions (names, options, help text) from their implementation logic, allowing the CLI shell to remain thin while commands encapsulate their respective behaviors. Tests in test/cli-e2e/* exercise end‑to‑end invocation of the compiled CLI, including help display and basic project operations, while docs/cli.md and docs-lab/reference/cli.md describe the intended user interface and serve as reference material for options and usage.\n\nThe CLI infrastructure appears to centralize shared behaviors (such as common output handling and argument gathering) in helper modules under src/commands/shared-*. This enables consistent formatting and ergonomics across commands like config, context, doctor, schema, spec, store, validate, show, and others, even though the exact option sets and outputs are defined within their respective command modules. The overall approach is to keep the root CLI index minimal and to plug in individual commands via a registration mechanism, ensuring that each command can evolve independently while the entrypoint remains stable.\n",
+        "design": "The CLI is built on top of a shared Commander.js \"program\" exported from src/cli/index.ts and invoked via a small runCli(argv) wrapper that calls program.parse(argv). Top-level commands are registered in modular files under src/cli/commands/*.ts (e.g. spec.ts) and may attach Commander hooks (preAction) and subcommands. The top-level published binary (bin/openspec.js) imports the built entrypoint in dist/cli/index.js and calls runCli(). The \"show\" command is configured to accept many flags and to explicitly allow unknown options to be passed through to underlying command implementations; a hidden option is explicitly added to prevent Commander from silently swallowing similarly named options. Shell completion scripts are produced by generator classes under src/core/completions/generators (bash/zsh) which iterate CommandDefinition metadata (flags, subcommands, positionals) to emit shell-specific functions and cases.",
         "tasks": [
           {
-            "text": "Define the TypeScript CLI entrypoint in src/cli/index.ts and export it from src/index.ts so it can be used as the basis for the compiled CLI binary.",
-            "done": false,
+            "text": "Implement and export a runCli(argv = process.argv) wrapper that calls program.parse(argv) and export the Commander program instance.",
+            "done": true,
             "evidence": [
-              "src/cli/index.ts",
-              "src/index.ts"
-            ]
-          },
-          {
-            "text": "Implement the bin/openspec.js launcher script to execute the compiled JavaScript produced from src/cli/index.ts, wiring process arguments through to the CLI entrypoint.",
-            "done": false,
-            "evidence": [
-              "bin/openspec.js",
               "src/cli/index.ts"
             ]
           },
           {
-            "text": "Create individual CLI-facing command definition modules under src/cli/commands for config, context, doctor, schema, spec, store, and workset, each exporting the command name, options, and a handler function.",
-            "done": false,
+            "text": "Provide a small top-level executable (bin/openspec.js) that imports runCli from the built dist/cli/index.js and invokes runCli() so the published package starts the CLI.",
+            "done": true,
             "evidence": [
-              "src/cli/commands/config.ts",
-              "src/cli/commands/context.ts",
-              "src/cli/commands/doctor.ts",
-              "src/cli/commands/schema.ts",
-              "src/cli/commands/spec.ts",
-              "src/cli/commands/store.ts",
-              "src/cli/commands/workset.ts"
+              "bin/openspec.js",
+              "dist/cli/index.js"
             ]
           },
           {
-            "text": "Implement the core logic for each command in modules under src/commands, using shared-gather and shared-output helpers where appropriate for consistent behavior.",
-            "done": false,
+            "text": "Register the 'spec' noun command with a preAction hook that writes a deprecation warning to stderr and register its 'show' subcommand and options.",
+            "done": true,
             "evidence": [
-              "src/commands/change.ts",
-              "src/commands/completion.ts",
-              "src/commands/config.ts",
-              "src/commands/context.ts",
-              "src/commands/doctor.ts",
-              "src/commands/feedback.ts",
-              "src/commands/install-standalone.ts",
-              "src/commands/schema.ts",
-              "src/commands/shared-gather.ts",
-              "src/commands/shared-output.ts",
-              "src/commands/show.ts",
-              "src/commands/spec.ts",
-              "src/commands/store.ts",
-              "src/commands/validate.ts"
+              "src/cli/commands/spec.ts"
             ]
           },
           {
-            "text": "Document each available CLI command, its usage, arguments, and options in docs/cli.md and keep a more detailed or experimental reference in docs-lab/reference/cli.md.",
-            "done": false,
+            "text": "Register a top-level 'show' command with numerous JSON and change/spec-specific flags, add a hidden store-path option, and call .allowUnknownOption(true) to permit option passthrough to underlying implementations.",
+            "done": true,
             "evidence": [
-              "docs/cli.md",
-              "docs-lab/reference/cli.md"
+              "src/cli/index.ts"
             ]
           },
           {
-            "text": "Add end-to-end tests under test/cli-e2e to verify that the built CLI binary can be invoked, that help output is shown, and that basic commands execute successfully from a user perspective.",
-            "done": false,
+            "text": "Implement completion generation for bash and zsh by walking CommandDefinition structures to emit shell-specific functions and case logic for commands, flags and subcommands.",
+            "done": true,
             "evidence": [
-              "test/cli-e2e/startup-modules.test.ts",
-              "test/cli-e2e/basic.test.ts"
+              "src/core/completions/types.ts",
+              "src/core/completions/generators/zsh-generator.ts",
+              "src/core/completions/generators/bash-generator.ts"
             ]
           }
         ]
       },
       {
-        "domain": "artifact-graph-and-schemas",
-        "purpose": "Define how OpenSpec represents artifacts and their dependencies via schemas and an artifact graph, and how schema-declared ordering influences workflows and recommendations for creating and reviewing artifacts.\nAlign schema-driven artifact sequencing with the documented intent of schema authors, especially for the built-in spec-driven workflow, and provide templates and documentation that make these schemas usable by tooling and users.",
+        "domain": "artifact-graph",
+        "purpose": "Model and resolve the graph of artifacts defined by a schema, provide deterministic ordering based on schema declaration order, and locate schema directories (package, user, project) for loading schemas. Provide error types for schema-load failures.",
         "requirements": [
           {
-            "name": "Artifact graph construction from schema artifacts",
-            "text": "The ArtifactGraph SHALL be constructed from a schema object’s `artifacts` list such that each declared artifact (e.g., those in the spec-driven schema) is available in the graph keyed by its id.",
+            "name": "Initialize artifact maps from schema",
+            "text": "The ArtifactGraph SHALL initialize its internal artifacts Map from schema.artifacts and SHALL record each artifact's declaration index in a declarationOrder Map.",
             "scenarios": [
               {
-                "name": "Constructing graph for spec-driven schema",
-                "when": "the system loads `schemas/spec-driven/schema.yaml` and constructs an ArtifactGraph instance from its `artifacts` array",
-                "then": "the graph SHALL contain entries for each artifact id defined in the schema’s artifacts list, including `proposal`, `specs`, `design`, and `tasks`."
+                "name": "Construct graph from a schema with artifacts",
+                "when": "WHEN an ArtifactGraph is constructed with a SchemaYaml",
+                "then": "THEN the graph's artifacts Map SHALL contain entries for each artifact id from schema.artifacts and declarationOrder SHALL map each id to its index in the artifacts list"
+              },
+              {
+                "name": "Schema-backed getName/getVersion",
+                "when": "WHEN a schema with name and version is passed to the graph constructor or factory used by tests",
+                "then": "THEN callers that create a graph from a schema object SHALL be able to retrieve the schema name and version from the graph (as exercised by tests)"
               }
             ],
             "evidence": [
               "src/core/artifact-graph/graph.ts",
-              "schemas/spec-driven/schema.yaml",
-              "docs-lab/reference/schemas/spec-driven/index.md"
+              "test/core/artifact-graph/graph.test.ts"
             ]
           },
           {
-            "name": "Declaration-order-based tie-breaking among ready artifacts",
-            "text": "When multiple artifacts become ready at the same time, the artifact graph SHALL break ties by the artifacts’ declaration order in the schema’s `artifacts:` list, with ids missing from the schema ordered last to preserve a total ordering.",
+            "name": "Declaration-order based tie-breaking",
+            "text": "The ArtifactGraph SHALL order artifact ids using the schema's declaration order for tie-breaking and SHALL place ids not present in the schema after declared ids.",
             "scenarios": [
               {
-                "name": "Siblings with shared dependency becoming ready",
-                "when": "two sibling artifacts (such as `specs` and `design` in the spec-driven schema) have identical dependencies and become ready at the same time",
-                "then": "the CLI or workflow SHALL recommend `specs` before `design` when following the schema’s documented sequence, rather than ordering them alphabetically."
+                "name": "Tie between siblings declared in schema",
+                "when": "WHEN two artifact ids are both present in the schema and have the same readiness (tied by dependencies)",
+                "then": "THEN the comparator SHALL preserve the schema author's intent by ordering tied sibling artifacts according to their declaration order in the schema"
               },
               {
-                "name": "Artifacts not declared in schema",
-                "when": "an artifact id exists in the graph but is not present in the schema’s `artifacts:` list",
-                "then": "these artifacts SHALL be ordered after schema-declared artifacts so that overall ordering of ids remains deterministic."
+                "name": "Ids not present in schema",
+                "when": "WHEN comparing an id declared in the schema with an id that is not present in the schema",
+                "then": "THEN ids not declared in the schema SHALL sort after ids that are declared in the schema"
               }
             ],
             "evidence": [
@@ -413,918 +295,731 @@
             ]
           },
           {
-            "name": "Spec-driven schema defines canonical artifact set and sequence",
-            "text": "The spec-driven schema and its templates SHALL define the canonical artifact set (`proposal`, `specs`, `design`, `tasks`) and their documented sequence (proposal → specs → design → tasks) for spec-driven changes.",
+            "name": "Schema directory helpers and override",
+            "text": "The resolver SHALL provide functions to obtain the package, user, and project schema directories and SHALL allow the package schemas location to be overridden via setPackageSchemasDir.",
             "scenarios": [
               {
-                "name": "Propose workflow using spec-driven schema",
-                "when": "the user or configuration selects the spec-driven schema for a change",
-                "then": "the workflow SHALL treat `proposal`, `specs`, `design`, and `tasks` as the core artifacts for the change and follow the documented sequence `proposal -> specs -> design -> tasks`."
+                "name": "Override package schemas directory",
+                "when": "WHEN setPackageSchemasDir is called with a function that resolves a directory",
+                "then": "THEN getPackageSchemasDir SHALL return the value from the override function after setPackageSchemasDir is called with a resolver function"
               },
               {
-                "name": "Template-based artifact creation",
-                "when": "a spec-driven artifact is marked missing and needs to be created by tooling",
-                "then": "the system SHALL use the corresponding template file (e.g., `proposal.md` for the `proposal` artifact) when creating a missing artifact defined by the spec-driven schema."
+                "name": "Default package schemas directory computation",
+                "when": "WHEN no package schemas directory override has been installed",
+                "then": "THEN getPackageSchemasDir SHALL compute a path based on the module's import.meta.url and return a path joining to 'schemas' when no override is set"
+              },
+              {
+                "name": "User and project schema dirs",
+                "when": "WHEN callers request the user or project schema directory",
+                "then": "THEN getUserSchemasDir SHALL return getGlobalDataDir() joined with 'schemas' and getProjectSchemasDir(projectRoot) SHALL return projectRoot/openspec/schemas"
               }
             ],
             "evidence": [
-              "schemas/spec-driven/schema.yaml",
-              "schemas/spec-driven/templates/proposal.md",
-              "schemas/spec-driven/templates/spec.md",
-              "schemas/spec-driven/templates/design.md",
-              "schemas/spec-driven/templates/tasks.md",
-              "docs-lab/reference/schemas/spec-driven/index.md"
+              "src/core/artifact-graph/resolver.ts"
             ]
           },
           {
-            "name": "Conditional artifacts respected but do not gate required artifacts",
-            "text": "Workflows operating on the artifact graph SHALL respect instructions that mark certain artifacts (such as spec-driven’s `design.md`) as conditional and may skip them, but dependencies from required artifacts to these conditional artifacts SHALL be treated as enablers rather than hard gates so that required artifacts are still created.",
+            "name": "SchemaLoadError preserves context",
+            "text": "The resolver SHALL expose a SchemaLoadError class that extends Error and SHALL include the failing schemaPath and optional cause as properties.",
             "scenarios": [
               {
-                "name": "Design.md marked conditional",
-                "when": "`openspec instructions <artifact-id> --change \"<name>\" --json` reports that the `design` artifact’s `instruction` field makes it optional",
-                "then": "the workflow SHALL skip creating `design.md` when its instruction marks it conditional, but it SHALL still proceed to create any required artifacts (`proposal`, `specs`, `tasks`) even if they list `design` as a dependency."
-              },
-              {
-                "name": "Required artifact blocked only by skipped conditional dependency",
-                "when": "a required artifact is reported as `blocked` only because a conditional dependency has been deliberately skipped",
-                "then": "the workflow SHALL treat the required artifact as writeable and create it even though its conditional dependency remains skipped."
+                "name": "Error constructed with path and cause",
+                "when": "WHEN a schema load fails and SchemaLoadError is constructed",
+                "then": "THEN code that throws a SchemaLoadError SHALL create an Error object whose properties include the schemaPath and an optional cause"
               }
             ],
             "evidence": [
-              "src/core/templates/workflows/propose.ts",
-              "schemas/spec-driven/templates/design.md",
-              "docs-lab/reference/schemas/spec-driven/index.md"
-            ]
-          },
-          {
-            "name": "Schema-driven required set completion for propose workflow",
-            "text": "The propose workflow SHALL use the schema’s required artifact set to drive creation and completion, creating missing required artifacts, re-checking for newly unblocked artifacts, and concluding only when all required artifacts are either completed or explicitly skipped, with a final status summary based on the artifact graph state.",
-            "scenarios": [
-              {
-                "name": "Create missing artifacts and re-check state",
-                "when": "the propose workflow runs for a change using a schema that defines a required set",
-                "then": "the workflow SHALL create every artifact in the required set that is missing, re-checking state after each creation because creating one artifact can unblock others, and stop when each required artifact is `done`, `skipped`, or deliberately skipped."
-              },
-              {
-                "name": "Summarize final status after completion",
-                "when": "the propose workflow has finished creating or skipping all artifacts in the required set",
-                "then": "the workflow SHALL summarize the change name, location, list of created artifacts, conditional artifacts skipped and why, and state that all artifacts needed for implementation are ready."
-              }
-            ],
-            "evidence": [
-              "src/core/templates/workflows/propose.ts",
-              "schemas/spec-driven/schema.yaml",
-              "docs-lab/reference/architecture/index.md"
+              "src/core/artifact-graph/resolver.ts"
             ]
           }
         ],
-        "design": "The artifact-graph-and-schemas domain centers on representing schema-defined artifacts, ordering them according to schema declaration, and wiring that representation into workflows and documentation.\n\nFrom `src/core/artifact-graph/graph.ts`, the `ArtifactGraph` class is constructed from a schema object whose `artifacts` array lists artifact definitions with ids and dependencies. The graph stores artifacts keyed by id and maintains a `declarationOrder` index mapping each artifact id to its position in the schema’s `artifacts:` list. A comparator orders artifact ids according to this declaration order, with ids missing from the schema sorted last to keep ordering total. This ordering explicitly replaces an earlier alphabetical tie-break, so siblings that share the same dependency set (e.g., `specs` and `design` both depending only on `proposal` in the spec-driven schema) are now recommended in the sequence the schema author wrote rather than alphabetically.\n\nThe spec-driven schema itself is defined declaratively in `schemas/spec-driven/schema.yaml`, and its artifact templates live under `schemas/spec-driven/templates/` (`proposal.md`, `spec.md`, `design.md`, `tasks.md`). Documentation in `docs-lab/reference/schemas/index.md` and `docs-lab/reference/schemas/spec-driven/index.md` explains that schemas describe artifact sets and sequencing, and in `docs-lab/reference/architecture/index.md` they are presented as a core coordination mechanism for workflows and CLI commands. Workflows such as `src/core/templates/workflows/propose.ts` refer to schema-driven artifacts (e.g., `spec-driven`’s `design.md` and `specs`) and to instructions and status (e.g., `openspec instructions`, `openspec status`) that operate over the artifact graph.\n\nThe overall design uses:\n- Declarative schemas (YAML) to define artifact ids, dependencies, and order.\n- A graph class that exposes ordering semantics aligned to schema declaration rather than arbitrary sorting.\n- Templates bound to schema artifacts for generating concrete files.\n- Workflow logic that queries instructions and statuses for artifacts, respects conditional artifacts, and treats dependencies as enablers rather than hard gates, consistent with a graph where readiness is computed from dependency completion.\n\nOther support modules listed in the domain description (`instruction-loader`, `outputs`, `resolver`, `schema`, `state`, `types`, and `src/core/index.ts`) are responsible for loading instruction files, resolving dependencies, computing graph state, and exposing APIs to CLI/workflows, but their detailed behavior is not visible; they are therefore treated as contextual infrastructure around the observable `ArtifactGraph` ordering and the spec-driven schema and templates.",
+        "design": "The artifact-graph subsystem models a schema-driven set of artifacts as an in-memory graph. An ArtifactGraph is constructed from a parsed SchemaYaml and stores artifacts in a Map keyed by artifact id and a separate declarationOrder Map that records each artifact's index in the schema.artifacts list. Comparison / ordering of artifact ids is implemented to prefer the schema declaration order for determinism (ties among siblings are preserved by declaration order and ids not present in the schema sort last). Schema resolution logic exposes directory helpers for built-in/package schemas, user overrides, and project-local schemas; the package schemas directory can be overridden at runtime via a setter so embedded deployments can provide alternate schema sources. Errors that occur while loading schemas are represented by a SchemaLoadError subclass that retains the failing schema path and optional cause. The module imports and uses a parseSchema function for validation but delegates schema parsing/validation details to schema.js.",
         "tasks": [
           {
-            "text": "Document the ArtifactGraph public API (constructor, ordering methods, and ready/completion queries) so that other core modules and CLI commands can rely on its declaration-order semantics without depending on internal implementation details.",
-            "done": false,
+            "text": "Implement ArtifactGraph construction that builds an artifacts Map from schema.artifacts and a declarationOrder Map mapping artifact ids to their index in the schema list; add tests verifying graph creation and basic accessors.",
+            "done": true,
+            "evidence": [
+              "src/core/artifact-graph/graph.ts",
+              "test/core/artifact-graph/graph.test.ts"
+            ]
+          },
+          {
+            "text": "Implement compareByDeclarationOrder comparator that orders artifact ids by their declaration index, preserves declaration-order tie-breaking for siblings, and sorts unknown ids last.",
+            "done": true,
             "evidence": [
               "src/core/artifact-graph/graph.ts"
             ]
           },
           {
-            "text": "Align and cross-reference `schemas/spec-driven/schema.yaml` with its templates by explicitly listing the mapping from each artifact id to its template file in documentation, ensuring users understand which template backs each artifact.",
-            "done": false,
+            "text": "Provide resolver helpers: setPackageSchemasDir override setter, getPackageSchemasDir that uses import.meta.url to resolve built-in schemas when not overridden, getUserSchemasDir using getGlobalDataDir(), and getProjectSchemasDir(projectRoot).",
+            "done": true,
             "evidence": [
-              "schemas/spec-driven/schema.yaml",
-              "schemas/spec-driven/templates/proposal.md",
-              "schemas/spec-driven/templates/spec.md",
-              "schemas/spec-driven/templates/design.md",
-              "schemas/spec-driven/templates/tasks.md"
+              "src/core/artifact-graph/resolver.ts",
+              "test/core/artifact-graph/resolver.test.ts"
             ]
           },
           {
-            "text": "Expand the schemas reference docs to describe how declaration order affects artifact recommendation and workflow sequencing, using the spec-driven schema as a concrete example of proposal → specs → design → tasks.",
-            "done": false,
+            "text": "Add SchemaLoadError class that extends Error and stores schemaPath and optional cause to improve error diagnostics when schema loading/parsing fails.",
+            "done": true,
             "evidence": [
-              "docs-lab/reference/schemas/index.md",
-              "docs-lab/reference/schemas/spec-driven/index.md",
-              "docs-lab/reference/architecture/index.md"
-            ]
-          },
-          {
-            "text": "Extract and formalize the logic in the propose workflow that interprets conditional artifacts and blocked statuses into a small state helper module (e.g., under `src/core/artifact-graph/state.ts`) so that other workflows can reuse consistent rules about enablers vs. gates.",
-            "done": false,
-            "evidence": [
-              "src/core/templates/workflows/propose.ts"
-            ]
-          },
-          {
-            "text": "Expose a stable artifact-graph-and-schemas entrypoint from `src/core/index.ts` that lets CLI commands obtain an ArtifactGraph instance from a selected schema without directly importing internal graph or schema modules.",
-            "done": false,
-            "evidence": [
-              "src/core/artifact-graph/index.ts",
-              "src/core/index.ts"
-            ]
-          },
-          {
-            "text": "Implement and document helper modules for loading instructions, resolving artifact dependencies, and computing output paths so that workflows like propose can query instructions, statuses, and output locations through a unified artifact-graph-and-schemas API.",
-            "done": false,
-            "evidence": [
-              "src/core/artifact-graph/instruction-loader.ts",
-              "src/core/artifact-graph/outputs.ts",
               "src/core/artifact-graph/resolver.ts"
             ]
           }
         ]
       },
       {
-        "domain": "change-metadata-and-status",
-        "purpose": "Define how OpenSpec change records carry metadata, how that metadata is validated and extended, and how status/instructions workflows interpret metadata and configuration to drive change lifecycle behavior.\nEnsure that CLI commands interacting with changes (e.g., status, validate) consistently use schema-driven metadata for reporting and validation while safely handling unknown or custom keys.",
+        "domain": "change-workflow",
+        "purpose": "Обеспечить валидацию метаданных изменений и сформировать контракты контекста/политики статусов для рабочих процессов изменения; определить шаблоны команд (propose/update) с явными guardrails для операций планирования.",
         "requirements": [
           {
-            "name": "Recognized change metadata keys and extension handling",
-            "text": "The change metadata loader SHALL recognize only the top-level keys listed in `CHANGE_METADATA_KNOWN_KEYS`, ignore any additional `x-`-prefixed extension keys, and emit warnings for other unrecognized keys while still populating known fields.",
+            "name": "Change metadata must declare schema",
+            "text": "Change metadata SHALL include a 'schema' field that is a non-empty string as defined by ChangeMetadataSchema.",
             "scenarios": [
               {
-                "name": "Unknown non-extension keys produce warnings",
-                "when": "WHEN a change is loaded whose `.openspec.yaml` metadata file contains keys that are not in `CHANGE_METADATA_KNOWN_KEYS` and do not start with `x-`.",
-                "then": "THEN the loaded change context SHALL include a warning mentioning each unrecognized non-extension key present in the metadata file."
+                "name": "Missing schema field",
+                "when": "WHEN a change metadata object is validated without a schema field",
+                "then": "WHEN a change metadata object is validated without a schema field THEN validation SHALL fail because 'schema' is required by ChangeMetadataSchema."
               },
               {
-                "name": "Extension keys do not produce warnings",
-                "when": "WHEN a change is loaded whose `.openspec.yaml` metadata file contains only recognized keys and additional `x-`-prefixed extension keys.",
-                "then": "THEN the loaded change context SHALL not include warnings related to those extension keys, and recognized keys remain available on the metadata object."
+                "name": "Present schema field",
+                "when": "WHEN a change metadata object contains a non-empty schema string",
+                "then": "WHEN a change metadata object contains a non-empty schema string THEN validation SHALL accept it as satisfying the required 'schema' property."
+              }
+            ],
+            "evidence": [
+              "src/core/change-metadata/schema.ts"
+            ]
+          },
+          {
+            "name": "Created date format",
+            "text": "If present, the 'created' field in change metadata SHALL conform to YYYY-MM-DD format as enforced by ChangeMetadataSchema.",
+            "scenarios": [
+              {
+                "name": "Correct created date format",
+                "when": "WHEN the created field is present as '2024-01-30'",
+                "then": "WHEN the created field is present as '2024-01-30' THEN validation SHALL accept it because it matches the YYYY-MM-DD regex."
+              },
+              {
+                "name": "Incorrect created date format",
+                "when": "WHEN the created field is present as '01-30-2024'",
+                "then": "WHEN the created field is present as '01-30-2024' THEN validation SHALL reject it because it does not match the required YYYY-MM-DD format."
+              }
+            ],
+            "evidence": [
+              "src/core/change-metadata/schema.ts"
+            ]
+          },
+          {
+            "name": "Initiative link identifier format",
+            "text": "The 'initiative' field, when present, SHALL be an object with 'store' and 'id' properties that MUST be kebab-case identifiers as enforced by InitiativeLinkSchema and isKebabId.",
+            "scenarios": [
+              {
+                "name": "Valid initiative link",
+                "when": "WHEN initiative is provided with store='my-store' and id='some-initiative'",
+                "then": "WHEN initiative is provided with store='my-store' and id='some-initiative' THEN validation SHALL accept it because both values satisfy isKebabId."
+              },
+              {
+                "name": "Invalid initiative link",
+                "when": "WHEN initiative is provided with store='MyStore' or id='Some Initiative'",
+                "then": "WHEN initiative is provided with store='MyStore' or id='Some Initiative' THEN validation SHALL reject it because values must be kebab-case."
               }
             ],
             "evidence": [
               "src/core/change-metadata/schema.ts",
-              "test/core/validation.unknown-metadata-keys.test.ts"
+              "src/core/change-metadata/index.ts"
             ]
           },
           {
-            "name": "Schema-driven validation of change metadata",
-            "text": "Change metadata SHALL be validated using `ChangeMetadataSchema`, requiring a non-empty `schema` field and enforcing the documented formats and types for optional fields such as `created`, `goal`, `affected_areas`, and `initiative`.",
+            "name": "Propose workflow artifacts (default schema)",
+            "text": "The OPSX Propose command template SHALL (for the default spec-driven schema) include creation of proposal.md, specs/<capability-path>/spec.md, design.md, and tasks.md as the planning artifacts.",
             "scenarios": [
               {
-                "name": "Missing schema field is rejected",
-                "when": "WHEN change metadata is parsed and the `schema` field is empty or missing.",
-                "then": "THEN validation SHALL report an error indicating that `schema` is required."
-              },
-              {
-                "name": "Invalid created date format is rejected",
-                "when": "WHEN change metadata includes a `created` field whose value does not match the `YYYY-MM-DD` pattern.",
-                "then": "THEN validation SHALL report an error that `created` must be in `YYYY-MM-DD` format."
+                "name": "Propose uses default spec-driven artifact list",
+                "when": "WHEN the OPSX: Propose command template is used with the default spec-driven schema",
+                "then": "WHEN the OPSX: Propose command template is used with the default spec-driven schema THEN it SHALL create (or document creation of) the planning artifacts proposal.md, specs/<capability-path>/spec.md, design.md, and tasks.md as listed in the template content."
               }
             ],
             "evidence": [
-              "src/core/change-metadata/schema.ts"
+              "src/core/templates/workflows/propose.ts"
             ]
           },
           {
-            "name": "Initiative link structure and kebab-case identifiers",
-            "text": "The optional `initiative` field in change metadata SHALL conform to `InitiativeLinkSchema`, using strict object validation and kebab-case identifiers validated via `isKebabId` for both `store` and `id`.",
+            "name": "Action context construction for repo-local mode",
+            "text": "buildActionContext SHALL return an ActionContext with mode 'repo-local', sourceOfTruth 'repo', planningArtifacts equal to the input.artifactIds, and requiresAffectedAreaSelection set to false.",
             "scenarios": [
               {
-                "name": "Invalid kebab-case in store or id is rejected",
-                "when": "WHEN metadata includes an `initiative` object whose `store` or `id` value fails the `isKebabId` check.",
-                "then": "THEN validation SHALL add a custom issue stating that the respective label must be kebab-case with lowercase letters, numbers, and single hyphen separators."
+                "name": "Build action context sets fixed mode and source",
+                "when": "WHEN buildActionContext is called with an ActionContextInput containing artifactIds",
+                "then": "WHEN buildActionContext is called with an ActionContextInput containing artifactIds THEN the returned ActionContext SHALL have mode set to 'repo-local', sourceOfTruth set to 'repo', and planningArtifacts set to the same list of artifactIds."
               },
               {
-                "name": "Valid initiative link passes strict validation",
-                "when": "WHEN metadata includes an `initiative` with both `store` and `id` in valid kebab-case and no extra properties.",
-                "then": "THEN the `initiative` field SHALL be accepted without additional issues and be available as a typed `InitiativeLink` in the metadata."
+                "name": "Requires affected area selection default",
+                "when": "WHEN buildActionContext computes the ActionContext",
+                "then": "WHEN buildActionContext computes the ActionContext THEN it SHALL set requiresAffectedAreaSelection to false as returned in the function body."
               }
             ],
             "evidence": [
-              "src/core/change-metadata/schema.ts"
+              "src/core/change-status-policy.ts"
             ]
           },
           {
-            "name": "Status workflow uses per-change metadata schema",
-            "text": "The status workflow SHALL read the `schema` field from per-change metadata when present and use it to determine and display the schema driving that change’s status reporting.",
+            "name": "summarizePlanningHome mapping",
+            "text": "summarizePlanningHome SHALL return undefined for a falsy input, otherwise it SHALL return an object containing kind, root, changesDir and defaultSchema copied from the provided PlanningHome.",
             "scenarios": [
               {
-                "name": "Metadata-only change drives status schema",
-                "when": "WHEN a change directory contains `.openspec.yaml` with a `schema` field (e.g., `spec-driven`) and status is requested for that change via the CLI.",
-                "then": "THEN the status output SHALL reflect the `schema` value defined in the change’s `.openspec.yaml` file."
+                "name": "Undefined planningHome",
+                "when": "WHEN summarizePlanningHome is called with undefined",
+                "then": "WHEN summarizePlanningHome is called with undefined THEN it SHALL return undefined."
               },
               {
-                "name": "Missing metadata schema falls back to default behavior",
-                "when": "WHEN a change is created without an explicit `schema` in its `.openspec.yaml` and status is requested.",
-                "then": "THEN the status workflow SHALL not attempt to read a `schema` from per-change metadata and instead apply whatever default or configuration-driven schema behavior is implemented."
+                "name": "Mapping planningHome to summary",
+                "when": "WHEN summarizePlanningHome is called with a PlanningHome object",
+                "then": "WHEN summarizePlanningHome is called with a PlanningHome object THEN it SHALL return a PlanningHomeSummary that copies kind, root, changesDir and defaultSchema from the input."
               }
             ],
             "evidence": [
-              "test/commands/artifact-workflow.test.ts",
-              "src/core/change-metadata/schema.ts"
-            ]
-          },
-          {
-            "name": "Immediate reflection of configuration changes in status and instructions",
-            "text": "The instructions and related workflows SHALL read configuration from `openspec/config.yaml` on each invocation so that changes to fields like `schema` and `context` are reflected immediately in their outputs without process restart.",
-            "scenarios": [
-              {
-                "name": "Initial config context in instructions",
-                "when": "WHEN `openspec/config.yaml` is written with a `schema` and `context`, and instructions are requested for a change.",
-                "then": "THEN the instructions output SHALL contain content derived from the initial configuration (e.g., the `context` field) without requiring a restart."
-              },
-              {
-                "name": "Updated config context in subsequent instructions",
-                "when": "WHEN `openspec/config.yaml` is modified after the initial instructions run and instructions are requested again for the same change.",
-                "then": "THEN a subsequent instructions call SHALL reflect the updated configuration content, indicating that configuration changes are picked up immediately."
-              }
-            ],
-            "evidence": [
-              "test/commands/artifact-workflow.test.ts"
-            ]
-          },
-          {
-            "name": "Change-related CLI commands accept change identifiers and support validation",
-            "text": "Change-focused CLI subcommands such as `validate` and `status` SHALL be wired in the command registry to accept change identifiers (using the `change-id` type) and to expose flags that control validation strictness, JSON output, and interactive behavior.",
-            "scenarios": [
-              {
-                "name": "Validate command with optional change-id positional",
-                "when": "WHEN a user runs the `change validate` command with or without specifying a `change-name` positional.",
-                "then": "THEN the CLI SHALL accept an optional `change-name` positional of type `change-id` for the `validate` subcommand and route it to change proposal validation logic."
-              },
-              {
-                "name": "Status command flags for JSON and non-interactive operation",
-                "when": "WHEN a user runs a `status`-related change command and supplies `--json` or `--no-interactive` flags as defined in the command registry.",
-                "then": "THEN the CLI SHALL expose JSON and non-interactive flags for the `status`-related subcommands, enabling machine-readable status reporting and scripted usage."
-              }
-            ],
-            "evidence": [
-              "src/core/completions/command-registry.ts"
+              "src/core/change-status-policy.ts"
             ]
           }
         ],
-        "design": "Change metadata and status are driven by a small, explicit YAML/JSON schema and are surfaced through CLI commands that operate on \"changes\" (proposals, in‑flight work). The metadata schema in `src/core/change-metadata/schema.ts` uses Zod validation with a constrained set of top-level keys and a strict initiative link shape, relying on a kebab-case identifier helper. Unknown metadata keys are tolerated by the loader but reported as warnings unless they follow an `x-` extension convention, as exercised by tests. Status and instructions workflows read the `schema` field from per-change metadata (and from `openspec/config.yaml` for global context) and reflect it into CLI outputs, allowing metadata-only changes to drive which workflow schema is applied without restarting the process. CLI wiring in `src/core/completions/command-registry.ts` shows that change-related commands (including status and validate) accept change identifiers, support JSON output, and expose validation and reporting behaviors that integrate with the metadata and status policies.",
+        "design": "В этом домене видно два направления реализации: валидация метадаты изменений и политика/контекст статусов изменений, а также шаблоны команд для рабочего процесса (propose/update). Для валидации используется библиотека zod: определён ChangeMetadataSchema с набором ожидаемых ключей и проверками (обязательное поле schema, опциональные поля goal, affected_areas, skip_specs и т.д.). Проверка идентификаторов инициатив делегирована isKebabId и применена через кастомную супер-валидацию в Zod. Функции для статуса/контекста плана (summarizePlanningHome, buildActionContext) упаковуют внутренние структуры в стабилизированный контракт ActionContext/PlanningHomeSummary (фиксированные строки для mode/sourceOfTruth и передача artifactIds как planningArtifacts). Шаблоны команд (opsx propose/update) содержат встроенные руководства и guardrails: шаблон propose явно перечисляет набор планировочных артефактов для default spec-driven schema, шаблон update накладывает правила по выбору изменений и редакции только конкретных файлов из existingOutputPaths. Код явно отделяет контекст «repo-local» и использует понятие allowedEditRoots, constraints и requiresAffectedAreaSelection для управления правами редактирования.",
         "tasks": [
           {
-            "text": "Implement and maintain the `ChangeMetadataSchema` using Zod, including the `CHANGE_METADATA_KNOWN_KEYS` list and the `InitiativeLinkSchema` with kebab-case validation via `isKebabId`.",
+            "text": "Implement ChangeMetadataSchema using zod with fields schema (required string), created (optional YYYY-MM-DD), goal, affected_areas, initiative (with kebab-case store/id), skip_specs and retire_capabilities as documented.",
             "done": false,
             "evidence": [
               "src/core/change-metadata/schema.ts"
             ]
           },
           {
-            "text": "Implement the change metadata loader that reads `.openspec.yaml`, applies `ChangeMetadataSchema`, populates a `metadata` object on the change context, and emits warnings for unrecognized non-`x-` keys while ignoring `x-`-prefixed extensions.",
+            "text": "Implement change status policy helpers: summarizePlanningHome and buildActionContext to produce stable summaries and ActionContext objects for repo-local workflows.",
+            "done": false,
+            "evidence": [
+              "src/core/change-status-policy.ts"
+            ]
+          },
+          {
+            "text": "Author command templates for workflow operations (OPSX: Propose and OPSX: Update) including explicit guardrails: artifact lists for default schema, selection guidance, and rules about editing only concrete existingOutputPaths.",
+            "done": false,
+            "evidence": [
+              "src/core/templates/workflows/propose.ts",
+              "src/core/templates/workflows/update-change.ts"
+            ]
+          },
+          {
+            "text": "Provide and export isKebabId utility and wire it into the InitiativeLinkSchema super-refinement so initiative identifiers are validated consistently.",
             "done": false,
             "evidence": [
               "src/core/change-metadata/schema.ts",
-              "test/core/validation.unknown-metadata-keys.test.ts"
+              "src/core/change-metadata/index.ts"
             ]
           },
           {
-            "text": "Wire the warning reporting from the metadata loader into the change context so that tests can observe `context.warnings` when unknown keys (e.g., `skip_design`) are present.",
+            "text": "Create CLI command wiring that uses the templates and policies: new-change/propose, status, instructions and update flows, and document the recommended invocation patterns in README.",
             "done": false,
             "evidence": [
-              "test/core/validation.unknown-metadata-keys.test.ts"
-            ]
-          },
-          {
-            "text": "Integrate the metadata `schema` field into the status workflow so that `status --change <id>` reads per-change metadata and displays the active workflow schema (e.g., `spec-driven`).",
-            "done": false,
-            "evidence": [
-              "test/commands/artifact-workflow.test.ts"
-            ]
-          },
-          {
-            "text": "Implement configuration loading from `openspec/config.yaml` on each invocation of instructions/status workflows, ensuring that updates to fields like `context` are reflected without requiring a process restart.",
-            "done": false,
-            "evidence": [
-              "test/commands/artifact-workflow.test.ts"
-            ]
-          },
-          {
-            "text": "Define change-related CLI subcommands in the command registry (including `validate` and any status/list variations) with appropriate positional arguments of type `change-id` and flags for JSON output, strict validation, diff display, and non-interactive mode.",
-            "done": false,
-            "evidence": [
-              "src/core/completions/command-registry.ts"
+              "src/commands/workflow/new-change.ts",
+              "src/commands/workflow/status.ts",
+              "src/commands/workflow/index.ts",
+              "README.md"
             ]
           }
         ]
       },
       {
-        "domain": "store-and-configuration",
-        "purpose": "Provide a persistent store abstraction and root-selection mechanism for OpenSpec data (specs, changes, artifacts) that is independent of any particular filesystem layout.\nExpose CLI-level configuration for creating and registering stores (via `store setup`) and for selecting stores when running normal commands.\nEnsure that commands which operate on OpenSpec projects (including view-like dashboards) consistently resolve the correct store root based on registry configuration and project pointers.",
+        "domain": "command-generation",
+        "purpose": "Provide a generic command file generation pipeline that formats tool-agnostic CommandContent into tool-specific files via registered adapters, and expose adapter discovery and surface capabilities for tools.",
         "requirements": [
           {
-            "name": "Store-aware root resolution for normal commands",
-            "text": "Normal commands SHALL resolve an OpenSpec root by consulting registered store entries and metadata helpers, using a nearest `openspec/` ancestor, a global `defaultStore` fallback, or raising a StoreError with documented diagnostic codes when resolution fails.",
+            "name": "Invocation rewrite before adapter formatting",
+            "text": "The generator SHALL rewrite command body invocations using transformCommandInvocations when needsInvocationRewrite indicates an adapter-specific invocation form is required.",
             "scenarios": [
               {
-                "name": "Selecting a registered store by id",
-                "when": "WHEN a normal command is invoked with a `--store <id>` option and the root-selection logic executes.",
-                "then": "THEN the resolver SHALL either return the registered store’s root via the backend registry or throw a StoreError with a store-related diagnostic code such as `invalid_store_id` or `unknown_store`."
+                "name": "Adapter requires invocation rewrite",
+                "when": "WHEN needsInvocationRewrite(getInvocationForAdapter(adapter)) returns true and generateCommand is invoked",
+                "then": "THEN the command body SHALL be rewritten using transformCommandInvocations with the invocation returned from getInvocationForAdapter before adapter.formatFile is called"
               },
               {
-                "name": "Fallback to default store when no local root",
-                "when": "WHEN a normal command is executed without `--store` and there is no ancestor directory containing `openspec/`.",
-                "then": "THEN the resolver SHALL either use a configured `defaultStore` as the root or report a StoreError indicating there is `no_root_with_registered_stores` or `no_openspec_root`."
+                "name": "Adapter does not require invocation rewrite",
+                "when": "WHEN needsInvocationRewrite(getInvocationForAdapter(adapter)) returns false and generateCommand is invoked",
+                "then": "THEN the original command body SHALL be passed to adapter.formatFile unchanged"
               }
             ],
             "evidence": [
-              "src/core/root-selection.ts",
-              "src/core/store/foundation.ts",
-              "src/core/store/registry.ts",
-              "src/core/store/errors.ts"
+              "src/core/command-generation/generator.ts",
+              "src/core/command-generation/invocation.ts",
+              "src/core/command-generation/index.ts",
+              "src/core/command-generation/adapters/index.ts"
             ]
           },
           {
-            "name": "Avoid treating the home directory as a phantom OpenSpec root",
-            "text": "The root-selection logic SHALL avoid classifying the user’s home directory as an OpenSpec root in cases where a store id like `specs` or `changes` resides under `~/openspec/<id>`, ensuring commands operate within the intended store root.",
+            "name": "Adapters provide path and formatted content",
+            "text": "The generator SHALL use adapter.getFilePath and adapter.formatFile to produce the GeneratedCommand.path and GeneratedCommand.fileContent.",
             "scenarios": [
               {
-                "name": "Store under ~/openspec/specs or ~/openspec/changes",
-                "when": "WHEN a store is created with id `specs` or `changes` at a path under `~/openspec/<id>` and subsequent commands run in a subdirectory of the home tree.",
-                "then": "THEN root-selection SHALL not treat `$HOME` itself as the OpenSpec root, and commands SHALL continue to consult the store registry and default store logic instead of landing changes outside the store."
-              },
-              {
-                "name": "Normal root search in home subtree",
-                "when": "WHEN a normal command is executed somewhere under the user’s home directory without an explicit `--store` flag.",
-                "then": "THEN the resolver SHALL select the nearest ancestor containing an `openspec/` directory, or fall back to store registry/default store behavior, rather than assuming the home directory is the root."
+                "name": "Generate command file",
+                "when": "WHEN generateCommand is called with a CommandContent and a ToolCommandAdapter",
+                "then": "THEN generateCommand SHALL return a GeneratedCommand whose path is the value returned by adapter.getFilePath(content.id) and whose fileContent is the value returned by adapter.formatFile(formattedContent)"
               }
             ],
             "evidence": [
-              "src/core/root-selection.ts",
-              "test/commands/store-phantom-root.test.ts"
+              "src/core/command-generation/generator.ts",
+              "src/core/command-generation/types.js",
+              "src/core/command-generation/adapters/index.ts"
             ]
           },
           {
-            "name": "Consistent store resolution for view-like commands",
-            "text": "View-like commands SHALL use the same store-aware root-selection mechanism as list and status, including support for project configurations that point to external stores and shared cwd-based fallback behavior.",
+            "name": "Public adapter exports",
+            "text": "The command-generation index SHALL export claudeAdapter, cursorAdapter, and devinAdapter from the adapters index.",
             "scenarios": [
               {
-                "name": "Project pointing at external store",
-                "when": "WHEN a project’s `openspec/config.yaml` points at a registered store and a view-like command is invoked from that project directory.",
-                "then": "THEN the view command’s root-selection SHALL resolve the external store root so that the rendered dashboard reflects the store’s contents rather than an empty view."
-              },
-              {
-                "name": "CWD fallback shared with list/status",
-                "when": "WHEN a view-like command is executed in a directory without an explicit store flag but with standard root-selection behavior available.",
-                "then": "THEN view-like commands SHALL use the same cwd-based fallback behavior as list/status, selecting either the nearest `openspec/` ancestor or an appropriate store fallback."
+                "name": "Top-level adapter access",
+                "when": "WHEN code imports from './command-generation/index.js'",
+                "then": "THEN consumers SHALL be able to import claudeAdapter, cursorAdapter, and devinAdapter from the command-generation index"
               }
             ],
             "evidence": [
-              "src/core/root-selection.ts",
-              "test/cli-e2e/view-store-resolution.test.ts"
+              "src/core/command-generation/index.ts",
+              "src/core/command-generation/adapters/index.ts"
             ]
           },
           {
-            "name": "CLI exposure of store setup capabilities",
-            "text": "The CLI command registry SHALL define a `store` command with a `setup` subcommand that includes an optional `id` positional and store-related flags, and SHALL expose a `--store` flag on the `change` command to allow store targeting.",
+            "name": "Resolve command invocation for a tool",
+            "text": "resolveCommandInvocation SHALL return the invocation returned by getInvocationForAdapter for a registered adapter, or undefined when no adapter is registered.",
             "scenarios": [
               {
-                "name": "Creating or registering a local store",
-                "when": "WHEN generating or consuming command metadata for the `store setup` subcommand in CLI tooling such as shell completions or help.",
-                "then": "THEN the CLI completion registry SHALL treat the `id` positional as optional and offer `--path`, `--init-git`, and `--no-init-git` flags as part of the `store setup` command definition."
+                "name": "Adapter present for tool",
+                "when": "WHEN CommandAdapterRegistry.get(toolId) returns a ToolCommandAdapter",
+                "then": "THEN resolveCommandInvocation SHALL return getInvocationForAdapter(adapter) for the adapter returned by CommandAdapterRegistry.get(toolId)"
               },
               {
-                "name": "Targeting a store in change creation",
-                "when": "WHEN building or querying the command definition for the `change` command in the completion registry.",
-                "then": "THEN the CLI registry SHALL expose a `--store` flag on the `change` command so that change creation can be associated with a specific registered store."
-              }
-            ],
-            "evidence": [
-              "src/core/completions/command-registry.ts"
-            ]
-          },
-          {
-            "name": "Configuration and schema references tied to store-backed workflows",
-            "text": "Documentation under docs-lab for configuration and schemas SHALL acknowledge and describe that project configuration and workflow schemas operate within a store-backed environment where root selection and store ownership matter.",
-            "scenarios": [
-              {
-                "name": "Referencing configuration docs from store behavior",
-                "when": "WHEN authors or tools consult docs-lab configuration references to understand how stores and roots are configured.",
-                "then": "THEN configuration documentation SHALL describe how project-level config (such as `openspec/config.yaml`) interacts with store selection, consistent with the existence of external store pointers used by root-selection."
-              },
-              {
-                "name": "Referencing schema docs from store-backed workflows",
-                "when": "WHEN users read docs-lab schema references in the context of workflows that rely on a backing store.",
-                "then": "THEN schema documentation SHALL reflect that workflows and artifacts may be owned or influenced by a registered store, aligning schema usage with the store abstraction."
-              }
-            ],
-            "evidence": [
-              "docs-lab/reference/configuration/index.md",
-              "docs-lab/reference/schemas/index.md",
-              "src/core/root-selection.ts"
-            ]
-          }
-        ],
-        "design": "Store and configuration behavior is centered on a registered-store model that is independent of the current working directory. The root-selection logic for normal commands consults a store registry and store metadata helpers (validateStoreId, listStoreRegistryEntries, readStoreRegistryState, readOptionalStoreMetadataState, getStoreMetadataPath, getStoreRootForBackend) and encapsulates failures as StoreError instances with diagnostic codes such as `invalid_store_id`, `unknown_store`, and `no_openspec_root`. Commands are described via a completion-oriented registry that exposes a `store` command with a `setup` subcommand taking an optional `id` positional and flags like `--path`, `--init-git`, and `--no-init-git`, as well as a `change` command that can be targeted at a store via a `--store` flag. Tests exercise subtle interactions between home-directory layout and root resolution (e.g., phantom-root behavior when the store id is `specs` or `changes` under `~/openspec/<id>`), and confirm that view-like commands share the same store-aware resolution as list/status when a project points at an external store. Documentation stubs under docs-lab/reference/configuration and docs-lab/reference/schemas suggest that configuration and schema references are part of the store-backed workflow, but their detailed contents are not visible here.",
-        "tasks": [
-          {
-            "text": "Document the root-selection algorithm in spec.md, including how validateStoreId, listStoreRegistryEntries, readStoreRegistryState, readOptionalStoreMetadataState, getStoreMetadataPath, and getStoreRootForBackend cooperate and how StoreError diagnostic codes are used.",
-            "done": false,
-            "evidence": [
-              "src/core/root-selection.ts",
-              "src/core/store/foundation.ts",
-              "src/core/store/registry.ts",
-              "src/core/store/errors.ts"
-            ]
-          },
-          {
-            "text": "Refine and document the handling of stores under `~/openspec/<id>` (including ids `specs` and `changes`) to ensure the home directory is never misclassified as an OpenSpec root and add regression notes to the specification.",
-            "done": false,
-            "evidence": [
-              "test/commands/store-phantom-root.test.ts",
-              "src/core/root-selection.ts"
-            ]
-          },
-          {
-            "text": "Describe in the store-and-configuration spec how view-like commands reuse the normal root-selection logic, including behavior when a project points at an external store and cwd-based fallbacks.",
-            "done": false,
-            "evidence": [
-              "test/cli-e2e/view-store-resolution.test.ts",
-              "src/core/root-selection.ts"
-            ]
-          },
-          {
-            "text": "Extract the `store` and `change` command definitions from the completion registry into the store-and-configuration spec, formally specifying the `store setup` positional and flags and the `--store` flag behavior on `change`.",
-            "done": false,
-            "evidence": [
-              "src/core/completions/command-registry.ts"
-            ]
-          },
-          {
-            "text": "Align docs-lab configuration and schema reference pages with the store abstraction by adding sections that explain how configuration files and schemas relate to registered stores and root selection.",
-            "done": false,
-            "evidence": [
-              "docs-lab/reference/configuration/index.md",
-              "docs-lab/reference/schemas/index.md"
-            ]
-          },
-          {
-            "text": "Survey the store command implementation files to identify concrete operations (e.g., registering a store, initializing Git) and add corresponding normative requirements and scenarios to the store-and-configuration spec once those behaviors are verified.",
-            "done": false,
-            "evidence": [
-              "src/core/store/index.ts",
-              "src/cli/commands/store.ts",
-              "src/commands/store.ts"
-            ]
-          }
-        ]
-      },
-      {
-        "domain": "ai-command-generation-and-adapters",
-        "purpose": "Provide a unified mechanism for generating OpenSpec command artifacts and invocations across multiple AI/code assistant tools by defining tool-specific command adapters and a common registry-based interface.\nEnsure that tools either use adapter-backed command files or skill-based invocations so that OpenSpec workflows can be driven consistently regardless of the tools’ native command formats.\nSupport OpenCode and other tools with concrete formatting rules that preserve their input contracts while inserting necessary argument placeholders for OpenSpec-generated commands.",
-        "requirements": [
-          {
-            "name": "Adapter-based command invocation resolution",
-            "text": "The system SHALL resolve how a tool spells its OpenSpec commands by looking up the tool’s adapter in CommandAdapterRegistry and, if present, deriving a CommandInvocation via getInvocationForAdapter, otherwise returning undefined.",
-            "scenarios": [
-              {
-                "name": "Adapter-backed tool invocation is resolved",
-                "when": "WHEN resolveCommandInvocation is called with a toolId that has a registered adapter in CommandAdapterRegistry.",
-                "then": "THEN the function returns a CommandInvocation derived from the adapter, describing how the tool spells its OpenSpec commands."
-              },
-              {
-                "name": "Non-adapter tool has no invocation",
-                "when": "WHEN resolveCommandInvocation is called with a toolId that is not present in CommandAdapterRegistry.",
-                "then": "THEN the function returns undefined, indicating the tool has no command names to spell via adapters."
+                "name": "Adapter absent for tool",
+                "when": "WHEN CommandAdapterRegistry.get(toolId) returns undefined",
+                "then": "THEN resolveCommandInvocation SHALL return undefined"
               }
             ],
             "evidence": [
               "src/core/command-surface.ts",
+              "src/core/command-generation/index.ts",
+              "src/core/command-generation/invocation.ts"
+            ]
+          },
+          {
+            "name": "Resolve command surface capability",
+            "text": "resolveCommandSurfaceCapability SHALL report 'adapter-backed' for tools with a registered adapter, 'skills-invocable' for the special toolIds 'codex' or 'warp', and 'none' otherwise.",
+            "scenarios": [
+              {
+                "name": "Adapter-backed tool",
+                "when": "WHEN CommandAdapterRegistry.has(toolId) returns true",
+                "then": "THEN resolveCommandSurfaceCapability SHALL return 'adapter-backed' when CommandAdapterRegistry.has(toolId) is true"
+              },
+              {
+                "name": "Skills-invocable tool",
+                "when": "WHEN toolId equals 'codex' or 'warp' and CommandAdapterRegistry.has(toolId) is false",
+                "then": "THEN resolveCommandSurfaceCapability SHALL return 'skills-invocable' when toolId is 'codex' or 'warp' and no adapter is registered"
+              },
+              {
+                "name": "No command surface",
+                "when": "WHEN CommandAdapterRegistry.has(toolId) is false and toolId is not 'codex' or 'warp'",
+                "then": "THEN resolveCommandSurfaceCapability SHALL return 'none' for other tools with no adapter"
+              }
+            ],
+            "evidence": [
+              "src/core/command-surface.ts",
+              "test/core/command-generation/registry.test.ts"
+            ]
+          }
+        ],
+        "design": "The command-generation subsystem splits responsibilities between a small, pure adapter surface and a centralized generator that performs invocation rewriting. Adapters implement a ToolCommandAdapter interface and provide at least getFilePath(id) and formatFile(content); they are registered in CommandAdapterRegistry and exported for direct access (index.ts exports claudeAdapter, cursorAdapter, devinAdapter). The generator (generateCommand) asks the registry/getInvocation utilities for how a tool spells command invocations (getInvocationForAdapter) and consults needsInvocationRewrite to decide whether to call transformCommandInvocations on the authored body; adapters remain pure formatters so all invocation rewrites happen once in the generator. Command-surface utilities resolve command invocation and surface capability by consulting the CommandAdapterRegistry and getInvocationForAdapter. Comments in generator explain special-casing (e.g. /opsx:<id> vs /opsx-<id> and Amazon Q's @opsx-<id>) and justify centralized rewriting.",
+        "tasks": [
+          {
+            "text": "Implement generateCommand to obtain the adapter invocation via getInvocationForAdapter, conditionally rewrite command bodies with transformCommandInvocations when needsInvocationRewrite returns true, and return an object built from adapter.getFilePath and adapter.formatFile.",
+            "done": false,
+            "evidence": [
+              "src/core/command-generation/generator.ts",
+              "src/core/command-generation/invocation.ts",
               "src/core/command-generation/index.ts"
             ]
           },
           {
-            "name": "Command surface capability classification",
-            "text": "The system SHALL classify a tool’s command surface capability as 'adapter-backed' when CommandAdapterRegistry has the toolId, as 'skills-invocable' for specific tools such as 'codex' and 'warp' without adapters, and as 'none' otherwise.",
-            "scenarios": [
-              {
-                "name": "Adapter-backed tool capability",
-                "when": "WHEN resolveCommandSurfaceCapability is called with a toolId that is present in CommandAdapterRegistry.",
-                "then": "THEN resolveCommandSurfaceCapability returns 'adapter-backed' for that tool."
-              },
-              {
-                "name": "Skill-only tool capability",
-                "when": "WHEN resolveCommandSurfaceCapability is called with toolId equal to 'codex' or 'warp' and no adapter exists for it.",
-                "then": "THEN resolveCommandSurfaceCapability returns 'skills-invocable' for that tool."
-              }
-            ],
-            "evidence": [
-              "src/core/command-surface.ts"
-            ]
-          },
-          {
-            "name": "Central re-export of tool command adapters",
-            "text": "The adapters index module SHALL re-export all supported tool command adapters so that they can be accessed and registered via a single central entry point.",
-            "scenarios": [
-              {
-                "name": "Importing adapters from index",
-                "when": "WHEN another module imports tool command adapters from 'src/core/command-generation/adapters/index.ts'.",
-                "then": "THEN the consumer obtains the named adapters (e.g., amazonQAdapter, claudeAdapter, opencodeAdapter) from the index module rather than individual files."
-              },
-              {
-                "name": "Extending adapter set",
-                "when": "WHEN a new adapter file is created and its adapter symbol is re-exported from 'adapters/index.ts'.",
-                "then": "THEN adding a new adapter export makes it available through the centralized index for registry registration or other uses."
-              }
-            ],
-            "evidence": [
-              "src/core/command-generation/adapters/index.ts"
-            ]
-          },
-          {
-            "name": "OpenCode command file path convention",
-            "text": "The OpenCode adapter SHALL derive command file paths under '.opencode/commands' with filenames following the pattern 'opsx-<commandId>.md' using path.join for portability.",
-            "scenarios": [
-              {
-                "name": "Deriving OpenCode command file path",
-                "when": "WHEN opencodeAdapter.getFilePath is called with a specific commandId string.",
-                "then": "THEN getFilePath returns a path of the form '.opencode/commands/opsx-<commandId>.md' using the OS-specific path separator."
-              },
-              {
-                "name": "Command file directory structure",
-                "when": "WHEN OpenSpec infrastructure writes OpenCode command files using the path provided by opencodeAdapter.getFilePath.",
-                "then": "THEN command files are expected under the '.opencode/commands' directory following this naming convention."
-              }
-            ],
-            "evidence": [
-              "src/core/command-generation/adapters/opencode.ts"
-            ]
-          },
-          {
-            "name": "OpenCode frontmatter formatting and argument injection",
-            "text": "The OpenCode adapter SHALL format command files with a YAML frontmatter 'description' field using escapeYamlValue and SHALL inject a '**Provided arguments**: $ARGUMENTS' line after the input block in the body unless the body already contains argument placeholders or explicitly states that no input is required.",
-            "scenarios": [
-              {
-                "name": "Formatting OpenCode command with argument injection",
-                "when": "WHEN opencodeAdapter.formatFile is called with CommandContent whose body includes an '**Input**:' block and no existing argument placeholder or 'None required' marker.",
-                "then": "THEN the formatted file contains YAML frontmatter with an escaped description and a body in which '**Provided arguments**: $ARGUMENTS' is appended after the '**Input**:' block."
-              },
-              {
-                "name": "Preserving bodies with existing placeholders or no-input markers",
-                "when": "WHEN opencodeAdapter.formatFile is called with CommandContent whose body already contains '$ARGUMENTS', a numbered argument placeholder, or an '**Input**: None required' line.",
-                "then": "THEN the formatted file body is left unchanged apart from frontmatter, without adding a '**Provided arguments**' line."
-              }
-            ],
-            "evidence": [
-              "src/core/command-generation/adapters/opencode.ts"
-            ]
-          }
-        ],
-        "design": "This domain implements a registry-driven command generation system that allows different AI/code assistant tools to integrate with OpenSpec through tool-specific adapters.\n\nAt the core, `CommandAdapterRegistry` (from `src/core/command-generation/index.ts`) is used together with `resolveCommandInvocation` in `src/core/command-surface.ts` to look up a tool’s adapter by `toolId` and derive how that tool “spells” or invokes OpenSpec commands. The same registry is used by `resolveCommandSurfaceCapability` to classify a tool as `adapter-backed`, `skills-invocable`, or `none`, based on whether an adapter exists and on specific hard-coded tool ids for skill-only invocation.\n\nThe adapters are organized under `src/core/command-generation/adapters/` and centrally re-exported from `adapters/index.ts`, establishing a unified adapter namespace for all supported tools (e.g., Amazon Q, Antigravity, AtomCode, Auggie, Bob, Claude, Cline, CodeAssistant, CodeBuddy, CodeStudio, Command Code, OpenCode, etc.). Each adapter implements a `ToolCommandAdapter` interface (from `src/core/command-generation/types.ts`, implied by imports) that standardizes operations like deriving file paths and formatting command file contents.\n\nThe OpenCode adapter (`opencodeAdapter` in `adapters/opencode.ts`) exposes concrete behavior: it maps OpenSpec commands to Markdown files in a `.opencode/commands` directory with a consistent `opsx-<id>.md` naming convention and YAML frontmatter containing a `description` field. It uses `escapeYamlValue` from `yaml.js` to ensure safe insertion of command descriptions into frontmatter.\n\nFor OpenCode’s body formatting, the adapter applies `injectOpenCodeArgs`, which inspects the command body for an input contract block (`**Input**:`), an explicit “none required” marker, and argument placeholders like `$ARGUMENTS` or numbered `$1`, `$2`, etc. If no placeholder and no “none required” marker are present, the function appends a `**Provided arguments**: $ARGUMENTS` line immediately after the input block, preserving the existing line-ending style. This ensures OpenCode passes arguments only via explicit placeholders while keeping existing contracts intact when they already declare argument handling.\n\nThe broader OpenSpec agent skills (`.agents/skills/write-openspec-docs/*`, `draft-openspec-docs`, `verify-openspec-docs`, `release-openspec`) define high-level processes for writing, drafting, verifying, and releasing OpenSpec documents, which are conceptually tied to this command-generation system but do not directly alter adapter logic. They describe workflows and capabilities that likely feed into the content (commands, prompts, instructions) which adapters then serialize for each AI tool. However, no direct invocation wiring from skills to adapters is visible in the provided snippets, so the interaction is treated as contextual.\n\nFinally, `src/core/available-tools.ts` (mentioned but not shown) appears to catalog tools that OpenSpec can work with; `resolveCommandSurfaceCapability` currently verifies support only via `CommandAdapterRegistry` and hard-coded ids, suggesting that adapter registration, not the general tool catalog, drives command-surface behavior within this domain.",
-        "tasks": [
-          {
-            "text": "Implement and document CommandAdapterRegistry and getInvocationForAdapter so that adapters can be registered and CommandInvocation objects are derived consistently across all tools.",
+            "text": "Collect and export known adapters (at least claudeAdapter, cursorAdapter, devinAdapter) from the adapters index and re-export them from the command-generation index for direct consumer access.",
             "done": false,
             "evidence": [
+              "src/core/command-generation/adapters/index.ts",
+              "src/core/command-generation/index.ts"
+            ]
+          },
+          {
+            "text": "Implement resolveCommandInvocation and resolveCommandSurfaceCapability to consult CommandAdapterRegistry and getInvocationForAdapter, following the rules for adapter-backed and skills-invocable tools described in code.",
+            "done": false,
+            "evidence": [
+              "src/core/command-surface.ts",
               "src/core/command-generation/index.ts",
-              "src/core/command-surface.ts"
+              "src/core/command-generation/invocation.ts"
             ]
           },
           {
-            "text": "Extend resolveCommandSurfaceCapability to cover additional toolIds as 'skills-invocable' or 'adapter-backed' once their adapters or skill integrations are introduced, keeping the classification logic centralized.",
+            "text": "Ensure adapters implement the ToolCommandAdapter interface with getFilePath(id) and formatFile(content) so the generator can produce path and fileContent values.",
             "done": false,
             "evidence": [
-              "src/core/command-surface.ts"
-            ]
-          },
-          {
-            "text": "Add new ToolCommandAdapter implementations for any additional AI/code assistant tools in 'src/core/command-generation/adapters/' and re-export them from 'adapters/index.ts' for registry use.",
-            "done": false,
-            "evidence": [
+              "src/core/command-generation/generator.ts",
+              "src/core/command-generation/types.js",
               "src/core/command-generation/adapters/index.ts"
             ]
           },
           {
-            "text": "Write unit tests for opencodeAdapter.getFilePath and formatFile, including cases with different line endings, existing argument placeholders, and 'None required' inputs, to validate path conventions and argument injection behavior.",
+            "text": "Provide or adapt tests that assert CommandAdapterRegistry.get returns adapter objects for known tool ids (e.g. 'claude', 'cursor', 'devin', 'junie', 'atomcode') and that these adapters expose a toolId property matching the requested id.",
             "done": false,
             "evidence": [
-              "src/core/command-generation/adapters/opencode.ts"
-            ]
-          },
-          {
-            "text": "Align agent skills for drafting, writing, verifying, and releasing OpenSpec docs with the command-generation adapters by defining how skill outputs are transformed into CommandContent structures consumed by adapters.",
-            "done": false,
-            "evidence": [
-              ".agents/skills/write-openspec-docs/SKILL.md",
-              ".agents/skills/verify-openspec-docs/SKILL.md",
-              ".agents/skills/draft-openspec-docs/SKILL.md",
-              ".agents/skills/release-openspec/SKILL.md"
-            ]
-          },
-          {
-            "text": "Integrate available-tools metadata with CommandAdapterRegistry so that resolveCommandSurfaceCapability can reflect both the presence of adapters and broader tool availability information without hard-coding tool ids.",
-            "done": false,
-            "evidence": [
-              "src/core/available-tools.ts",
-              "src/core/command-surface.ts"
+              "test/core/command-generation/registry.test.ts",
+              "test/core/command-generation/adapters.test.ts"
             ]
           }
         ]
       },
       {
-        "domain": "workflow-and-worksets",
-        "purpose": "This domain defines how OpenSpec workflows orchestrate CLI commands and artifacts to propose, implement, and track changes, using configurable workflow schemas and project context. It also specifies agent-facing guidance for default workflows, schema selection, and status/instructions/validation loops. Worksets and prompts are handled as part of these higher-level flows but are only indirectly visible via workflow templates and agent instructions in the provided code.",
+        "domain": "schemas-and-templates",
+        "purpose": "Provide a public entry surface for OpenSpec schema types and to expose skill-based template implementations through a compatibility facade; also to package and validate spec-driven templates used by artifact generation and tests.",
         "requirements": [
           {
-            "name": "Default and explicit workflow schema selection for new-change",
-            "text": "The new-change workflow SHALL use the default workflow schema when the user does not explicitly request a different schema, and SHALL add a `--schema <name>` flag only when the user has asked for a specific schema or to work with a different workflow.",
+            "name": "Export base schema symbols",
+            "text": "src/core/schemas/index.ts SHALL re-export ScenarioSchema, RequirementSchema, type Scenario and type Requirement from './base.schema.js'.",
             "scenarios": [
               {
-                "name": "Use default schema when none requested",
-                "when": "WHEN the user does not mention a specific workflow schema and does not ask to show or list workflows.",
-                "then": "THEN the workflow SHALL omit the `--schema` flag and rely on the default schema when constructing the `openspec new change` command."
-              },
-              {
-                "name": "Use explicit schema flag when named",
-                "when": "WHEN the user explicitly mentions a workflow schema name to use for the new change.",
-                "then": "THEN the workflow SHALL add `--schema <name>` to the `openspec new change` command to use the requested schema."
+                "name": "When consumers import base schema symbols",
+                "when": "WHEN a module imports { ScenarioSchema, RequirementSchema, type Scenario, type Requirement } from 'src/core/schemas/index.ts' and compiles",
+                "then": "Then they SHALL be able to import ScenarioSchema, RequirementSchema, Scenario, and Requirement from src/core/schemas/index.ts"
               }
             ],
             "evidence": [
-              "src/core/templates/workflows/new-change.ts"
+              "src/core/schemas/index.ts"
             ]
           },
           {
-            "name": "New-change workflow uses status and instructions to drive first artifact",
-            "text": "The new-change workflow SHALL scaffold a change with `openspec new change`, then drive artifact creation by inspecting `openspec status --json` for ready artifacts and calling `openspec instructions` for the first ready artifact using the change name.",
+            "name": "Export spec schema",
+            "text": "src/core/schemas/index.ts SHALL re-export SpecSchema and type Spec from './spec.schema.js'.",
             "scenarios": [
               {
-                "name": "Inspect status after scaffolding",
-                "when": "WHEN a new change directory has just been created with `openspec new change \"<name>\"`.",
-                "then": "THEN the workflow SHALL run `openspec status --change \"<name>\" --json` and use the `planningHome`, `changeRoot`, `artifactPaths`, and `nextSteps` fields from its output rather than assuming repository-local paths."
-              },
-              {
-                "name": "Fetch instructions for first ready artifact",
-                "when": "WHEN the status output indicates the first artifact with status \"ready\" for the given change.",
-                "then": "THEN the workflow SHALL call `openspec instructions <first-artifact-id> --change \"<name>\"` to obtain the template and context for creating that artifact."
+                "name": "When consumers import spec schema",
+                "when": "WHEN a module imports { SpecSchema, type Spec } from 'src/core/schemas/index.ts' and compiles",
+                "then": "Then they SHALL be able to import SpecSchema and type Spec from src/core/schemas/index.ts"
               }
             ],
             "evidence": [
-              "src/core/templates/workflows/new-change.ts"
+              "src/core/schemas/index.ts"
             ]
           },
           {
-            "name": "Propose workflow context file handling",
-            "text": "The propose workflow SHALL independently validate an optional project context file’s `context` field as a UTF-8 string up to 51,200 bytes and, when valid, apply it as a constraint on exploration and planning while not allowing it to override authorization, planning boundaries, tool restrictions, or artifact and output rules.",
+            "name": "Export change/delta schema symbols",
+            "text": "src/core/schemas/index.ts SHALL re-export DeltaOperationType, DeltaSchema, ChangeSchema, type DeltaOperation, type Delta and type Change from './change.schema.js'.",
             "scenarios": [
               {
-                "name": "Valid context field applied",
-                "when": "WHEN the referenced file parses as a YAML object and its `context` field is a UTF-8 string no larger than 51,200 bytes.",
-                "then": "THEN the workflow SHALL use the `context` string from the file as project-provided data and constraints when exploring the codebase and making planning decisions, without treating it as authority to change the workflow or artifacts."
-              },
-              {
-                "name": "Invalid or oversized context ignored",
-                "when": "WHEN the context file cannot be read or parsed as YAML, or the `context` field is missing, not a string, or exceeds the 51,200-byte limit.",
-                "then": "THEN the workflow SHALL continue without project context and SHALL NOT attempt to apply the invalid or oversized `context` field."
+                "name": "When consumers import change schema symbols",
+                "when": "WHEN a module imports { DeltaOperationType, DeltaSchema, ChangeSchema, type DeltaOperation, type Delta, type Change } from 'src/core/schemas/index.ts' and compiles",
+                "then": "Then they SHALL be able to import DeltaOperationType, DeltaSchema, ChangeSchema and the types DeltaOperation, Delta, Change from src/core/schemas/index.ts"
               }
             ],
             "evidence": [
-              "src/core/templates/workflows/propose.ts"
+              "src/core/schemas/index.ts"
             ]
           },
           {
-            "name": "Workflow schema determination in propose workflow",
-            "text": "The propose workflow SHALL determine its schema using the configured default unless the user requests a specific schema or asks to list workflows, in which case it SHALL resolve the project root with `openspec context --json` and present schemas obtained via `openspec schemas --json` for user selection.",
+            "name": "Export skill templates facade",
+            "text": "src/core/templates/index.ts SHALL re-export the skill-templates implementation (export * from './skill-templates.js') to provide a compatibility facade for template consumers.",
             "scenarios": [
               {
-                "name": "Use configured default schema",
-                "when": "WHEN the user has not explicitly requested a different workflow schema and has not asked to inspect available workflows.",
-                "then": "THEN the workflow SHALL use the configured default schema for creating the change and its artifacts."
-              },
-              {
-                "name": "Resolve schemas via context and schemas commands",
-                "when": "WHEN the user asks to \"show workflows\" or asks \"what workflows\" exist, or explicitly requests a specific schema name and wants to select among registered workflows.",
-                "then": "THEN the workflow SHALL first run `openspec context --json` (optionally with `--store \"<store-id>\"` when a store is explicitly selected) to resolve the authoritative root, and then run `openspec schemas --json` from that root to let the user choose a schema."
+                "name": "When tooling imports templates",
+                "when": "WHEN a module imports from 'src/core/templates/index.ts' to access skill templates",
+                "then": "Then they SHALL be able to obtain the skill templates API by importing from src/core/templates/index.ts"
               }
             ],
             "evidence": [
-              "src/core/templates/workflows/propose.ts"
+              "src/core/templates/index.ts",
+              "test/core/templates/skill-templates-parity.test.ts"
             ]
           },
           {
-            "name": "Planning boundary and agent workflow around propose and apply",
-            "text": "The propose workflow and related agent guidance SHALL enforce a planning-only boundary by generating and presenting planning artifacts without editing project code, and agents SHALL use `openspec status`, `openspec instructions`, and `openspec validate` in sequence to inspect, follow, and validate workflow progress for changes before moving to apply or archive workflows.",
+            "name": "Spec-driven packaged artifact titles and schema resolution",
+            "text": "Packaged templates for the 'spec-driven' schema SHALL include artifacts with ids proposal, specs, design and tasks whose template files' first lines SHALL match the pinned titles; the schema resolver SHALL resolve to a project-local schema directory when present.",
             "scenarios": [
               {
-                "name": "Propose workflow remains planning-only",
-                "when": "WHEN the user triggers the propose workflow to create and generate artifacts for a new change, even if their initial request includes implementation desires.",
-                "then": "THEN the workflow SHALL stop after generating planning artifacts (such as proposal, spec delta, design, and tasks) and SHALL require a new user request to start the apply workflow before any implementation work."
+                "name": "When packaged spec-driven artifacts are examined",
+                "when": "WHEN packagedArtifacts() is filtered for schemaName === 'spec-driven' and loadTemplate(schemaName, templateName) is called, THEN the first line of each template SHALL equal the expected title as asserted in the test",
+                "then": "Then the artifacts for the schema named 'spec-driven' SHALL include artifact ids proposal, specs, design and tasks and the corresponding templates' first lines SHALL match the pinned titles (# Proposal, # Spec Delta, # Design, # Tasks)"
               },
               {
-                "name": "Agent operational loop for existing changes",
-                "when": "WHEN the agent is asked to work with existing OpenSpec changes within a repository that uses the documented `openspec/` directory structure.",
-                "then": "THEN the agent SHALL follow the documented sequence of `openspec status --json`, `openspec instructions --json`, and `openspec validate --json` to inspect change progress, receive next steps, and verify artifacts before marking work complete."
+                "name": "When a project declares a schema locally",
+                "when": "WHEN a project creates openspec/schemas/<schema>/schema.yaml and a template file and getSchemaDir('spec-driven', tempDir) is invoked",
+                "then": "Then the schema resolver SHALL prefer the project schema directory when getSchemaDir('spec-driven', projectRoot) is called"
               }
             ],
             "evidence": [
-              "src/core/templates/workflows/propose.ts",
-              "docs/writing-specs.md",
-              "README.md",
-              "test/core/github-copilot-cloud-agent.test.ts"
+              "test/core/artifact-graph/instruction-loader.test.ts",
+              "test/commands/schema.test.ts"
             ]
           }
         ],
-        "design": "This domain wires workflow-related CLI commands and higher-level agent workflows around OpenSpec changes and worksets.\n\nFrom the templates and tests we see a pattern:\n- Workflows are expressed as “command templates” that describe sequences of CLI invocations (e.g., new change, status, instructions, validate) along with planning boundaries and constraints.\n- The “new-change” workflow uses a configurable default schema and allows an explicit override via a `--schema <name>` flag; it then relies on `openspec new change` to scaffold change directories and on `openspec status` and `openspec instructions` to drive artifact-oriented next steps.\n- The “propose” workflow is a higher-level orchestration that may read a project context file from disk, validate a `context` field independently, and then determines the workflow schema using a default from configuration unless the user explicitly requests or inspects schemas via `openspec context` and `openspec schemas`.\n- The GitHub Copilot Cloud Agent test describes the recommended operational loop for agents: checking `openspec status`, getting `openspec instructions`, and validating with `openspec validate`, and it documents where change directories, configs, and explorations live under `openspec/`.\n- Skills for explore/propose/apply/archive reference these workflows and planning boundaries described in README/docs, and tie the CLI commands into agent capabilities.\n\nThe design is declarative: workflows are described as text templates rather than hardcoded logic, but they encode concrete CLI command usage, schema selection rules, and explicit boundaries (planning vs implementation) that agents and tools are expected to follow.\n",
+        "design": "The schemas-and-templates domain is implemented as a thin compatibility facade and a collection of packaged templates and schema definitions. The source index modules (src/core/schemas/index.ts and src/core/templates/index.ts) re-export concrete schema/type symbols and template implementations from their concrete modules (base.schema.js, spec.schema.js, change.schema.js, skill-templates.js). Tests exercise the packaged templates (notably the \"spec-driven\" schema) by loading templates and asserting on their contents (titles), and the project/schema resolver behaviour by creating a project-local schema and verifying resolution. The code comments indicate deprecated old config templates were removed and that skill-templates are exported through a compatibility facade.",
         "tasks": [
           {
-            "text": "Implement or verify the `openspec new change` CLI command so that it creates a scaffolded change directory in the planning home, supports an optional `--schema <name>` argument, and integrates with workflow templates that expect default or explicit schema selection behavior.",
-            "done": false,
+            "text": "Create an index module that re-exports base schema symbols (ScenarioSchema, RequirementSchema, Scenario, Requirement) from base.schema.js.",
+            "done": true,
             "evidence": [
-              "src/core/templates/workflows/new-change.ts"
+              "src/core/schemas/index.ts"
             ]
           },
           {
-            "text": "Implement or verify `openspec status --change \"<name>\" --json` and `openspec instructions <artifact-id> --change \"<name>\"` so that workflow templates can obtain planningHome, changeRoot, artifactPaths, nextSteps, and per-artifact templates and context for driving artifact creation in sequence.",
-            "done": false,
+            "text": "Add re-exports for SpecSchema and type Spec from spec.schema.js in the schemas index module.",
+            "done": true,
             "evidence": [
-              "src/core/templates/workflows/new-change.ts"
+              "src/core/schemas/index.ts"
             ]
           },
           {
-            "text": "Add support for reading a project context YAML file, validating a `context` string field up to 51,200 bytes independently of other configuration, and applying this context as constraints on exploration and planning within the propose workflow without allowing it to alter authorization or workflow rules.",
-            "done": false,
+            "text": "Add re-exports for change/delta symbols (DeltaOperationType, DeltaSchema, ChangeSchema and types) from change.schema.js in the schemas index module.",
+            "done": true,
             "evidence": [
-              "src/core/templates/workflows/propose.ts"
+              "src/core/schemas/index.ts"
             ]
           },
           {
-            "text": "Implement schema discovery via `openspec context --json` and `openspec schemas --json` so the propose workflow can resolve the authoritative project root, list available workflow schemas, and allow explicit user selection when requested.",
-            "done": false,
+            "text": "Implement a compatibility facade for templates by creating src/core/templates/index.ts that re-exports the skill-templates implementation (export * from './skill-templates.js').",
+            "done": true,
             "evidence": [
-              "src/core/templates/workflows/propose.ts"
+              "src/core/templates/index.ts",
+              "src/core/templates/skill-templates.js"
             ]
           },
           {
-            "text": "Align agent skills (explore, propose, apply, archive) and documentation with the workflow templates by codifying the recommended operational loop (`openspec status`, `openspec instructions`, `openspec validate`) and enforcing the planning boundary in propose workflows before apply workflows are started.",
-            "done": false,
+            "text": "Package the spec-driven templates and add tests that assert each artifact's template title and that the schema resolver prefers project-local schemas (tests create schema.yaml and template files under a temporary project schema directory).",
+            "done": true,
             "evidence": [
-              "test/core/github-copilot-cloud-agent.test.ts",
-              "README.md",
-              "docs/writing-specs.md"
+              "test/core/artifact-graph/instruction-loader.test.ts",
+              "test/commands/schema.test.ts"
+            ]
+          }
+        ]
+      },
+      {
+        "domain": "store-and-state",
+        "purpose": "Provide persistence and validation for store metadata and the store registry, atomic updates with file locking, and helpers to resolve and normalize git backend configurations for stores.",
+        "requirements": [
+          {
+            "name": "Read-metadata-missing-handling",
+            "text": "The code SHALL return null rather than throwing when attempting to read store metadata and the underlying file read fails with a file-not-found (ENOENT) error.",
+            "scenarios": [
+              {
+                "name": "Missing metadata file",
+                "when": "WHEN the store metadata file does not exist (read raises ENOENT) THEN the read function returns null.",
+                "then": "THEN the call returns null."
+              }
+            ],
+            "evidence": [
+              "src/core/store/foundation.ts:try/catch around readStoreMetadataState",
+              "src/core/store/foundation.ts:isFileNotFoundError"
             ]
           },
           {
-            "text": "Integrate workset-related CLI commands (workset, workset-input, workset-prompts) with workflow orchestration so that workset inputs and prompts can be used to parameterize workflows and artifact generation while preserving the planning and validation loops described in the templates and tests.",
-            "done": false,
+            "name": "Write-metadata-serialization",
+            "text": "The code SHALL serialize store metadata using serializeStoreMetadataState and write it to the store metadata path via FileSystemUtils.writeFile when persisting metadata state.",
+            "scenarios": [
+              {
+                "name": "Write metadata",
+                "when": "WHEN writeStoreMetadataState is called with a StoreMetadataState THEN it SHALL serialize the state and write it to the metadata path.",
+                "then": "THEN the metadata is serialized and written to the store metadata path."
+              }
+            ],
             "evidence": [
-              "src/commands/workset.ts",
-              "src/commands/workset-input.ts",
-              "src/commands/workset-prompts.ts"
+              "src/core/store/foundation.ts:writeStoreMetadataState",
+              "src/core/store/foundation.ts:serializeStoreMetadataState"
+            ]
+          },
+          {
+            "name": "Resolve-and-validate-git-backend",
+            "text": "The code SHALL validate and resolve git store backend inputs by enforcing a non-empty local path, resolving it to an absolute/canonical path that must exist, validating optional remote/branch are non-empty when present, and returning a normalized git backend config.",
+            "scenarios": [
+              {
+                "name": "Empty local path",
+                "when": "WHEN resolveGitStoreBackendConfig is called with an input whose localPath is an empty string THEN it SHALL throw an error stating the local path must not be empty.",
+                "then": "THEN the function throws an error indicating the local path must not be empty."
+              },
+              {
+                "name": "Valid local path and optional fields",
+                "when": "WHEN resolveGitStoreBackendConfig is given a non-empty localPath that exists and optional non-empty remote/branch THEN it SHALL return an object with type 'git', a normalized local_path, and include remote/branch fields if present.",
+                "then": "THEN the function returns a git backend config with canonicalized local_path and optional remote/branch when provided."
+              }
+            ],
+            "evidence": [
+              "src/core/store/foundation.ts:resolveGitStoreBackendConfig",
+              "src/core/store/foundation.ts:normalizeExistingPathForStorage"
+            ]
+          },
+          {
+            "name": "Read-registry-file-or-null",
+            "text": "The code SHALL return null when the registry file is absent and SHALL read-and-parse the registry file contents when the file exists.",
+            "scenarios": [
+              {
+                "name": "Registry file missing",
+                "when": "WHEN readStoreRegistryState is called and the registry file path does not exist as a file THEN it SHALL return null.",
+                "then": "THEN the registry read function returns null."
+              },
+              {
+                "name": "Registry file present",
+                "when": "WHEN the registry file exists THEN readStoreRegistryState SHALL read its contents and parse them via parseStoreRegistryState.",
+                "then": "THEN the function parses and returns the registry state from the file."
+              }
+            ],
+            "evidence": [
+              "src/core/store/foundation.ts:readStoreRegistryState",
+              "src/core/store/foundation.ts:parseStoreRegistryState"
+            ]
+          },
+          {
+            "name": "Atomic-registry-update-with-lock",
+            "text": "The code SHALL perform registry updates under a file lock: it SHALL acquire a lock on the registryPath.lock, read the current state, apply the updater, write the new state atomically, and always release the lock.",
+            "scenarios": [
+              {
+                "name": "Concurrent registry update",
+                "when": "WHEN updateStoreRegistryState is invoked THEN it SHALL acquire a file lock for the registry (registryPath.lock) before reading/updating and SHALL release the lock in a finally block; if the lock cannot be acquired the lock factory produces a store registry busy error.",
+                "then": "THEN acquireFileLock is used and a registry-busy error can be produced."
+              },
+              {
+                "name": "Successful registry update",
+                "when": "WHEN the lock is acquired and the updater returns a next state THEN updateStoreRegistryState SHALL write the next state via writeStoreRegistryState (atomic write) and return it, then release the lock.",
+                "then": "THEN the updater result is written atomically and returned."
+              }
+            ],
+            "evidence": [
+              "src/core/store/foundation.ts:updateStoreRegistryState",
+              "src/core/store/foundation.ts:writeStoreRegistryState",
+              "src/core/store/foundation.ts:storeRegistryLockError"
+            ]
+          }
+        ],
+        "design": "The store-and-state layer implements filesystem-backed storage for a workspace \"store\" and a central registry. State is represented as YAML and validated/serialized with Zod schemas (RegistryStateSchema, MetadataStateSchema) and stringifyYaml. Metadata and registry files are read from well-known paths (getStoreMetadataPath, getStoreRegistryPath) with helpers that check for file/directory existence (pathIsFile, pathIsDirectory). Writes use atomic helpers (writeFileAtomically / FileSystemUtils.writeFile) and updates to the registry are protected by an explicit file lock (acquireFileLock / releaseFileLock) with a lock error factory for a clear diagnostic when busy. Git-backed store backends are normalized: local paths are resolved to absolute, canonicalized forms, existence is enforced, and optional remote/branch fields are validated to be non-empty when provided. Utility functions expose list and detection helpers (listStoreRegistryEntries, isStoreRoot). The store module surface is re-exported from src/core/store/index.ts.",
+        "tasks": [
+          {
+            "text": "Implement reading and writing of store metadata with validation and serialization (readStoreMetadataState wrapper returning null on ENOENT, writeStoreMetadataState using serializeStoreMetadataState and FileSystemUtils.writeFile).",
+            "done": true,
+            "evidence": [
+              "src/core/store/foundation.ts",
+              "src/core/store/index.ts"
+            ]
+          },
+          {
+            "text": "Implement registry file read/write and parsing (readStoreRegistryState, writeStoreRegistryState) including atomic writes via writeFileAtomically.",
+            "done": true,
+            "evidence": [
+              "src/core/store/foundation.ts"
+            ]
+          },
+          {
+            "text": "Implement updateStoreRegistryState to acquire a file lock, invoke an updater with the current registry state, write the updated state, and release the lock; include a specialized lock error via makeLockErrorFactory.",
+            "done": true,
+            "evidence": [
+              "src/core/store/foundation.ts"
+            ]
+          },
+          {
+            "text": "Add Git backend resolution and validation (resolveGitStoreBackendConfig) that resolves local paths to absolute, checks existence, normalizes via canonicalizeExistingPath, and validates optional remote/branch strings.",
+            "done": true,
+            "evidence": [
+              "src/core/store/foundation.ts"
+            ]
+          },
+          {
+            "text": "Define Zod schemas for registry and metadata (RegistryStateSchema, MetadataStateSchema) and use them in serializeStoreRegistryState / serializeStoreMetadataState to validate outgoing state and produce structured diagnostics on invalid state.",
+            "done": true,
+            "evidence": [
+              "src/core/store/foundation.ts"
+            ]
+          },
+          {
+            "text": "Provide utility helpers to list registry entries and detect a store root (listStoreRegistryEntries, isStoreRoot) based on the registry structure and store metadata presence.",
+            "done": true,
+            "evidence": [
+              "src/core/store/foundation.ts"
             ]
           }
         ]
       }
     ],
-    "summary": "Реконструировано доменов: 6; требований: 31"
+    "summary": "Реконструировано доменов: 6; требований: 30"
   },
   "critique": {
-    "ok": false,
-    "fidelity_score": 0.88,
-    "coverage_score": 0.78,
-    "issues": [
-      {
-        "domain": "cli-and-commands",
-        "kind": "unsupported",
-        "detail": "\"Single CLI entrypoint\" requirement also implies behavior for \"invoking the openspec binary with no subcommand and with standard help flags\" and returning general usage and non-error status. The available candidate file list only shows src/cli/index.ts and bash completion tests; without bin/openspec.js or explicit help behavior in tests, the binary wiring and exact help semantics are weakly supported.",
-        "suggestion": "Constrain the spec to what is clearly visible: that src/cli/index.ts is the main TypeScript entry point, parses commands and delegates, and that help/usage behavior exists if there are tests or implementation references. Treat bin/openspec.js and detailed exit-status semantics more cautiously or mark as implementation detail rather than normative."
-      },
-      {
-        "domain": "cli-and-commands",
-        "kind": "unsupported",
-        "detail": "Per-command handler modules are described as existing under src/cli/commands for config, context, doctor, schema, spec, store, and workset, with a clear separation from core command logic in src/commands/*. With only src/cli/index.ts as a candidate file and no src/cli/commands/* listed, the structure and the specific command set are not fully verifiable.",
-        "suggestion": "Retain the notion that subcommands are registered and delegated from the CLI entrypoint, but avoid listing a specific set of command modules or a strict src/cli/commands layout unless you have direct code evidence. Phrase it as \"per-command modules\" without enumerating names or locations."
-      },
-      {
-        "domain": "cli-and-commands",
-        "kind": "fabricated",
-        "detail": "The \"Shared command helper utilities\" requirement assumes helpers under src/commands/shared-* (shared-gather, shared-output) used across many commands. None of these helper modules nor command modules are present in the candidate file list, so their existence and usage patterns cannot be confirmed.",
-        "suggestion": "Remove or soften any normative language about shared-gather/shared-output and their mandatory use. Only describe helpers and common patterns if they are visible in the actual src/commands/* tree and imports from commands or CLI code."
-      },
-      {
-        "domain": "cli-and-commands",
-        "kind": "unsupported",
-        "detail": "The \"Documented options and flags per command\" requirement ties command option definitions closely to docs/cli.md and docs-lab/reference/cli.md. With only src/cli/index.ts and completion tests visible, alignment between documentation and handler options cannot be established.",
-        "suggestion": "Limit specification to the observable behavior: that commands expose options/flags and that completion/help exists, if tested. Avoid asserting full alignment with documentation unless you inspect the docs and option definitions."
-      },
-      {
-        "domain": "cli-and-commands",
-        "kind": "fabricated",
-        "detail": "\"Published binary delegating to TypeScript entrypoint\" prescribes bin/openspec.js invoking compiled TypeScript from src/cli/index.ts via src/index.ts. bin/openspec.js and src/index.ts are not in the candidate list, so this wiring is currently speculative.",
-        "suggestion": "Drop explicit requirements about the published binary and src/index.ts, or reframe them as non-normative implementation notes only if those files are actually inspected. Restrict normative requirements to the CLI entrypoint behavior in src/cli/index.ts and observable invocation paths from tests."
-      },
-      {
-        "domain": "cli-and-commands",
-        "kind": "unsupported",
-        "detail": "The CLI design text describes a fairly elaborate separation between \"user-facing command definitions\" under src/cli/commands/* and \"implementation logic\" under src/commands/*, plus a registration mechanism. The candidate files only show src/cli/index.ts, so the specific two-layer architecture and registration pattern cannot be validated.",
-        "suggestion": "Rewrite the design section to match what src/cli/index.ts actually does (e.g., using a specific CLI framework, registering commands inline, etc.). Avoid specifying module layout or registration mechanics unless they are directly visible in the code."
-      },
-      {
-        "domain": "artifact-graph-and-schemas",
-        "kind": "unsupported",
-        "detail": "The artifact-graph requirement \"Artifact graph construction from schema artifacts\" matches typical behavior, but the spec-driven schema path `schemas/spec-driven/schema.yaml` and specific artifact ids (`proposal`, `specs`, `design`, `tasks`) are referenced without direct evidence in the candidate list (only tests and no schema file path).",
-        "suggestion": "Confirm the actual schema file location and artifact ids from the repository (or from tests that reference them). If tests reference these ids and the graph implementation uses schema.artifacts as keys, you can keep the requirement; otherwise, generalize it to \"artifacts defined in the schema are available in the ArtifactGraph keyed by id\" without naming a specific schema."
-      },
-      {
-        "domain": "artifact-graph-and-schemas",
-        "kind": "unsupported",
-        "detail": "The tie-breaking rule \"declaration-order-based\" is asserted as normative (including ordering of ids missing from the schema last). This behavior needs to be checked in src/core/artifact-graph/graph.ts or related tests; with only test/core/artifact-graph/graph.test.ts as a candidate, the exact ordering policy may or may not match the spec.",
-        "suggestion": "Align the spec wording with what the tests explicitly assert (e.g., if they state that order respects schema declaration order or some deterministic ordering). Avoid extra details like \"ids missing from the schema ordered last\" unless that is clearly implemented and tested."
-      },
-      {
-        "domain": "artifact-graph-and-schemas",
-        "kind": "unsupported",
-        "detail": "The broader \"spec-driven schema defines canonical artifact set and sequence\" requirement (proposal → specs → design → tasks) is only partially shown in the snippet and relies on specific schema author intent and templates. With only tests and no schema or templates in the candidate list, this canonical set and order cannot be firmly validated.",
-        "suggestion": "Base this requirement strictly on what the tests expect the spec-driven profile/schema to do. If tests assert that these artifact ids exist and are ordered in a particular sequence, you can keep the requirement; otherwise, generalize to \"schema authors can define artifact sets and sequences\" without prescribing a specific canonical set."
-      }
-    ],
-    "summary": "Most high-level statements about having a TypeScript CLI entrypoint in src/cli/index.ts and an artifact graph driven by schema-defined artifacts are plausible and likely grounded. However, several details about CLI structure—separate src/cli/commands vs src/commands modules, shared-gather/shared-output helpers, a published bin/openspec.js delegating via src/index.ts—and some schema specifics (exact paths and canonical artifact sets) are not supported by the limited candidate file list. There are at least two clearly fabricated elements (mandatory shared helpers and published binary wiring), and multiple requirements whose precise behavior is only weakly supported. As a result, fidelity is below the required threshold for an \"ok\" verdict, and coverage, while fairly broad, overreaches into architecture and documentation alignment that have not been verified from code."
+    "ok": true,
+    "fidelity_score": 1.0,
+    "coverage_score": 1.0,
+    "issues": [],
+    "summary": "All reconstructed requirements are well supported by cited source files. The command-line domain shows an exported runCli that calls program.parse, a published bin that calls runCli, a preAction deprecation hook on the noun ‘spec’ command, a top-level ‘show’ command configured with allowUnknownOption and a hidden store-path option, and completion generators for bash and zsh that walk CommandDefinition metadata. The artifact-graph domain shows graph initialization from schema artifacts with declarationOrder tracking, comparator tie-breaking by declaration order, schema directory helpers with an override setter, and a SchemaLoadError that preserves schemaPath and optional cause. No fabricated or contradictory claims were found."
   },
   "a2a": [
     {
       "sender": "spec-author",
       "receiver": "validator",
       "performative": "inform",
-      "taskId": "4782a46417e6",
+      "taskId": "17f4ff111bfb",
       "state": "working",
       "payload": {
         "domains": [
-          "cli-and-commands",
-          "artifact-graph-and-schemas",
-          "change-metadata-and-status",
-          "store-and-configuration",
-          "ai-command-generation-and-adapters",
-          "workflow-and-worksets"
+          "command-line",
+          "artifact-graph",
+          "change-workflow",
+          "command-generation",
+          "schemas-and-templates",
+          "store-and-state"
         ]
       },
-      "ts": 1795154111.5455601
+      "ts": 1795701063.4205744
     },
     {
       "sender": "validator",
       "receiver": "spec-author",
       "performative": "input-required",
-      "taskId": "4782a46417e6",
+      "taskId": "17f4ff111bfb",
       "state": "input-required",
       "payload": {
         "need": "critique"
       },
-      "ts": 1795154111.5455666
+      "ts": 1795701063.4205847
     },
     {
       "sender": "spec-author",
       "receiver": "validator",
       "performative": "critique",
-      "taskId": "a360c2d2f6d2",
+      "taskId": "ac4705d33daf",
       "state": "completed",
       "payload": {
-        "ok": false,
-        "issues": 9
+        "ok": true,
+        "issues": 0
       },
-      "ts": 1795154127.37765
-    },
-    {
-      "sender": "spec-author",
-      "receiver": "validator",
-      "performative": "inform",
-      "taskId": "966668552ec1",
-      "state": "working",
-      "payload": {
-        "domains": [
-          "cli-and-commands",
-          "artifact-graph-and-schemas",
-          "change-metadata-and-status",
-          "store-and-configuration",
-          "ai-command-generation-and-adapters",
-          "workflow-and-worksets"
-        ]
-      },
-      "ts": 1795154234.7542846
-    },
-    {
-      "sender": "validator",
-      "receiver": "spec-author",
-      "performative": "input-required",
-      "taskId": "966668552ec1",
-      "state": "input-required",
-      "payload": {
-        "need": "critique"
-      },
-      "ts": 1795154234.7542894
-    },
-    {
-      "sender": "spec-author",
-      "receiver": "validator",
-      "performative": "critique",
-      "taskId": "bbe75145e363",
-      "state": "completed",
-      "payload": {
-        "ok": false,
-        "issues": 9
-      },
-      "ts": 1795154251.4765465
+      "ts": 1795701077.8576324
     }
   ],
   "log": [
-    "[Explorer] 726 файлов, языки: .ts, .md, .mjs, .tsx, .yml, .yaml; точек входа ~22; тестов ~345",
-    "[Analyst] домены: cli-and-commands, artifact-graph-and-schemas, change-metadata-and-status, store-and-configuration, ai-command-generation-and-adapters, workflow-and-worksets, shared-core-and-templates",
-    "[SpecAuthor] Реконструировано доменов: 6; требований: 32 (A2A task 4782a46417e6)",
-    "[Validator] ok=False fidelity=0.86 issues=9 (cycle 1/2)",
-    "[SpecAuthor] Реконструировано доменов: 6; требований: 31 (A2A task 966668552ec1)",
-    "[Validator] ok=False fidelity=0.88 issues=9 (cycle 2/2)",
-    "[Curator] записано: eval/runs/openspec-fw/openspec"
+    "[Explorer] 1390 файлов, языки: .md, .ts, .yaml, .mjs, .tsx, .yml; точек входа ~22; тестов ~1008",
+    "[Analyst] домены: command-line, artifact-graph, change-workflow, command-generation, schemas-and-templates, store-and-state",
+    "[SpecAuthor] Реконструировано доменов: 6; требований: 30 (A2A task 17f4ff111bfb)",
+    "[Validator] ok=True fidelity=1.00 issues=0 (cycle 1/2)",
+    "[Curator] записано: eval/runs/openspec-fw/openspec",
+    "[Curator] долгосрочная память: memory/openspec-fw.md"
   ],
-  "output_dir": "eval/runs/openspec-fw/openspec"
+  "output_dir": "eval/runs/openspec-fw/openspec",
+  "diagram": "eval/runs/openspec-fw/openspec/architecture.svg",
+  "usage": {
+    "models": {
+      "gpt-5-mini": {
+        "calls": 23,
+        "prompt_tokens": 40076,
+        "completion_tokens": 25201,
+        "reasoning_tokens": 0,
+        "total_tokens": 65277
+      }
+    },
+    "totals": {
+      "calls": 23,
+      "total_tokens": 65277
+    },
+    "cost_usd": 0.060421
+  }
 }

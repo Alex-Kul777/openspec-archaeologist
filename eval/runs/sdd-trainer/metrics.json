@@ -1,69 +1,55 @@
 {
-  "match": {
-    "precision": 0.345,
-    "recall": 0.435,
-    "f1": 0.385,
-    "matched": 10,
-    "gt_total": 23,
-    "gen_total": 29,
-    "pairs": [
-      [
-        16,
-        14,
-        0.8594909380591805
-      ],
-      [
-        19,
-        8,
-        0.6984468753111693
-      ],
-      [
-        3,
-        1,
-        0.6814636672990129
-      ],
-      [
-        24,
-        6,
-        0.6657871171986295
-      ],
-      [
-        1,
-        5,
-        0.6412910794842759
-      ],
-      [
-        27,
-        12,
-        0.6334003124467262
-      ],
-      [
-        5,
-        0,
-        0.5645981848275559
-      ],
-      [
-        12,
-        4,
-        0.5273718622860402
-      ],
-      [
-        7,
-        3,
-        0.5179082462261616
-      ],
-      [
-        11,
-        15,
-        0.5170747587949789
-      ]
-    ]
+  "repo": "sdd-trainer",
+  "role": "ground truth #1 (Python)",
+  "model": "gpt-5-mini",
+  "date": "2026-11-26",
+  "generated": {
+    "domains": 3,
+    "requirements": 28,
+    "elapsed_sec": 518.6
+  },
+  "validator": {
+    "ok": false,
+    "fidelity": 0.27,
+    "coverage": 0.35,
+    "issues": 6
   },
   "structural": {
-    "requirements": 29,
-    "with_shall": 29,
+    "requirements": 28,
+    "with_shall": 28,
     "shall_ratio": 1.0
   },
-  "usage": null,
-  "diagram": ""
+  "match@0.5": {
+    "precision": 0.286,
+    "recall": 0.348,
+    "f1": 0.314,
+    "matched": 8,
+    "gt_total": 23,
+    "gen_total": 28
+  },
+  "match@0.6": {
+    "precision": 0.179,
+    "recall": 0.217,
+    "f1": 0.196,
+    "matched": 5,
+    "gt_total": 23,
+    "gen_total": 28
+  },
+  "usage": {
+    "models": {
+      "gpt-5-mini": {
+        "calls": 48,
+        "prompt_tokens": 116128,
+        "completion_tokens": 60551,
+        "reasoning_tokens": 0,
+        "total_tokens": 176679
+      }
+    },
+    "totals": {
+      "calls": 48,
+      "total_tokens": 176679
+    },
+    "cost_usd": 0.150134
+  },
+  "note": "gpt-5-mini: fidelity 0.27/coverage 0.35 ok=False (6 issues) — слабее, чем gpt-5.1 (было 0.55→0.78). Для финального качества crew нужен MODEL_STRONG=gpt-5.1."
 }

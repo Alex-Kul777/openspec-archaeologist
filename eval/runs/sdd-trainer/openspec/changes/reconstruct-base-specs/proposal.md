@@ -6,8 +6,8 @@ This repository predates Spec-Driven Development and has no `openspec/`. Reconst
 
 ## What Changes
 
-Establish base specifications for domains: training-engine, console-trainer, http-service, mcp-integration, config-and-runtime, test-harness.
+Establish base specifications for domains: http-trainer, mcp-trainer, llm-and-prompting, lessons-and-quiz, memory-and-student-history, console-trainer.
 
 ## Impact
 
-Реконструировано доменов: 6; требований: 29
+Реконструировано доменов: 6; требований: 28

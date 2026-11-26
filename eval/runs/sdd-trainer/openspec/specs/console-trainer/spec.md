@@ -1,73 +1,63 @@
 # console-trainer Specification
 
 ## Purpose
-Provide a command-line interface for the SDD/OpenSpec trainer that lets a user run interactive training-related flows (including a calibration assessment demo and a session mode), select a student identity, optionally point to a repository for analysis, and view structured assessment results in the terminal.
-Offer a thin console “transport” that connects user input and output with the underlying training engine and graph-based session logic, while keeping business logic outside the console layer.
-Document the intended interactive lesson/quiz/socratic loop and persistence behavior for the console trainer phase 1, even where the detailed implementation is handled in other components.
+Обеспечить консольный интерфейс (T1/T2/T3) для SDD Trainer: интерактивный REPL, демонстрационная оценка и сеанс на графе, с простым управлением ввода/вывода и выводом структурированных результатов.
 
 ## Requirements
 
-### Requirement: CLI SHALL expose assess and session modes
-The console entrypoint SHALL define command-line flags `--assess` and `--session` via `argparse` to switch between a calibration assessment demo mode and a full trainer session mode.
+### Requirement: CLI modes
+The console CLI SHALL expose three modes (REPL default, --assess, --session) via argparse as implemented in the module entry point.
 
-#### Scenario: Running calibration assessment demo
-- **WHEN** the user invokes `sdd_trainer` (or `python -m sdd_trainer`) with the `--assess` flag.
-- **THEN** the CLI SHALL recognize the `--assess` flag and execute the code path that produces a structured `Assessment` result for printing.
+#### Scenario: Default REPL
+- **WHEN** программа запускается без флагов
+- **THEN** интерактивный цикл ввода/ответа запускается и принимает команды от пользователя.
 
-#### Scenario: Running trainer session mode
-- **WHEN** the user invokes `sdd_trainer` (or `python -m sdd_trainer`) with the `--session` flag.
-- **THEN** the CLI SHALL recognize the `--session` flag and execute the code path that runs a trainer session on the graph as described in the docstring (assessment, routing, lesson, quiz, and persistence).
-
-_Evidence: src/sdd_trainer/__main__.py_
-
-### Requirement: CLI SHALL support selecting a student identity
-The console application SHALL provide a `--student` command-line option with a default value so that the active student identity can be specified or overridden for a session.
-
-#### Scenario: Using default student
-- **WHEN** the user runs the trainer with `--session` but does not pass the `--student` argument.
-- **THEN** the console SHALL use the configured `DEFAULT_STUDENT` name for any logic that depends on the student identity, such as deriving a thread id or checkpoint key as implied by the help text.
-
-#### Scenario: Overriding student name
-- **WHEN** the user runs the trainer with `--session` and passes an explicit `--student` value.
-- **THEN** the console SHALL use the user-supplied value as the student name for downstream session logic, including any mapping to `thread_id` or checkpointing mechanisms implemented in the training engine.
+#### Scenario: Assessment mode
+- **WHEN** программа запускается с флагом --assess
+- **THEN** запускается демонстрационный поток оценки и печатается структурированный результат Assessment.
 
 _Evidence: src/sdd_trainer/__main__.py_
 
-### Requirement: CLI SHALL support optional repository path for assessment
-The console application SHALL define a `--repo-path` command-line option that, when provided, is forwarded to the training engine for passive repository-based assessment in addition to self-report.
+### Requirement: Student / repo flags
+The console CLI SHALL accept a --student argument (defaulting to DEFAULT_STUDENT) and a --repo-path argument as declared in the entry-point parser.
 
-#### Scenario: Self-report only assessment
-- **WHEN** the user runs the assessment or session modes without providing `--repo-path`.
-- **THEN** the trainer SHALL perform assessment based solely on self-reporting mechanisms, without attempting repository analysis, as implied by the absence of a repo path in the CLI arguments.
+#### Scenario: Default student used
+- **WHEN** --session is invoked without a --student argument
+- **THEN** the CLI uses the configured default for the --student option when no explicit value is provided.
 
-#### Scenario: Assessment with repository analysis
-- **WHEN** the user runs the assessment or session modes with a `--repo-path` argument pointing to a repository.
-- **THEN** the trainer SHALL pass the provided repository path into the underlying analysis flow (e.g., `analyze_student_repo` scanning `openspec/` as described in the help text) to augment assessment with repository-based signals.
-
-_Evidence: src/sdd_trainer/__main__.py_
-
-### Requirement: CLI SHALL print structured assessment output
-When displaying an `Assessment` result, the console trainer SHALL print both a labeled human-readable summary of key fields and a structured JSON representation generated via `model_dump_json`.
-
-#### Scenario: Human-readable assessment
-- **WHEN** an `Assessment` object has been produced by the training engine and is ready to be displayed to the user.
-- **THEN** the console SHALL print the justification, confidence, and domain fields in a human-readable format using separate lines with labels and the corresponding field values.
-
-#### Scenario: JSON assessment output
-- **WHEN** the same `Assessment` object is being displayed and the console has already printed the human-readable summary.
-- **THEN** the console SHALL print a JSON serialization of the `Assessment` object using `model_dump_json(indent=2, ensure_ascii=False)` or an equivalent call, so that the structured result is visible in the terminal.
+#### Scenario: Repo-path omitted
+- **WHEN** --repo-path is not supplied
+- **THEN** evaluation proceeds without passive repository analysis (no repo path provided to the CLI).
 
 _Evidence: src/sdd_trainer/__main__.py_
 
-### Requirement: Console layer SHALL remain thin glue without embedded business logic
-The console trainer SHALL act as a thin transport layer that wires argument parsing, configuration, and I/O to external training engine and graph components, while avoiding placement of core training business logic inside the console package.
+### Requirement: REPL message flow and error handling
+The REPL SHALL read user input, call LLMManager.chat for each turn, print the model reply, and SHALL catch OpenAIError to print a user-facing diagnostic without crashing the loop.
 
-#### Scenario: Delegating trainer flow to graph/session logic
-- **WHEN** a session is started via the `--session` mode and the trainer enters the lesson/quiz/socratic loop.
-- **THEN** the console SHALL rely on external components (such as a LangGraph graph, training-state mechanisms, and checkpointers referenced in docstrings) to drive decisions about lessons, quizzes, and socratic questions, rather than implementing that decision logic directly in the console code.
+#### Scenario: Normal chat turn
+- **WHEN** the user types a non-empty line that is not an exit command
+- **THEN** the user input is forwarded to LLMManager.chat and the returned reply is printed to stdout.
 
-#### Scenario: Delegating model invocation and configuration
-- **WHEN** the console needs to send user input to the LLM or retrieve an assessment or lesson content.
-- **THEN** the console SHALL use configuration objects (e.g., `GigaChatConf`) and training engine modules to perform network calls or LLM interactions, avoiding direct OpenAI/cloud API calls embedded in CLI parsing or printing routines.
+#### Scenario: LLM service unavailable
+- **WHEN** LLMManager.chat raises openai.OpenAIError
+- **THEN** OpenAIError is caught and a diagnostic message instructing to check the .env key is printed and the REPL continues.
 
-_Evidence: src/sdd_trainer/console/__init__.py, src/sdd_trainer/__main__.py_
+_Evidence: src/sdd_trainer/__main__.py_
+
+### Requirement: Exit behaviour
+The console SHALL terminate the interactive session on EOF/KeyboardInterrupt or on configured exit commands and SHALL print a farewell message ("До встречи!").
+
+#### Scenario: Interactive exit commands
+- **WHEN** the user inputs one of the configured exit commands (e.g. q/quit/exit) or triggers EOF/KeyboardInterrupt
+- **THEN** the program prints a farewell message and terminates cleanly.
+
+_Evidence: src/sdd_trainer/__main__.py_
+
+### Requirement: Assessment output formatting
+When running assessment/demo mode the console SHALL print the Assessment fields and SHALL output the structured JSON via assessment.model_dump_json(...).
+
+#### Scenario: Structured assessment printed
+- **WHEN** an Assessment result is produced in --assess mode
+- **THEN** the program prints the Assessment fields (justification/confidence/domain) and then the serialized JSON from model_dump_json.
+
+_Evidence: src/sdd_trainer/__main__.py, src/sdd_trainer/console/__init__.py_

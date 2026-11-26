@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="828" height="342" viewBox="0 0 828 342" font-family="sans-serif">
+<rect width="828" height="342" fill="#ffffff"/>
+<text x="24" y="24" font-size="16" font-weight="bold">Architecture: 7 domain(s)</text>
+<rect x="24" y="54" width="220" height="64" rx="8" fill="#eef3ff" stroke="#3b5bdb" stroke-width="2"/>
+<text x="36" y="91" font-size="13" fill="#1b2559">http-trainer</text>
+<rect x="304" y="54" width="220" height="64" rx="8" fill="#eef3ff" stroke="#3b5bdb" stroke-width="2"/>
+<text x="316" y="91" font-size="13" fill="#1b2559">mcp-trainer</text>
+<rect x="584" y="54" width="220" height="64" rx="8" fill="#eef3ff" stroke="#3b5bdb" stroke-width="2"/>
+<text x="596" y="91" font-size="13" fill="#1b2559">llm-and-prompting</text>
+<rect x="24" y="154" width="220" height="64" rx="8" fill="#eef3ff" stroke="#3b5bdb" stroke-width="2"/>
+<text x="36" y="191" font-size="13" fill="#1b2559">lessons-and-quiz</text>
+<rect x="304" y="154" width="220" height="64" rx="8" fill="#eef3ff" stroke="#3b5bdb" stroke-width="2"/>
+<text x="316" y="191" font-size="13" fill="#1b2559">memory-and-student-history</text>
+<rect x="584" y="154" width="220" height="64" rx="8" fill="#eef3ff" stroke="#3b5bdb" stroke-width="2"/>
+<text x="596" y="191" font-size="13" fill="#1b2559">console-trainer</text>
+<rect x="24" y="254" width="220" height="64" rx="8" fill="#eef3ff" stroke="#3b5bdb" stroke-width="2"/>
+<text x="36" y="291" font-size="13" fill="#1b2559">graph-and-tools</text>
+</svg>

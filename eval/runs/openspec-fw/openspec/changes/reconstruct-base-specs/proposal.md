@@ -6,8 +6,8 @@ This repository predates Spec-Driven Development and has no `openspec/`. Reconst
 
 ## What Changes
 
-Establish base specifications for domains: cli-and-commands, artifact-graph-and-schemas, change-metadata-and-status, store-and-configuration, ai-command-generation-and-adapters, workflow-and-worksets.
+Establish base specifications for domains: command-line, artifact-graph, change-workflow, command-generation, schemas-and-templates, store-and-state.
 
 ## Impact
 
-Реконструировано доменов: 6; требований: 31
+Реконструировано доменов: 6; требований: 30
