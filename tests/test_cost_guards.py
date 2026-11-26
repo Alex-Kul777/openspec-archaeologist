@@ -37,6 +37,15 @@ def test_client_carries_caps(monkeypatch):
     assert c.max_retries == s.max_retries
 
 
+def test_reasoning_effort_off_by_default(monkeypatch):
+    """Gateway rejects reasoning_effort for some models (400) — must be opt-in."""
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    monkeypatch.delenv("LLM_REASONING_EFFORT", raising=False)
+    s = Settings.from_env()
+    assert s.reasoning_effort is None
+    assert llm.strong().reasoning_effort is None
+
+
 def test_reasoning_effort_only_for_reasoning_models(monkeypatch):
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
     monkeypatch.setenv("LLM_REASONING_EFFORT", "low")

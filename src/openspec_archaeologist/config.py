@@ -41,7 +41,7 @@ class Settings:
     max_tokens: int = 2048
     request_timeout: float = 120.0
     max_retries: int = 1
-    reasoning_effort: str | None = "low"
+    reasoning_effort: str | None = None   # off by default (gateway rejects it for some models)
     budget_usd: float | None = None
 
     @classmethod
@@ -81,6 +81,6 @@ class Settings:
             max_tokens=int(os.environ.get("LLM_MAX_TOKENS", "2048")),
             request_timeout=float(os.environ.get("LLM_TIMEOUT_S", "120")),
             max_retries=int(os.environ.get("LLM_MAX_RETRIES", "1")),
-            reasoning_effort=(os.environ.get("LLM_REASONING_EFFORT", "low").strip() or None),
+            reasoning_effort=(os.environ.get("LLM_REASONING_EFFORT", "").strip() or None),
             budget_usd=(float(os.environ["LLM_BUDGET_USD"]) if os.environ.get("LLM_BUDGET_USD") else None),
         )
