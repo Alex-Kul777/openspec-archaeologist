@@ -42,6 +42,13 @@
 2. Сдать пакет на ревью (ждёт пакетный апрув Алекса).
 3. Косметика: разнести композитные символы `A/B` в reuse-матрице; свернуть 64 символа → 14 требований.
 
+## 🗂️ GitLab (сдача)
+- **Новый проект (готов к сдаче):** `akulikov/openspec-archaeologist` (id 1415, private) —
+  https://git.standard-data.ru/akulikov/openspec-archaeologist · `main` = `1fb69a9`.
+  Создан через API в **личном** namespace (в группе курса создавать нельзя — нет Maintainer).
+  Remote: `gitlab-oa`. Креды — в gitignored `.env` (`GITLAB_USER`/`GITLAB_PASSWORD`) и PAT (env `GITLAB`).
+- **Старый репо** `razrabotka_ii_agentov_29_30_oktyabrya_2026/akulikov` (sdd-trainer) — **не тронут**.
+
 ## 📌 Ключевые файлы
 - Отчёты eval: `eval/runs/{openspec-fw,sdd-trainer}/{report.json,metrics.json,README.md}`
 - Cost: `docs/course/cost-control.md` · QA: `docs/course/review-fixes-2026-11-20.md`
