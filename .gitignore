@@ -37,3 +37,6 @@ out/
 
 # ephemeral per-clone long-term memory (temp-dir names) — not for the repo
 memory/archaeo-*.md
+
+# keep example run logs (evidence for docs)
+!examples/**/run.log

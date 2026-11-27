@@ -1,0 +1,84 @@
+[
+  {
+    "sender": "spec-author",
+    "receiver": "validator",
+    "performative": "inform",
+    "taskId": "c5f89077f92c",
+    "state": "working",
+    "payload": {
+      "domains": [
+        "nes-boot-and-banking",
+        "3d-render-engine",
+        "game-logic",
+        "audio-music-engine",
+        "tooling-and-asset-generation",
+        "web-player-and-rom-distribution"
+      ]
+    },
+    "ts": 1795812849.9945536
+  },
+  {
+    "sender": "validator",
+    "receiver": "spec-author",
+    "performative": "input-required",
+    "taskId": "c5f89077f92c",
+    "state": "input-required",
+    "payload": {
+      "need": "critique"
+    },
+    "ts": 1795812849.994559
+  },
+  {
+    "sender": "spec-author",
+    "receiver": "validator",
+    "performative": "critique",
+    "taskId": "ab5c53fb11e2",
+    "state": "completed",
+    "payload": {
+      "ok": false,
+      "issues": 4
+    },
+    "ts": 1795812869.9848807
+  },
+  {
+    "sender": "spec-author",
+    "receiver": "validator",
+    "performative": "inform",
+    "taskId": "858e83e8414c",
+    "state": "working",
+    "payload": {
+      "domains": [
+        "nes-boot-and-banking",
+        "3d-render-engine",
+        "game-logic",
+        "audio-music-engine",
+        "tooling-and-asset-generation",
+        "web-player-and-rom-distribution"
+      ]
+    },
+    "ts": 1795813084.0294142
+  },
+  {
+    "sender": "validator",
+    "receiver": "spec-author",
+    "performative": "input-required",
+    "taskId": "858e83e8414c",
+    "state": "input-required",
+    "payload": {
+      "need": "critique"
+    },
+    "ts": 1795813084.029418
+  },
+  {
+    "sender": "spec-author",
+    "receiver": "validator",
+    "performative": "critique",
+    "taskId": "2c3bb9e9d1aa",
+    "state": "completed",
+    "payload": {
+      "ok": false,
+      "issues": 8
+    },
+    "ts": 1795813108.4037125
+  }
+]
