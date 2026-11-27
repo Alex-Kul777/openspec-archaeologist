@@ -34,3 +34,6 @@ ecommerce_support_lesson/
 
 # CLI demo output (--out ./out)
 out/
+
+# ephemeral per-clone long-term memory (temp-dir names) — not for the repo
+memory/archaeo-*.md

@@ -111,7 +111,7 @@ def curate(state: ArchaeologistState) -> dict:
 
     # Long-term persona memory: keep a durable observation about this repo
     # (course Занятие 3 «Управление долгосрочной памятью»); file store, no secrets.
-    repo_name = Path(state["repo_path"]).name
+    repo_name = Path((state.get("repo_url") or state["repo_path"]).rstrip("/").removesuffix(".git")).name
     try:
         memo = save_observation(repo_name, recon.summary[:300])
         log.append(f"[Curator] долгосрочная память: {memo}")
