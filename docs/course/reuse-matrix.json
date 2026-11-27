@@ -1120,7 +1120,7 @@
     "product_doc": "A task that flows between two agents, tracking its lifecycle history.",
     "symbols": [
       "src/openspec_archaeologist/a2a.py::A2ATask:45",
-      "src/openspec_archaeologist/crew/validator.py::SYSTEM:18"
+      "src/openspec_archaeologist/crew/validator.py::SYSTEM:19"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,

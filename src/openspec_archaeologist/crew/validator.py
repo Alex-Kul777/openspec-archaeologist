@@ -14,6 +14,7 @@ from ..memory import rolling_summary, trim_log
 from ..models import Critique, Reconstruction
 from ..state import ArchaeologistState
 from ..tools import CodeIndex
+from . import router  # Reflector pattern (criterion 2): log the loop decision
 
 SYSTEM = """Ты — Validator (критик) в агентской крю OpenSpec Archaeologist.
 Ты проверяешь восстановленные спецификации на верность реальному коду.
@@ -54,10 +55,15 @@ def validate(state: ArchaeologistState) -> dict:
     a2a = list(state.get("a2a", [])) + task.transcript()
 
     cycles = int(state.get("cycles", 0)) + 1
+    max_cycles = int(state.get("max_cycles", 2))
+    branch = router.reflect({**state, "critique": critique, "cycles": cycles})
     note = (
         f"Validator: ok={critique.ok} fidelity={critique.fidelity_score:.2f} "
         f"issues={len(critique.issues)} (cycle {cycles}/{state.get('max_cycles', 2)})"
     )
-    log = trim_log(list(state.get("log", [])) + [f"[{note.split(':')[0]}] {note.split(': ', 1)[1]}"])
+    log = trim_log(list(state.get("log", [])) + [
+        f"[{note.split(':')[0]}] {note.split(': ', 1)[1]}",
+        f"[Reflector] ok={critique.ok} цикл {cycles}/{max_cycles} → '{branch}'",
+    ])
     scratch = rolling_summary(state.get("scratch", ""), note)
     return {"critique": critique, "a2a": a2a, "cycles": cycles, "log": log, "scratch": scratch}

@@ -10,6 +10,7 @@ import json
 from .. import llm
 from ..models import CodeMap, DomainMap, RepoAnalysis
 from ..state import ArchaeologistState
+from . import router  # Router pattern (criterion 2): log the chosen branch
 
 SYSTEM = """Ты — Analyst в агентской крю OpenSpec Archaeologist.
 Твоя задача — разложить brownfield-репозиторий на домены (подсистемы), каждому
@@ -44,6 +45,8 @@ def analyze(state: ArchaeologistState) -> dict:
     analysis = state["analysis"]
     scratch = (state.get("scratch") or "")[:800]  # short-term memory into the prompt
     result = llm.structured(SYSTEM, _user(code_map, analysis, scratch), DomainMap)
+    branch = router.route({**state, "domains": result})
     log = list(state.get("log", []))
-    log.append(f"[Analyst] домены: {', '.join(d.name for d in result.domains)}")
+    log.append(f"[Analyst] домены ({len(result.domains.domains)}): {', '.join(d.name for d in result.domains) or '—'}")
+    log.append(f"[Router] доменов={len(result.domains.domains)} → ветка '{branch}'")
     return {"domains": result, "log": log}

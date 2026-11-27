@@ -61,6 +61,7 @@ def spec_author(state: ArchaeologistState) -> dict:
     scratch = (state.get("scratch") or "")[:800]  # short-term memory into the prompt
 
     specs: list[SpecDraft] = []
+    tool_counts: dict[str, int] = {}
     for d in domains.domains[:6]:
         evidence = ""
         if index is not None:
@@ -81,6 +82,8 @@ def spec_author(state: ArchaeologistState) -> dict:
                 tool_evidence = "\n\n".join(
                     f"### tool:{i['tool']}({i['args']})\n{i['result']}" for i in invocations
                 )
+                for i in invocations:  # criterion 5: count real tool-calls per domain
+                    tool_counts[i["tool"]] = tool_counts.get(i["tool"], 0) + 1
             except Exception as exc:  # noqa: BLE001 - tool loop is best-effort
                 tool_evidence = f"(tool-loop пропущен: {exc})"
         mem = f"\n\nКраткосрочная память (scratch):\n{scratch}" if scratch else ""
@@ -109,4 +112,7 @@ def spec_author(state: ArchaeologistState) -> dict:
 
     log = list(state.get("log", []))
     log.append(f"[SpecAuthor] {recon.summary} (A2A task {task.id})")
+    if index is not None:
+        tn = ", ".join(f"{k}×{v}" for k, v in tool_counts.items()) or "в этом проходе инструменты не вызывались"
+        log.append(f"[SpecAuthor] tool-calls: {tn}")
     return {"reconstruction": recon, "a2a": a2a, "log": log}
