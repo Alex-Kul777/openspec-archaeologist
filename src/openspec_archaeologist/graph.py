@@ -8,23 +8,87 @@ Conditional edges implement the Router and Reflector patterns (criterion 2).
 """
 from __future__ import annotations
 
+import time
 from functools import partial
 
 from langgraph.graph import END, START, StateGraph
 
+from . import metrics
 from .crew import analyst, curator, explorer, router, spec_author, validator
 from .state import ArchaeologistState
+
+
+#: Per-node "key moment" metadata: (criterion from the alignment matrix, brief).
+#: The brief extracts concrete evidence from the node's output for the END marker.
+_NODE_META = {
+    "explore": (
+        "критерий 1 — LangGraph-узел / состояние",
+        lambda o: o["code_map"].summary,
+    ),
+    "analyze": (
+        "критерии 1,2 — structured-генерация + Router",
+        lambda o: f"доменов={len(o['domains'].domains)}",
+    ),
+    "spec_author": (
+        "критерии 4,5 — A2A + tool-calls (RAG)",
+        lambda o: o["reconstruction"].summary,
+    ),
+    "validate": (
+        "критерии 2,6 — Reflector + fidelity/coverage",
+        lambda o: f"ok={o['critique'].ok} fidelity={o['critique'].fidelity_score:.2f} coverage={o['critique'].coverage_score:.2f}",
+    ),
+    "curator": (
+        "критерии 3,6 — память + отчёт",
+        lambda o: f"out={o.get('output_dir', '')}",
+    ),
+}
+
+
+def _tokens() -> int:
+    return metrics.METER.snapshot()["totals"]["total_tokens"]
+
+
+def _instrumented(name: str, fn):
+    """Wrap a graph node so the log shows explicit block boundaries + metrics.
+
+    Emits ``▶ START <name>  (<criterion>)`` before the node and
+    ``■ END   <name>  (<evidence>)  +N tok · T s`` after it — the start/end of
+    each block, its name, and its metrics (tokens + wall time). This is what
+    makes the alignment-matrix moments *evidence* rather than assertions.
+    """
+    criterion, brief = _NODE_META[name]
+
+    def node(state: ArchaeologistState) -> dict:
+        state2 = dict(state)
+        state2["log"] = list(state.get("log", [])) + [f"▶ START {name}  ({criterion})"]
+        t0 = time.time()
+        tok0 = _tokens()
+        out = fn(state2)
+        dt = time.time() - t0
+        tok = _tokens() - tok0
+        try:
+            evidence = brief(out)
+        except Exception:  # noqa: BLE001 - the marker must never break the run
+            evidence = ""
+        out = dict(out)
+        out["log"] = list(out.get("log", state2["log"])) + [
+            f"■ END   {name}  ({evidence})  +{tok} tok · {dt:.1f}s"
+        ]
+        return out
+
+    node.__name__ = f"{name}_node"
+    return node
 
 
 def build_graph():
     """Compile and return the archaeologist graph."""
     g = StateGraph(ArchaeologistState)
 
-    g.add_node("explore", explorer.explore)
-    g.add_node("analyze", analyst.analyze)
-    g.add_node("spec_author", spec_author.spec_author)
-    g.add_node("validate", validator.validate)
-    g.add_node("curator", curator.curate)
+    g.add_node("explore", _instrumented("explore", explorer.explore))
+    g.add_node("analyze", _instrumented("analyze", analyst.analyze))
+    g.add_node("spec_author", _instrumented("spec_author", spec_author.spec_author))
+    g.add_node("validate", _instrumented("validate", validator.validate))
+    g.add_node("curator", _instrumented("curator", curator.curate))
 
     g.add_edge(START, "explore")
     g.add_edge("explore", "analyze")

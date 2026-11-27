@@ -11,7 +11,7 @@
 | 1.5 | Диалоговый режим | История живёт в состоянии графа — канал `messages` (`Annotated[list, add_messages]`), а не в списке внутри ячейки; это… | `src/openspec_archaeologist/state.py::ArchaeologistState:17` | 1 |
 | 1.6 | Как работают LLM | Минимальный текстовый вызов спрятан за `llm.ask(system, user)`; рабочий путь крю — `llm.structured(...)` с pydantic-схе… | `src/openspec_archaeologist/llm.py::ask:135` | 3 |
 | 1.8 | Структурированная генерация LLM | Это фундамент: все схемы собраны в `src/openspec_archaeologist/models.py` и валидируются pydantic, поэтому брак LLM отс… | `src/openspec_archaeologist/models.py::DomainCandidate:46` | 3 |
-| 2.1 | Введение | Наш граф реализует минимум два паттерна — Router и Reflector — как условные ребра `src/openspec_archaeologist/graph.py`. | `src/openspec_archaeologist/graph.py::build_graph:19` | — |
+| 2.1 | Введение | Наш граф реализует минимум два паттерна — Router и Reflector — как условные ребра `src/openspec_archaeologist/graph.py`. | `src/openspec_archaeologist/graph.py::build_graph:83` | — |
 | 2.9 | Генератор запроса (Query generator) | Analyst превращает карту кода в плановое разложение на домены (DomainMap). | `src/openspec_archaeologist/models.py::DomainMap:56` | 2 |
 | 2.10 | Роутер (Router) | Если домены найдены — идём в `spec_author`, иначе сразу в `curator`. Это **паттерн №1** из критерия курса 2. | `src/openspec_archaeologist/crew/router.py::route:13` | — |
 | 2.12 | Рефлектор (Reflector) | Если Validator вернул `ok=false` и бюджет циклов не исчерпан — возврат к SpecAuthor. Это **паттерн №2** критерия 2. | `src/openspec_archaeologist/crew/router.py::reflect:21` | — |
