@@ -14,6 +14,7 @@ from ..memory import rolling_summary, trim_log
 from ..models import Critique, Reconstruction
 from ..state import ArchaeologistState
 from ..tools import CodeIndex
+from .. import trace
 from . import router  # Reflector pattern (criterion 2): log the loop decision
 
 SYSTEM = """Ты — Validator (критик) в агентской крю OpenSpec Archaeologist.
@@ -62,6 +63,7 @@ def validate(state: ArchaeologistState) -> dict:
         f"issues={len(critique.issues)} (cycle {cycles}/{state.get('max_cycles', 2)})"
     )
     log = trim_log(list(state.get("log", [])) + [
+        trace.call(llm.structured, "→ Critique"),
         f"[{note.split(':')[0]}] {note.split(': ', 1)[1]}",
         f"[Reflector] ok={critique.ok} цикл {cycles}/{max_cycles} → '{branch}'",
     ])

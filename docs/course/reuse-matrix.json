@@ -207,7 +207,7 @@
     "product_ru": "Наш граф реализует минимум два паттерна — Router и Reflector — как условные ребра `src/openspec_archaeologist/graph.py`.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:83"
+      "src/openspec_archaeologist/graph.py::build_graph:81"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -247,7 +247,7 @@
     "product_ru": "Узлы — персоны (explore, analyze, spec_author, validate, curator), ребра — порядок и ветвления.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:83"
+      "src/openspec_archaeologist/graph.py::build_graph:81"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -308,7 +308,7 @@
     "product_ru": "Это скелет крю: `build_graph()` собирает и компилирует граф персон.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:83"
+      "src/openspec_archaeologist/graph.py::build_graph:81"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -349,7 +349,7 @@
     "product_ru": "Именно условные ребра дают паттерны: `analyze →(Router)→ …` и `validate →(Reflector)→ spec_author|curator`.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:83"
+      "src/openspec_archaeologist/graph.py::build_graph:81"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -517,7 +517,7 @@
     "product_ru": "Фиксирует реализацию критерия курса **2** (Router + Reflector).",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:83"
+      "src/openspec_archaeologist/graph.py::build_graph:81"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -836,7 +836,7 @@
     "product_ru": "`build_graph()` собирает граф поверх `ArchaeologistState`; память — часть того же состояния.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:83"
+      "src/openspec_archaeologist/graph.py::build_graph:81"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1040,7 +1040,7 @@
     "product_ru": "Каждая LLM-персона имеет строгий SYSTEM с форматом выхода (structured output).",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:16"
+      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:17"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1120,7 +1120,7 @@
     "product_doc": "A task that flows between two agents, tracking its lifecycle history.",
     "symbols": [
       "src/openspec_archaeologist/a2a.py::A2ATask:45",
-      "src/openspec_archaeologist/crew/validator.py::SYSTEM:19"
+      "src/openspec_archaeologist/crew/validator.py::SYSTEM:20"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1221,7 +1221,7 @@
     "product_doc": "Router: go to spec_author, or short-circuit to curator when empty.",
     "symbols": [
       "src/openspec_archaeologist/crew/router.py::route:13",
-      "src/openspec_archaeologist/graph.py::build_graph:83"
+      "src/openspec_archaeologist/graph.py::build_graph:81"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1306,7 +1306,7 @@
     "product_ru": "Координация — граф LangGraph: условные рёбра Router/Reflector направляют поток между узлами.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:83"
+      "src/openspec_archaeologist/graph.py::build_graph:81"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1328,7 +1328,7 @@
     "product_ru": "У LLM-узлов строгие SYSTEM-промпты с фиксированным выходом (structured output), у детерминированных — контракты функций.",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:16"
+      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:17"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1907,7 +1907,7 @@
     "product_ru": "SpecAuthor генерирует требования только из найденных RAG-чанков — это анти-галлюцинационный механизм (evidence).",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:16"
+      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:17"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2918,7 +2918,7 @@
     "product_ru": "Наша архитектура: Router маршрутизирует, Explorer (RAG) собирает факты, Analyst синтезирует, SpecAuthor пишет спеку, Va…",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:83"
+      "src/openspec_archaeologist/graph.py::build_graph:81"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3203,7 +3203,7 @@
     "product_ru": "RAG-шаг вшит в общий граф: Explorer получает top-k чанков из CodeIndex на каждом цикле.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:83"
+      "src/openspec_archaeologist/graph.py::build_graph:81"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3283,7 +3283,7 @@
     "product_ru": "Инструментный цикл встроен в Explorer/Analyst: вызовы инструментов и синтез идут в одном узле графа.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:83"
+      "src/openspec_archaeologist/graph.py::build_graph:81"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3364,7 +3364,7 @@
     "product_ru": "Каждая нода — агент crew с pydantic-контрактом; сигнатуры едины: state → state.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:83"
+      "src/openspec_archaeologist/graph.py::build_graph:81"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3404,7 +3404,7 @@
     "product_ru": "`build_graph()` возвращает скомпилированный LangGraph-раннер — одна точка входа для CLI и MCP.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:83"
+      "src/openspec_archaeologist/graph.py::build_graph:81"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3425,7 +3425,7 @@
     "product_ru": "Основной граф собирает всё: маршрутизация Router → цикл Explorer/Analyst → авторство → валидация → curator-память.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:83"
+      "src/openspec_archaeologist/graph.py::build_graph:81"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,

@@ -14,7 +14,7 @@ import json
 import time
 from pathlib import Path
 
-from . import __version__, metrics
+from . import __version__, metrics, trace
 from .diagram import render_domain_svg
 from .graph import run
 from .tools import CodeIndex, clone_repo
@@ -22,7 +22,9 @@ from .tools import CodeIndex, clone_repo
 
 def _maybe_clone(target: str) -> tuple[str, str]:
     if target.startswith(("http://", "https://", "git@")):
+        print(trace.start("clone_repo", clone_repo, target), flush=True)
         path = clone_repo(target)
+        print(trace.end("clone_repo", Path(path).name), flush=True)
         return path, target
     return target, ""
 
@@ -40,8 +42,9 @@ def main(argv: list[str] | None = None) -> int:
 
     index = None
     if not args.no_rag:
-        print("[cli] строю RAG-индекс по коду…", flush=True)
+        print(trace.start("build_rag_index", CodeIndex.build, repo_path), flush=True)
         index = CodeIndex(repo_path).build()
+        print(trace.end("build_rag_index", f"чанков={len(index.chunks)}"), flush=True)
 
     t0 = time.time()
     final = run(

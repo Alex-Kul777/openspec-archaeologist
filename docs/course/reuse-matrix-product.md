@@ -11,7 +11,7 @@
 | 1.5 | Диалоговый режим | История живёт в состоянии графа — канал `messages` (`Annotated[list, add_messages]`), а не в списке внутри ячейки; это… | `src/openspec_archaeologist/state.py::ArchaeologistState:17` | 1 |
 | 1.6 | Как работают LLM | Минимальный текстовый вызов спрятан за `llm.ask(system, user)`; рабочий путь крю — `llm.structured(...)` с pydantic-схе… | `src/openspec_archaeologist/llm.py::ask:135` | 3 |
 | 1.8 | Структурированная генерация LLM | Это фундамент: все схемы собраны в `src/openspec_archaeologist/models.py` и валидируются pydantic, поэтому брак LLM отс… | `src/openspec_archaeologist/models.py::DomainCandidate:46` | 3 |
-| 2.1 | Введение | Наш граф реализует минимум два паттерна — Router и Reflector — как условные ребра `src/openspec_archaeologist/graph.py`. | `src/openspec_archaeologist/graph.py::build_graph:83` | — |
+| 2.1 | Введение | Наш граф реализует минимум два паттерна — Router и Reflector — как условные ребра `src/openspec_archaeologist/graph.py`. | `src/openspec_archaeologist/graph.py::build_graph:81` | — |
 | 2.9 | Генератор запроса (Query generator) | Analyst превращает карту кода в плановое разложение на домены (DomainMap). | `src/openspec_archaeologist/models.py::DomainMap:56` | 2 |
 | 2.10 | Роутер (Router) | Если домены найдены — идём в `spec_author`, иначе сразу в `curator`. Это **паттерн №1** из критерия курса 2. | `src/openspec_archaeologist/crew/router.py::route:13` | — |
 | 2.12 | Рефлектор (Reflector) | Если Validator вернул `ok=false` и бюджет циклов не исчерпан — возврат к SpecAuthor. Это **паттерн №2** критерия 2. | `src/openspec_archaeologist/crew/router.py::reflect:21` | — |
@@ -30,8 +30,8 @@
 | 4.3 | KQML (Knowledge Query and Manipulation Language) | KQML как таковой не порождается: взят его принцип — перформативы сообщений (request/inform/critique/revise/done). | `src/openspec_archaeologist/a2a.py::A2AMessage.performative` | — |
 | 4.3 | KQML (Knowledge Query and Manipulation Language) | KQML как таковой не порождается: взят его принцип — перформативы сообщений (request/inform/critique/revise/done). | `src/openspec_archaeologist/a2a.py::A2AMessage:22` | — |
 | 4.5 | Протоколы взаимодействия агентов | В продукте реализован A2A-подмножество: конверты + жизненный цикл задачи. | `src/openspec_archaeologist/a2a.py::A2ATask:45` | 2 |
-| 4.7 | 1. Системные инструкции (промпты) | Каждая LLM-персона имеет строгий SYSTEM с форматом выхода (structured output). | `src/openspec_archaeologist/crew/spec_author.py::SYSTEM:16` | — |
-| 4.11 | Риски и потенциальные проблемы | Митигируется строгим Validator'ом (ok только при fidelity≥0.8 без fabricated), бюджетом циклов и A2A-состоянием failed. | `src/openspec_archaeologist/crew/validator.py::SYSTEM:19` | — |
+| 4.7 | 1. Системные инструкции (промпты) | Каждая LLM-персона имеет строгий SYSTEM с форматом выхода (structured output). | `src/openspec_archaeologist/crew/spec_author.py::SYSTEM:17` | — |
+| 4.11 | Риски и потенциальные проблемы | Митигируется строгим Validator'ом (ok только при fidelity≥0.8 без fabricated), бюджетом циклов и A2A-состоянием failed. | `src/openspec_archaeologist/crew/validator.py::SYSTEM:20` | — |
 | 5.16 | Преимущества протоколов при создании мультиагентных систем | Весь обмен — transcript задач: можно аудитить каждый шаг; транспорт in-process заменяется HTTP без изменения агентов. | `src/openspec_archaeologist/a2a.py::A2ATask.transcript` | — |
 | 6.4 | Пример работы ChromaDB | ChromaDB не порождается: тот же паттерн chunk→embed→top-k реализован in-memory в `CodeIndex` (ADR-010). | `src/openspec_archaeologist/tools.py::CodeIndex:122` | 1 |
 | 7.3 | Общая схема работы инструментов | Узлы крю вызывают инструменты и вкладывают результаты в промпт LLM (grounding). | `src/openspec_archaeologist/tools.py::analyze_repo:43` | — |

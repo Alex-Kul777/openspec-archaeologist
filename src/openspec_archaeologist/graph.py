@@ -13,7 +13,7 @@ from functools import partial
 
 from langgraph.graph import END, START, StateGraph
 
-from . import metrics
+from . import metrics, trace
 from .crew import analyst, curator, explorer, router, spec_author, validator
 from .state import ArchaeologistState
 
@@ -60,7 +60,7 @@ def _instrumented(name: str, fn):
 
     def node(state: ArchaeologistState) -> dict:
         state2 = dict(state)
-        state2["log"] = list(state.get("log", [])) + [f"▶ START {name}  ({criterion})"]
+        state2["log"] = list(state.get("log", [])) + [trace.start(name, fn, criterion)]
         t0 = time.time()
         tok0 = _tokens()
         out = fn(state2)
@@ -71,9 +71,7 @@ def _instrumented(name: str, fn):
         except Exception:  # noqa: BLE001 - the marker must never break the run
             evidence = ""
         out = dict(out)
-        out["log"] = list(out.get("log", state2["log"])) + [
-            f"■ END   {name}  ({evidence})  +{tok} tok · {dt:.1f}s"
-        ]
+        out["log"] = list(out.get("log", state2["log"])) + [trace.end(name, evidence, tok, dt)]
         return out
 
     node.__name__ = f"{name}_node"

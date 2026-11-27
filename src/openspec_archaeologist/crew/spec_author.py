@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from .. import llm
 from .. import tools as tools_mod
+from .. import trace
 from ..a2a import A2ATask
 from ..models import Critique, DomainMap, Reconstruction, SpecDraft
 from ..state import ArchaeologistState
@@ -62,6 +63,7 @@ def spec_author(state: ArchaeologistState) -> dict:
 
     specs: list[SpecDraft] = []
     tool_counts: dict[str, int] = {}
+    trace_lines: list[str] = []
     for d in domains.domains[:6]:
         evidence = ""
         if index is not None:
@@ -73,6 +75,7 @@ def spec_author(state: ArchaeologistState) -> dict:
         tool_evidence = ""
         if index is not None:
             try:
+                trace_lines.append(trace.call(llm.call_tools, f"домен={d.name}"))
                 invocations, _ = llm.call_tools(
                     "Собери доказательства из кода домена: сделай 1–2 вызова инструментов — "
                     "RAG-поиск (search_code) и/или чтение файла (read_file).",
@@ -94,6 +97,7 @@ def spec_author(state: ArchaeologistState) -> dict:
             f"Инструменты (tool-calling):\n{tool_evidence}"
             f"{_feedback(critique)}{mem}"
         )
+        trace_lines.append(trace.call(llm.structured, f"→ SpecDraft ({d.name})"))
         draft = llm.structured(SYSTEM, user, SpecDraft)
         draft.domain = d.name
         specs.append(draft)
@@ -111,6 +115,7 @@ def spec_author(state: ArchaeologistState) -> dict:
     a2a = list(state.get("a2a", [])) + task.transcript()
 
     log = list(state.get("log", []))
+    log.extend(trace_lines)
     log.append(f"[SpecAuthor] {recon.summary} (A2A task {task.id})")
     if index is not None:
         tn = ", ".join(f"{k}×{v}" for k, v in tool_counts.items()) or "в этом проходе инструменты не вызывались"
