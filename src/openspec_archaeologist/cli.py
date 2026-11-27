@@ -22,9 +22,9 @@ from .tools import CodeIndex, clone_repo
 
 def _maybe_clone(target: str) -> tuple[str, str]:
     if target.startswith(("http://", "https://", "git@")):
-        print(trace.start("clone_repo", clone_repo, target), flush=True)
+        trace.emit(trace.start("clone_repo", clone_repo, target))
         path = clone_repo(target)
-        print(trace.end("clone_repo", Path(path).name), flush=True)
+        trace.emit(trace.end("clone_repo", Path(path).name))
         return path, target
     return target, ""
 
@@ -38,13 +38,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--report", default="", help="where to write the JSON report")
     args = ap.parse_args(argv)
 
+    # Stream every trace line live to the terminal (so long stages show progress).
+    trace.set_sink(lambda line: print(line, flush=True))
+    trace.emit(trace.note("старт: openspec-archaeologist"))
+
     repo_path, repo_url = _maybe_clone(args.repo)
 
     index = None
     if not args.no_rag:
-        print(trace.start("build_rag_index", CodeIndex.build, repo_path), flush=True)
+        trace.emit(trace.start("build_rag_index", CodeIndex.build, repo_path))
         index = CodeIndex(repo_path).build()
-        print(trace.end("build_rag_index", f"чанков={len(index.chunks)}"), flush=True)
+        trace.emit(trace.end("build_rag_index", f"чанков={len(index.chunks)}"))
 
     t0 = time.time()
     final = run(
@@ -63,7 +67,6 @@ def main(argv: list[str] | None = None) -> int:
         diagram_path = str(render_domain_svg(final["domains"], target_dir / "architecture.svg"))
         print(f"Диаграмма: {diagram_path}")
 
-    print("\n".join(final.get("log", [])))
     snapshot = metrics.METER.snapshot()
     critique = final.get("critique")
     if critique:

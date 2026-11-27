@@ -1,13 +1,41 @@
 """Tiny run-trace helpers — timestamped markers that name the module/method.
 
-The terminal log should *prove* the pipeline's work (course alignment matrix):
-every block boundary carries a wall-clock stamp (``ЧЧ:ММ:СС``) and the exact
-callable being invoked (``module.method``), so a reviewer can follow which code
-runs at each moment. Deterministic, no LLM calls.
+The terminal log should *prove* the pipeline's work (course alignment matrix)
+**live**: every block boundary carries a wall-clock stamp (``ЧЧ:ММ:СС``) and the
+exact callable being invoked (``module.method``), so a reviewer can follow which
+code runs at each moment — and long stages no longer look "frozen", because each
+line is emitted the moment it happens.
+
+A global *sink* is set by the CLI (``set_sink(print)``) so markers stream to the
+terminal immediately; with no sink (tests, library use) the helpers are pure and
+just return the formatted line.
 """
 from __future__ import annotations
 
 from datetime import datetime
+from typing import Callable
+
+_sink: Callable[[str], None] | None = None
+
+
+def set_sink(fn: Callable[[str], None] | None) -> None:
+    """Install (or clear) the live output sink used by :func:`emit`."""
+    global _sink
+    _sink = fn
+
+
+def emit(line: str) -> str:
+    """Push a line to the live sink (if any) and return it unchanged.
+
+    Callers do ``log.append(emit(...))`` so the same line both streams live to
+    the terminal and is kept in the run log (and thus the JSON report).
+    """
+    if _sink is not None:
+        try:
+            _sink(line)
+        except Exception:  # noqa: BLE001 - never let output break the run
+            pass
+    return line
 
 
 def stamp() -> str:
@@ -47,3 +75,8 @@ def call(obj, note: str = "") -> str:
     """``[HH:MM:SS] · module.method  (note)`` — a named sub-call inside a block."""
     extra = f"  ({note})" if note else ""
     return f"[{stamp()}] · {where(obj)}{extra}"
+
+
+def note(text: str) -> str:
+    """``[HH:MM:SS] • text`` — a free-form progress note inside a block."""
+    return f"[{stamp()}] • {text}"

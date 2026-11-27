@@ -794,7 +794,7 @@
     "product_ru": "Каждый узел (например Explorer) возвращает только свои каналы — LangGraph сливает их в состояние.",
     "product_doc": "Node: produce ``code_map`` and record the analysis summary.",
     "symbols": [
-      "src/openspec_archaeologist/crew/explorer.py::explore:30"
+      "src/openspec_archaeologist/crew/explorer.py::explore:31"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1368,7 +1368,7 @@
     "product_ru": "Explorer→Analyst→SpecAuthor работают как конвейер над общим `ArchaeologistState`.",
     "product_doc": "Node: produce ``code_map`` and record the analysis summary.",
     "symbols": [
-      "src/openspec_archaeologist/crew/explorer.py::explore:30"
+      "src/openspec_archaeologist/crew/explorer.py::explore:31"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1789,7 +1789,7 @@
     "product_ru": "Explorer за один проход комбинирует скан репозитория и подсчёт языков; SpecAuthor — RAG-поиск + чтение файлов.",
     "product_doc": "Node: produce ``code_map`` and record the analysis summary.",
     "symbols": [
-      "src/openspec_archaeologist/crew/explorer.py::explore:30"
+      "src/openspec_archaeologist/crew/explorer.py::explore:31"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,

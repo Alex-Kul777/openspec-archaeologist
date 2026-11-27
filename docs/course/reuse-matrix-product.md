@@ -25,7 +25,7 @@
 | 3.7 | Trimming by tokens | `trim_by_tokens` + дешёвая оценка `approx_tokens` (~4 символа/токен, без токенизатора) — тот же принцип держит `scratch… | `src/openspec_archaeologist/memory.py::trim_by_tokens:49` | — |
 | 3.9 | Управление краткосрочной памятью | Узел Validator держит `log` ограниченным (`trim_log`), а в промпты идёт `scratch`, не весь лог. | `src/openspec_archaeologist/memory.py::trim_log:34` | — |
 | 3.11 | Основные виды памяти | Краткосрочная — `messages` c редьюсером `add_messages`; долгосрочная — файлы `memory/*.md`. | `src/openspec_archaeologist/memory.py::MEMORY_DIR:29` | 1 |
-| 3.12 | Особенности управления состоянием | Каждый узел (например Explorer) возвращает только свои каналы — LangGraph сливает их в состояние. | `src/openspec_archaeologist/crew/explorer.py::explore:30` | — |
+| 3.12 | Особенности управления состоянием | Каждый узел (например Explorer) возвращает только свои каналы — LangGraph сливает их в состояние. | `src/openspec_archaeologist/crew/explorer.py::explore:31` | — |
 | 3.17 | Дополнительные материалы | Соответствие доп. материалам фиксируется отдельными требованиями change (GigaChat, ошибки, мультимодальность). | `src/openspec_archaeologist/memory.py::MEMORY_DIR.resolve` | — |
 | 4.3 | KQML (Knowledge Query and Manipulation Language) | KQML как таковой не порождается: взят его принцип — перформативы сообщений (request/inform/critique/revise/done). | `src/openspec_archaeologist/a2a.py::A2AMessage.performative` | — |
 | 4.3 | KQML (Knowledge Query and Manipulation Language) | KQML как таковой не порождается: взят его принцип — перформативы сообщений (request/inform/critique/revise/done). | `src/openspec_archaeologist/a2a.py::A2AMessage:22` | — |

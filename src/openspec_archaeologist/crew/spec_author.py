@@ -75,7 +75,7 @@ def spec_author(state: ArchaeologistState) -> dict:
         tool_evidence = ""
         if index is not None:
             try:
-                trace_lines.append(trace.call(llm.call_tools, f"домен={d.name}"))
+                trace_lines.append(trace.emit(trace.call(llm.call_tools, f"домен={d.name}")))
                 invocations, _ = llm.call_tools(
                     "Собери доказательства из кода домена: сделай 1–2 вызова инструментов — "
                     "RAG-поиск (search_code) и/или чтение файла (read_file).",
@@ -97,7 +97,7 @@ def spec_author(state: ArchaeologistState) -> dict:
             f"Инструменты (tool-calling):\n{tool_evidence}"
             f"{_feedback(critique)}{mem}"
         )
-        trace_lines.append(trace.call(llm.structured, f"→ SpecDraft ({d.name})"))
+        trace_lines.append(trace.emit(trace.call(llm.structured, f"→ SpecDraft ({d.name})")))
         draft = llm.structured(SYSTEM, user, SpecDraft)
         draft.domain = d.name
         specs.append(draft)
@@ -116,8 +116,8 @@ def spec_author(state: ArchaeologistState) -> dict:
 
     log = list(state.get("log", []))
     log.extend(trace_lines)
-    log.append(f"[SpecAuthor] {recon.summary} (A2A task {task.id})")
+    log.append(trace.emit(f"[SpecAuthor] {recon.summary} (A2A task {task.id})"))
     if index is not None:
         tn = ", ".join(f"{k}×{v}" for k, v in tool_counts.items()) or "в этом проходе инструменты не вызывались"
-        log.append(f"[SpecAuthor] tool-calls: {tn}")
+        log.append(trace.emit(f"[SpecAuthor] tool-calls: {tn}"))
     return {"reconstruction": recon, "a2a": a2a, "log": log}

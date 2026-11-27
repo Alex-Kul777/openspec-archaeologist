@@ -63,9 +63,9 @@ def validate(state: ArchaeologistState) -> dict:
         f"issues={len(critique.issues)} (cycle {cycles}/{state.get('max_cycles', 2)})"
     )
     log = trim_log(list(state.get("log", [])) + [
-        trace.call(llm.structured, "→ Critique"),
-        f"[{note.split(':')[0]}] {note.split(': ', 1)[1]}",
-        f"[Reflector] ok={critique.ok} цикл {cycles}/{max_cycles} → '{branch}'",
+        trace.emit(trace.call(llm.structured, "→ Critique")),
+        trace.emit(f"[{note.split(':')[0]}] {note.split(': ', 1)[1]}"),
+        trace.emit(f"[Reflector] ok={critique.ok} цикл {cycles}/{max_cycles} → '{branch}'"),
     ])
     scratch = rolling_summary(state.get("scratch", ""), note)
     return {"critique": critique, "a2a": a2a, "cycles": cycles, "log": log, "scratch": scratch}

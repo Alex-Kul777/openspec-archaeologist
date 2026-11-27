@@ -60,7 +60,7 @@ def _instrumented(name: str, fn):
 
     def node(state: ArchaeologistState) -> dict:
         state2 = dict(state)
-        state2["log"] = list(state.get("log", [])) + [trace.start(name, fn, criterion)]
+        state2["log"] = list(state.get("log", [])) + [trace.emit(trace.start(name, fn, criterion))]
         t0 = time.time()
         tok0 = _tokens()
         out = fn(state2)
@@ -71,7 +71,7 @@ def _instrumented(name: str, fn):
         except Exception:  # noqa: BLE001 - the marker must never break the run
             evidence = ""
         out = dict(out)
-        out["log"] = list(out.get("log", state2["log"])) + [trace.end(name, evidence, tok, dt)]
+        out["log"] = list(out.get("log", state2["log"])) + [trace.emit(trace.end(name, evidence, tok, dt))]
         return out
 
     node.__name__ = f"{name}_node"

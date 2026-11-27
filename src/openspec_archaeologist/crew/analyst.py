@@ -48,7 +48,7 @@ def analyze(state: ArchaeologistState) -> dict:
     result = llm.structured(SYSTEM, _user(code_map, analysis, scratch), DomainMap)
     branch = router.route({**state, "domains": result})
     log = list(state.get("log", []))
-    log.append(trace.call(llm.structured, "→ DomainMap"))
-    log.append(f"[Analyst] домены ({len(result.domains)}): {', '.join(d.name for d in result.domains) or '—'}")
-    log.append(f"[Router] доменов={len(result.domains)} → ветка '{branch}'")
+    log.append(trace.emit(trace.call(llm.structured, "→ DomainMap")))
+    log.append(trace.emit(f"[Analyst] домены ({len(result.domains)}): {', '.join(d.name for d in result.domains) or '—'}"))
+    log.append(trace.emit(f"[Router] доменов={len(result.domains)} → ветка '{branch}'"))
     return {"domains": result, "log": log}
