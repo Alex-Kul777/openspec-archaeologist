@@ -5,10 +5,14 @@ from openspec_archaeologist import memory as M
 
 
 def test_trim_log_keeps_tail():
-    log = [f"line-{i}" for i in range(30)]
+    # Trimming is still bounded (keeps the most recent KEEP_LAST lines)…
+    log = [f"line-{i}" for i in range(M.KEEP_LAST + 200)]
     kept = M.trim_log(log)
     assert len(kept) == M.KEEP_LAST
-    assert kept[-1] == "line-29"
+    assert kept[-1] == log[-1]
+    # …and an explicit budget still trims to exactly the requested tail.
+    small = M.trim_log([f"line-{i}" for i in range(30)], keep_last=8)
+    assert small == [f"line-{i}" for i in range(22, 30)]
 
 
 def test_rolling_summary_respects_budget():
