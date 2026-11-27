@@ -17,14 +17,14 @@
 | 2.12 | Рефлектор (Reflector) | Если Validator вернул `ok=false` и бюджет циклов не исчерпан — возврат к SpecAuthor. Это **паттерн №2** критерия 2. | `src/openspec_archaeologist/crew/router.py::reflect:21` | — |
 | 2.12 | Рефлектор (Reflector) | Если Validator вернул `ok=false` и бюджет циклов не исчерпан — возврат к SpecAuthor. Это **паттерн №2** критерия 2. | `src/openspec_archaeologist/models.py::Critique:124` | 1 |
 | 2.15 | Фильтр (Guardrails) | Validator считает fidelity/coverage и помечает `fabricated`/`contradiction`; плюс машинная проверка формы — `openspec v… | `src/openspec_archaeologist/models.py::CritiqueIssue:113` | — |
-| 3.3 | Для чего нужна память в MAS | Долгосрочная память: наблюдения о разобранных репозиториях переживают сессию — следующий разбор того же репо начинается… | `src/openspec_archaeologist/memory.py::save_observation:81` | — |
-| 3.3 | Для чего нужна память в MAS | Долгосрочная память: наблюдения о разобранных репозиториях переживают сессию — следующий разбор того же репо начинается… | `src/openspec_archaeologist/memory.py::load_observations:99` | — |
-| 3.4 | Какой должна быть память в мультиагентных системах | `scratch` ограничен бюджетом токенов — память не растёт бесконтрольно. | `src/openspec_archaeologist/memory.py::rolling_summary:55` | — |
-| 3.4 | Какой должна быть память в мультиагентных системах | `scratch` ограничен бюджетом токенов — память не растёт бесконтрольно. | `src/openspec_archaeologist/memory.py::approx_tokens:42` | 2 |
-| 3.6 | Trimming messages | `trim_messages` — тот же приём для канала `messages` графа. | `src/openspec_archaeologist/memory.py::trim_messages:37` | — |
-| 3.7 | Trimming by tokens | `trim_by_tokens` + дешёвая оценка `approx_tokens` (~4 символа/токен, без токенизатора) — тот же принцип держит `scratch… | `src/openspec_archaeologist/memory.py::trim_by_tokens:47` | — |
-| 3.9 | Управление краткосрочной памятью | Узел Validator держит `log` ограниченным (`trim_log`), а в промпты идёт `scratch`, не весь лог. | `src/openspec_archaeologist/memory.py::trim_log:32` | — |
-| 3.11 | Основные виды памяти | Краткосрочная — `messages` c редьюсером `add_messages`; долгосрочная — файлы `memory/*.md`. | `src/openspec_archaeologist/memory.py::MEMORY_DIR:27` | 1 |
+| 3.3 | Для чего нужна память в MAS | Долгосрочная память: наблюдения о разобранных репозиториях переживают сессию — следующий разбор того же репо начинается… | `src/openspec_archaeologist/memory.py::save_observation:83` | — |
+| 3.3 | Для чего нужна память в MAS | Долгосрочная память: наблюдения о разобранных репозиториях переживают сессию — следующий разбор того же репо начинается… | `src/openspec_archaeologist/memory.py::load_observations:101` | — |
+| 3.4 | Какой должна быть память в мультиагентных системах | `scratch` ограничен бюджетом токенов — память не растёт бесконтрольно. | `src/openspec_archaeologist/memory.py::rolling_summary:57` | — |
+| 3.4 | Какой должна быть память в мультиагентных системах | `scratch` ограничен бюджетом токенов — память не растёт бесконтрольно. | `src/openspec_archaeologist/memory.py::approx_tokens:44` | 2 |
+| 3.6 | Trimming messages | `trim_messages` — тот же приём для канала `messages` графа. | `src/openspec_archaeologist/memory.py::trim_messages:39` | — |
+| 3.7 | Trimming by tokens | `trim_by_tokens` + дешёвая оценка `approx_tokens` (~4 символа/токен, без токенизатора) — тот же принцип держит `scratch… | `src/openspec_archaeologist/memory.py::trim_by_tokens:49` | — |
+| 3.9 | Управление краткосрочной памятью | Узел Validator держит `log` ограниченным (`trim_log`), а в промпты идёт `scratch`, не весь лог. | `src/openspec_archaeologist/memory.py::trim_log:34` | — |
+| 3.11 | Основные виды памяти | Краткосрочная — `messages` c редьюсером `add_messages`; долгосрочная — файлы `memory/*.md`. | `src/openspec_archaeologist/memory.py::MEMORY_DIR:29` | 1 |
 | 3.12 | Особенности управления состоянием | Каждый узел (например Explorer) возвращает только свои каналы — LangGraph сливает их в состояние. | `src/openspec_archaeologist/crew/explorer.py::explore:30` | — |
 | 3.17 | Дополнительные материалы | Соответствие доп. материалам фиксируется отдельными требованиями change (GigaChat, ошибки, мультимодальность). | `src/openspec_archaeologist/memory.py::MEMORY_DIR.resolve` | — |
 | 4.3 | KQML (Knowledge Query and Manipulation Language) | KQML как таковой не порождается: взят его принцип — перформативы сообщений (request/inform/critique/revise/done). | `src/openspec_archaeologist/a2a.py::A2AMessage.performative` | — |
@@ -66,5 +66,5 @@
 | 11.3 | Зачем нужна мультимодальность | Один канал (текст) + один артефакт-изображение: SVG-диаграмма доменов — то, что человек читает глазами, а модель пишет… | `src/openspec_archaeologist/diagram.py::render_domain_svg:47` | — |
 | 11.4 | Coordinated Representation | Текст (спеки) и изображение (диаграмма) — координированные представления одного домена: `mermaid`-текст и SVG рисуют од… | `src/openspec_archaeologist/diagram.py::mermaid:37` | — |
 | 13.1 | Введение | Требование «Обработка ошибок и трассировка»: evidence-grounding + fidelity-gate Validator'а, `with_retry` на LLM-вызова… | `src/openspec_archaeologist/llm.py::with_retry:92` | — |
-| 13.6 | Некорректная работа с памятью и состоянием системы | Защита: тримминг лога (KEEP_LAST=8), бюджеты токенов, rolling summary (З3) — состояние не переполняется. | `src/openspec_archaeologist/memory.py::KEEP_LAST:21` | — |
-| 13.6 | Некорректная работа с памятью и состоянием системы | Защита: тримминг лога (KEEP_LAST=8), бюджеты токенов, rolling summary (З3) — состояние не переполняется. | `src/openspec_archaeologist/memory.py::SCRATCH_BUDGET:24` | — |
+| 13.6 | Некорректная работа с памятью и состоянием системы | Защита: тримминг лога (KEEP_LAST=8), бюджеты токенов, rolling summary (З3) — состояние не переполняется. | `src/openspec_archaeologist/memory.py::KEEP_LAST:23` | — |
+| 13.6 | Некорректная работа с памятью и состоянием системы | Защита: тримминг лога (KEEP_LAST=8), бюджеты токенов, rolling summary (З3) — состояние не переполняется. | `src/openspec_archaeologist/memory.py::SCRATCH_BUDGET:26` | — |

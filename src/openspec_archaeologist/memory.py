@@ -17,8 +17,10 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
-#: How many recent log lines survive trimming.
-KEEP_LAST = 8
+#: How many recent log lines survive trimming. Kept generous so the human-facing
+#: run log retains the full chronology (Explorer/Analyst/Router/…); the real
+#: short-term memory bound is the ``scratch`` rolling summary (SCRATCH_BUDGET).
+KEEP_LAST = 100
 
 #: Character budget for the rolling scratch summary (~ tokens * 4).
 SCRATCH_BUDGET = 600
