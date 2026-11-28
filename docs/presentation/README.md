@@ -8,6 +8,7 @@
 | Путь | Что | Статус |
 |---|---|---|
 | [`deck/presentation.html`](deck/presentation.html) | Презентация, 16 слайдов, самодостаточный HTML (без CDN), навигация `go(n)`/клавиатура | ✅ готов |
+| [`deck/presentation.pdf`](deck/presentation.pdf) | PDF-версия деck (16 страниц) | ✅ готов |
 | [`screencast/voiceover.json`](screencast/voiceover.json) | По-слайдовый сценарий озвучки (RU) | ✅ готов |
 | `screencast/*.mp4` | Итоговый озвученный скринкаст (≤10 мин) | 🚧 собирается → облако |
 

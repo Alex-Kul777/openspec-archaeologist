@@ -4,7 +4,7 @@
 - [x] `docs/presentation/deck/presentation.html` — самодостаточный деck (CSS+JS inline, без CDN)
 - [x] 16:9, кастомная навигация `go(n)` + клавиатура; автоподгонка масштаба под 1920×1080
 - [x] ~16 слайдов: проблема → продукт → архитектура → критерии → демо-лог → результат → наследование → бюджет/итог
-- [ ] PDF-версия (`presentation.pdf`) при финализации
+- [x] PDF-версия (`presentation.pdf`) — 16 страниц (print-режим, headless)
 
 ## 2. Сценарий озвучки
 - [x] `docs/presentation/screencast/voiceover.json` — `title` + `script` (RU) на каждый слайд
