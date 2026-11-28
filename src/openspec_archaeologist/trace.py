@@ -226,6 +226,7 @@ def git_sha(path: str | Path | None = None) -> str:
 _RESET = "\033[0m"
 #: Colour per marker kind (kept deliberately low-key so a screencast stays readable).
 _COLOR_BY_KIND = {
+    "progress": "\033[92m",  # bright green — cycle progress / ETA
     "start": "\033[32m",     # green   — block begins
     "end": "\033[36m",       # cyan    — block ends
     "llm": "\033[35m",       # magenta — LLM call detail
@@ -251,6 +252,8 @@ def color_enabled() -> bool:
 
 def kind_of(line: str) -> str:
     """Classify a trace line into a marker kind (used for colour + JSONL)."""
+    if "⟨" in line:
+        return "progress"
     if "▶ START" in line:
         return "start"
     if "■ END" in line:
@@ -314,3 +317,35 @@ def _write_jsonl(line: str) -> None:
            "kind": kind_of(line), "line": line}
     _jsonl_fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
     _jsonl_fh.flush()
+
+
+# ------------------------------------------------------ cycle progress/ETA --- #
+def _bar(done: int, total: int, width: int = 10) -> str:
+    """A fixed-width ``█/░`` bar for ``done``/``total``."""
+    if total <= 0:
+        return "░" * width
+    filled = max(0, min(width, int(round(width * done / total))))
+    return "█" * filled + "░" * (width - filled)
+
+
+def hms(sec: float | None) -> str:
+    """Human duration: ``42s`` / ``3m05s`` / ``1h02m``."""
+    if sec is None:
+        return "—"
+    sec = max(0.0, float(sec))
+    if sec < 60:
+        return f"{sec:.0f}s"
+    m, s = divmod(int(round(sec)), 60)
+    if m < 60:
+        return f"{m}m{s:02d}s"
+    h, m = divmod(m, 60)
+    return f"{h}h{m:02d}m"
+
+
+def progress(done: int, total: int, eta: float | None = None, unit: str = "",
+             extra: str = "") -> str:
+    """A cycle progress line with bar, percent and ETA (for long domain loops)."""
+    pct = int(round(100 * done / total)) if total else 0
+    u = f" {unit}" if unit else ""
+    eta_s = f"  ETA ~{hms(eta)}" if eta is not None else ""
+    return f"[{stamp()}] ⟨{done}/{total}{u}⟩ {_bar(done, total)} {pct}%{eta_s}{extra}"

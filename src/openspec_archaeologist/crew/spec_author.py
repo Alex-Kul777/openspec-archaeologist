@@ -6,6 +6,8 @@ address them. Communicates with the Validator over the A2A protocol (ADR-006).
 """
 from __future__ import annotations
 
+import time
+
 from .. import llm
 from .. import tools as tools_mod
 from .. import trace
@@ -65,8 +67,15 @@ def spec_author(state: ArchaeologistState) -> dict:
     tool_counts: dict[str, int] = {}
     trace_lines: list[str] = []
     _domains = domains.domains[:6]
+    _total = len(_domains)
+    _loop_t0 = time.time()
     for _di, d in enumerate(_domains, 1):
-        trace_lines.append(trace.emit(trace.note(f"домен {_di}/{len(_domains)}: {d.name}")))
+        done = _di - 1
+        if done:  # progress + ETA from the average time of the finished domains
+            avg = (time.time() - _loop_t0) / done
+            trace_lines.append(trace.emit(
+                trace.progress(done, _total, eta=avg * (_total - done), unit="домен")))
+        trace_lines.append(trace.emit(trace.note(f"домен {_di}/{_total}: {d.name}")))
         evidence = ""
         if index is not None:
             hits = index.search(f"{d.name} {d.description}", k=4)
@@ -103,6 +112,9 @@ def spec_author(state: ArchaeologistState) -> dict:
         draft = llm.structured(SYSTEM, user, SpecDraft)
         draft.domain = d.name
         specs.append(draft)
+
+    if _total:
+        trace_lines.append(trace.emit(trace.progress(_total, _total, unit="домен")))
 
     recon = Reconstruction(
         specs=specs,
