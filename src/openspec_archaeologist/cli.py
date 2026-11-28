@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import sys
 import time
 from pathlib import Path
 
@@ -40,17 +42,31 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--quiet", action="store_true", help="не стримить лог (только итог)")
     ap.add_argument("--verbose", action="store_true",
                     help="больше деталей: аргументы инструментов, полный список хитов")
+    ap.add_argument("--log-file", default="",
+                    help="писать машинный JSONL-лог в файл (по строке на событие)")
+    ap.add_argument("--no-color", action="store_true",
+                    help="отключить ANSI-цвета в терминале (также NO_COLOR в окружении)")
     args = ap.parse_args(argv)
 
     # Stream every trace line live to the terminal (so long stages show progress).
+    # Colour only touches the live sink (never report.json / JSONL); auto-off on pipes.
     trace.set_sink(None if args.quiet else (lambda line: print(line, flush=True)))
     trace.set_verbose(args.verbose)
+    trace.set_color(sys.stdout.isatty() and not args.no_color and not os.environ.get("NO_COLOR"))
     trace.begin()
+    trace.set_jsonl(args.log_file or None)
+
+    # Run identity: correlation id + the product's git-sha (for the screencast header).
+    rid = trace.new_run_id()
+    trace.set_run_id(rid)
+    sha = trace.git_sha()
 
     # Run header — a snapshot of the config the run executes with (screencast-friendly).
     try:
         s = Settings.from_env()
         trace.emit(trace.rule(f"ЗАПУСК openspec-archaeologist {__version__}"))
+        trace.emit(trace.kv("run-id", rid))
+        trace.emit(trace.kv("git-sha", sha))
         trace.emit(trace.kv("цель", args.repo))
         trace.emit(trace.kv("провайдер", s.provider))
         trace.emit(trace.kv("модель (strong)", s.model_strong))
@@ -101,6 +117,8 @@ def main(argv: list[str] | None = None) -> int:
 
     report = {
         "version": __version__,
+        "run_id": rid,
+        "git_sha": sha,
         "repo_path": repo_path,
         "repo_url": repo_url,
         "elapsed_sec": round(elapsed, 1),
@@ -118,6 +136,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.report:
         Path(args.report).write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"Отчёт: {args.report}")
+    trace.close_jsonl()
+    if args.log_file:
+        print(f"Лог (JSONL): {args.log_file}")
     return 0
 
 

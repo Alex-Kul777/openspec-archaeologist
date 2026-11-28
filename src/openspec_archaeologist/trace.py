@@ -16,12 +16,19 @@ full stream (untrimmed).
 """
 from __future__ import annotations
 
+import json
+import subprocess
+import uuid
 from datetime import datetime
-from typing import Callable, Sequence, Tuple
+from pathlib import Path
+from typing import Callable, Sequence, TextIO, Tuple
 
 _sink: Callable[[str], None] | None = None
 _buffer: list[str] = []
 _verbose: bool = False
+_color: bool = False
+_jsonl_fh: TextIO | None = None
+_run_id: str = ""
 
 
 # --------------------------------------------------------------------- sink --- #
@@ -52,13 +59,19 @@ def lines() -> list[str]:
 
 
 def emit(line: str) -> str:
-    """Stream ``line`` to the sink (if any), keep it in the buffer, return it."""
+    """Stream ``line`` to the sink (if any), keep it in the buffer, return it.
+
+    When colour is enabled the *sink* receives the ANSI-painted line while the
+    in-memory buffer and the JSONL export keep the plain text, so machine
+    formats (``report.json``, ``*.jsonl``) never contain escape codes.
+    """
+    _buffer.append(line)
+    _write_jsonl(line)
     if _sink is not None:
         try:
-            _sink(line)
+            _sink(paint(line))
         except Exception:  # noqa: BLE001 - never let output break the run
             pass
-    _buffer.append(line)
     return line
 
 
@@ -172,3 +185,132 @@ def issue_summary(issues: Sequence[object]) -> str:
         k = getattr(it, "kind", "?")
         kinds[k] = kinds.get(k, 0) + 1
     return ", ".join(f"{k}×{v}" for k, v in kinds.items()) or "нет"
+
+
+# ------------------------------------------------------- run identity (sha) --- #
+def new_run_id() -> str:
+    """A sortable, unique run id: ``YYYYMMDDTHHMMSS-<6 hex>`` (correlation key)."""
+    return datetime.now().strftime("%Y%m%dT%H%M%S") + "-" + uuid.uuid4().hex[:6]
+
+
+def set_run_id(rid: str) -> None:
+    global _run_id
+    _run_id = rid or ""
+
+
+def run_id() -> str:
+    """The current run id (empty until :func:`set_run_id` is called)."""
+    return _run_id
+
+
+def git_sha(path: str | Path | None = None) -> str:
+    """Short ``git`` HEAD of the *product* (or ``path``); ``unknown`` if absent.
+
+    Best-effort: a missing ``git`` binary or a non-repo directory must never
+    break a run — the header simply shows ``unknown``.
+    """
+    root = Path(path) if path is not None else Path(__file__).resolve().parents[2]
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(root), "rev-parse", "--short", "HEAD"],
+            capture_output=True, text=True, timeout=5,
+        )
+        if out.returncode == 0:
+            return out.stdout.strip() or "unknown"
+    except Exception:  # noqa: BLE001 - identity is informational only
+        pass
+    return "unknown"
+
+
+# ------------------------------------------------------------- ANSI colour --- #
+_RESET = "\033[0m"
+#: Colour per marker kind (kept deliberately low-key so a screencast stays readable).
+_COLOR_BY_KIND = {
+    "start": "\033[32m",     # green   — block begins
+    "end": "\033[36m",       # cyan    — block ends
+    "llm": "\033[35m",       # magenta — LLM call detail
+    "tool": "\033[34m",      # blue    — tool call detail
+    "rag": "\033[34m",       # blue    — RAG search detail
+    "retry": "\033[33m",     # yellow  — transient retry
+    "rule": "\033[1m",       # bold    — section rule
+    "totals": "\033[2m",     # dim     — running totals
+    "artifact": "\033[2m",   # dim     — artefact written
+    "note": "\033[2m",       # dim     — free-form note
+}
+
+
+def set_color(flag: bool) -> None:
+    """Enable/disable ANSI colour on the live sink."""
+    global _color
+    _color = bool(flag)
+
+
+def color_enabled() -> bool:
+    return _color
+
+
+def kind_of(line: str) -> str:
+    """Classify a trace line into a marker kind (used for colour + JSONL)."""
+    if "▶ START" in line:
+        return "start"
+    if "■ END" in line:
+        return "end"
+    if "· LLM" in line:
+        return "llm"
+    if "· tool" in line:
+        return "tool"
+    if "· RAG" in line:
+        return "rag"
+    if "! retry" in line:
+        return "retry"
+    if "═" in line:
+        return "rule"
+    if "Σ" in line:
+        return "totals"
+    if "• записан" in line:
+        return "artifact"
+    return "note"
+
+
+def paint(line: str) -> str:
+    """Wrap ``line`` in ANSI colour for its kind (no-op when colour is off)."""
+    if not _color:
+        return line
+    code = _COLOR_BY_KIND.get(kind_of(line))
+    return f"{code}{line}{_RESET}" if code else line
+
+
+# -------------------------------------------------------------- JSONL sink --- #
+def set_jsonl(path: str | None) -> None:
+    """Open ``path`` for the machine-readable JSONL log (one JSON object/line).
+
+    Passing ``None`` closes any open file. Each emitted line is mirrored here as
+    ``{"ts": <iso>, "kind": <marker kind>, "line": <plain text>}``.
+    """
+    global _jsonl_fh
+    close_jsonl()
+    if path:
+        _jsonl_fh = open(path, "w", encoding="utf-8")
+
+
+def close_jsonl() -> None:
+    """Flush and close the JSONL sink (idempotent)."""
+    global _jsonl_fh
+    if _jsonl_fh is not None:
+        try:
+            _jsonl_fh.close()
+        finally:
+            _jsonl_fh = None
+
+
+def jsonl_open() -> bool:
+    return _jsonl_fh is not None
+
+
+def _write_jsonl(line: str) -> None:
+    if _jsonl_fh is None:
+        return
+    rec = {"ts": datetime.now().isoformat(timespec="seconds"),
+           "kind": kind_of(line), "line": line}
+    _jsonl_fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    _jsonl_fh.flush()
