@@ -1,0 +1,1039 @@
+{
+  "version": "0.1.0",
+  "repo_path": "/tmp/archaeo-yjtstvz0",
+  "repo_url": "https://github.com/Rai220/astra_elite",
+  "elapsed_sec": 528.1,
+  "analysis": {
+    "repo_path": "/tmp/archaeo-yjtstvz0",
+    "has_openspec": false,
+    "spec_domains": [],
+    "change_names": [],
+    "shall_count": 0,
+    "scenario_count": 0,
+    "summary": "openspec/ не найден — это brownfield-репозиторий без спецификаций"
+  },
+  "domains": {
+    "domains": [
+      {
+        "name": "core-game-logic",
+        "description": "Core game loop and high-level game logic: state machine for menus and in-space gameplay, trading/shipyard/market interactions, combat orchestration and effect hooks called from C/assembly boundary. This is where the game's rules, progression (credits, fuel, cargo, difficulty modes) and gameplay flow are implemented.",
+        "evidence": [
+          "src/main.c",
+          "src/effects.c",
+          "README.md",
+          "tools/kross-test-combat.js"
+        ]
+      },
+      {
+        "name": "gfx-3d-renderer",
+        "description": "3D wireframe rendering and visual presentation: perspective projection, ship/station/planet drawing, radar and starfield, plus low-level NES rendering helpers implemented in assembly. This subsystem produces the frame buffers / tiles used by the game loop.",
+        "evidence": [
+          "src/gfx3d.s",
+          "src/render.s",
+          "src/stars.s",
+          "README.md"
+        ]
+      },
+      {
+        "name": "audio-music",
+        "description": "Audio and music subsystem: music/sound effects driver code running on the NES target and tools to author/compile music data. Responsible for the in-game themes and SFX playback used by the game.",
+        "evidence": [
+          "src/music.s",
+          "tools/gen_music.py",
+          "README.md"
+        ]
+      },
+      {
+        "name": "nes-runtime",
+        "description": "NES runtime & banked ROM layout: startup/CRT0, bank switching and other low-level NES-specific glue (mapper / PRG/CHR considerations) that the game relies on to run on an MMC1/mapper-1 ROM image.",
+        "evidence": [
+          "src/crt0.s",
+          "src/banks.s",
+          "README.md"
+        ]
+      },
+      {
+        "name": "web-player-and-tests",
+        "description": "Browser player and test harnesses: HTML entry points and JS/Python test utilities used to run the ROM in-browser and to exercise subsystems (render, player, faces, effects, ROM tests). This includes the play/index pages and the kross-* test scripts that exercise behaviour from the host/tooling side.",
+        "evidence": [
+          "play.html",
+          "index.html",
+          "tools/kross-test-render.js",
+          "tools/kross-test-player.js",
+          "tools/kross-test-effects.js",
+          "tools/kross-test-rome.js",
+          "tools/kross-test-fceux.py",
+          "tools/kross-test-combat.js",
+          "tools/kross-test-faces.js"
+        ]
+      }
+    ],
+    "out_of_scope": [
+      "tools/vendor/jsnes.min.js — third‑party/emedded vendor library; not re‑specified here",
+      "build.sh and build artifacts (novadrift.nes) — repository includes a built ROM and build script; the build system and binary artifacts are treated as out-of-scope for spec extraction",
+      "THIRD_PARTY_NOTICES.md and other vendored/license files — licensing/vendor notices are not specified as subsystems"
+    ],
+    "summary": "Decomposition into five domains: core-game-logic (game rules and loop), gfx-3d-renderer (wireframe/perspective drawing), audio-music (music/SFX driver and generation tools), nes-runtime (CRT0 and banked ROM layout for MMC1), and web-player-and-tests (HTML entrypoints and kross test harnesses). Vendor libraries and build artifacts (jsnes, the built .nes, build.sh) are intentionally left out of scope. Each domain is grounded in the listed source files and tooling found in the repository."
+  },
+  "reconstruction": {
+    "specs": [
+      {
+        "domain": "core-game-logic",
+        "purpose": "Implement the top-level game flow and rules: title/menu flow, star-system metadata, object initialization and enemy lifecycle, rewards and HUD updates, and the AI rule that clears distant foes so the player drive is not jammed.",
+        "requirements": [
+          {
+            "name": "Main menu dispatch",
+            "text": "The program SHALL present a main menu containing the labelled entries and SHALL dispatch to market(), starmap()/warp flow, shipyard(), or flight() according to the selected menu index.",
+            "scenarios": [
+              {
+                "name": "Selecting TRADE MARKET",
+                "when": "WHEN the player selects the first menu entry (sel == 0) from the main menu",
+                "then": "THEN market() is invoked and control returns to the menu loop when market() finishes."
+              },
+              {
+                "name": "Selecting STAR MAP and warping",
+                "when": "WHEN the player selects the STAR MAP entry (sel == 1) and starmap() indicates a successful destination selection",
+                "then": "THEN if starmap() returns true the game SHALL call warp_fx(), set cur_sys to dest_sys, call gen_prices(), and enter flight(0)."
+              }
+            ],
+            "evidence": [
+              "src/main.c: menu rendering prints (\"TRADE MARKET\",\"STAR MAP\",\"SHIPYARD\",\"LAUNCH\") and calls menu()",
+              "src/main.c: branch handling sel==0 -> market(), sel==1 -> starmap()/warp_fx()/gen_prices()/flight(0), sel==2 -> shipyard(), sel==3 -> flight(1)"
+            ]
+          },
+          {
+            "name": "Title initialization",
+            "text": "On startup the title routine SHALL clear all object slots and SHALL spawn an initial T_BRUISER object and wait for player START/A input before proceeding.",
+            "scenarios": [
+              {
+                "name": "Title clears objects and spawns bruiser",
+                "when": "WHEN title() is executed during initial startup",
+                "then": "THEN all object slot types SHALL be set to 0 and a bruiser object SHALL be created via obj_set(0, T_BRUISER, ...)."
+              },
+              {
+                "name": "Title waits for start",
+                "when": "WHEN the title screen loop is running",
+                "then": "THEN the title loop SHALL wait until the player presses START or A before returning to play flow."
+              }
+            ],
+            "evidence": [
+              "src/main.c: static void title(void) { for (i = 0; i < NOBJ; ++i) OB(i)[O_TYPE] = 0; obj_set(0, T_BRUISER, 0, 0, 520, 190); dust_init(); rot_setk(); ... loop reading pad and waiting for START/A }"
+            ]
+          },
+          {
+            "name": "Kill and reward semantics",
+            "text": "When an enemy is killed the game SHALL award credits and set HUD/message/SFX state according to the enemy type, clear the object slot, and record the kill via g_i and kills counter.",
+            "scenarios": [
+              {
+                "name": "Killing a bruiser",
+                "when": "WHEN kill_foe() is invoked for an object whose O_TYPE == T_BRUISER",
+                "then": "THEN the game SHALL increment kills (unless saturated), add 90 credits, set the congratulatory message, clear the object slot by setting its type to 0, set g_i to the killed object index, trigger fx_burst(), mark HUD credits dirty (HD_CR), and play explosion SFX."
+              },
+              {
+                "name": "Killing a raider/other foe",
+                "when": "WHEN kill_foe() is invoked for an object whose O_TYPE != T_BRUISER",
+                "then": "THEN the game SHALL increment kills (unless saturated), add 35 credits, set an appropriate message, clear the object slot, set g_i, trigger fx_burst(), mark HUD credits dirty, and play explosion SFX."
+              }
+            ],
+            "evidence": [
+              "src/main.c: static void kill_foe(u8 i) { u8 *o = OB(I_FOE + i); if (kills < 255) ++kills; if (o[O_TYPE] == T_BRUISER) { add_credits(90); set_msg(\"BRUISER DOWN! BOUNTY +90\"); } else { add_credits(35); set_msg(\"RAIDER DOWN! BOUNTY +35\"); } o[O_TYPE] = 0; g_i = I_FOE + i; fx_burst(); hud_dirty |= HD_CR; sfx_boom(); }"
+            ]
+          },
+          {
+            "name": "Distant foe clearing",
+            "text": "The enemy AI SHALL remove a distant ship (set its type to 0 and return) when the normalized distance nrm_sh is greater than or equal to 8 so it does not block player progress.",
+            "scenarios": [
+              {
+                "name": "Distant ship removal",
+                "when": "WHEN foe_ai() is called and the normalized ship distance nrm_sh >= 8",
+                "then": "THEN the enemy object SHALL be removed by setting its O_TYPE to 0 and foe_ai() SHALL return immediately."
+              }
+            ],
+            "evidence": [
+              "src/main.c: static void foe_ai(u8 n) { ... /* A distant ship has left the encounter and must not jam the drive forever. */ if (nrm_sh >= 8) { o[O_TYPE] = 0; return; } ... }"
+            ]
+          },
+          {
+            "name": "Star system metadata",
+            "text": "The program SHALL expose compile-time arrays describing NSYS (12) star systems including names, x/y coordinates, economy and risk values in ROM.",
+            "scenarios": [
+              {
+                "name": "System table presence",
+                "when": "WHEN the code or UI references system metadata (for example during starmap display or price generation)",
+                "then": "THEN the build SHALL include arrays of NSYS entries for names, x/y coordinates, economy and risk that callers can index."
+              }
+            ],
+            "evidence": [
+              "src/main.c: #define NSYS 12 ... static const char *const sys_name[NSYS] = { \"ECHO\", \"KESTREL\", \"VANTA\", \"OMBRA\", \"JUNO\", \"HELIX\", \"ZENITH\", \"PYRE\", \"CALDER\", \"MIRA\", \"NIMBUS\", \"TALOS\" }; static const u8 sys_x[NSYS] = {5,6,9,11,13,15,17,19,20,24,26,26}; static const u8 sys_y[NSYS] = {15,9,13,8,16,11,18,8,14,11,15,7}; static const u8 sys_econ[NSYS] = {2,0,2,1,0,3,3,2,1,0,1,3}; static const u8 sys_risk[NSYS] = {3,0,1,1,2,0,3,2,1,1,3};"
+            ]
+          }
+        ],
+        "design": "The core-game-logic is organized as a small state machine driven from main() and title(). The main menu loop renders textual menu entries and dispatches to high-level subsystems (market, starmap, shipyard, flight) based on the selected index; subsystems communicate progress via globals (cur_sys, dest_sys, dead, won). Game configuration and tuning are held in static ROM data (NSYS, sys_name, sys_x/sys_y, econ/risk arrays). Runtime game objects are stored in a flat objs[] buffer (NOBJ * 32) with accessors/macros (OB(i), obj_set) and are manipulated by gameplay code and assembly-rendering/effect hooks. Enemy behaviour and combat orchestration are implemented in C (foe_ai, kill_foe) and rely on normalized vector state (nrm_x, nrm_sh, etc.) produced by the 3D renderer (gfx3d.s) and frame/NMI code (crt0.s). HUD updates use a hud_dirty bitfield and dedicated lb_* helpers to redraw numeric fields. The build targets cc65/ca65 toolchain and places critical data in ROM/RODATA via pragmas.",
+        "tasks": [
+          {
+            "text": "Implement the main menu loop rendering labels and dispatch logic that calls market(), starmap(), shipyard(), flight(), and cycles difficulty.",
+            "done": true,
+            "evidence": [
+              "src/main.c"
+            ]
+          },
+          {
+            "text": "Implement title() initialisation: clear object table, spawn starting bruiser via obj_set, initialise particle/dust and rotation state, and wait for START/A input.",
+            "done": true,
+            "evidence": [
+              "src/main.c"
+            ]
+          },
+          {
+            "text": "Implement enemy kill handling (kill_foe): award different bounties for T_BRUISER vs others, set message text, clear object slot, increment kills, set g_i, trigger fx_burst() and explosion SFX, and mark HUD credit field dirty.",
+            "done": true,
+            "evidence": [
+              "src/main.c",
+              "src/effects.c"
+            ]
+          },
+          {
+            "text": "Implement foe_ai() logic including the distant-ship check (nrm_sh >= 8) to remove faraway foes and prevent drive jamming; rely on normalized position/state produced by gfx3d.s routines.",
+            "done": true,
+            "evidence": [
+              "src/main.c",
+              "src/gfx3d.s"
+            ]
+          },
+          {
+            "text": "Encode star-system metadata tables (names, coordinates, economy, risk) in ROM and provide automated tests exercising combat edge cases and encounter capacity (see tools/kross-test-combat.js).",
+            "done": true,
+            "evidence": [
+              "src/main.c",
+              "tools/kross-test-combat.js"
+            ]
+          }
+        ]
+      },
+      {
+        "domain": "gfx-3d-renderer",
+        "purpose": "Provide the low-level 3D wireframe drawing core and supporting sprite/starfield helpers used by the game: framebuffer representation and drawing primitives in assembly, exported symbols for C linkage, and sprite occlusion/clearing utilities.",
+        "requirements": [
+          {
+            "name": "Framebuffer layout and storage",
+            "text": "The renderer SHALL store a 192x128 1-bit-per-pixel framebuffer in two buffers in cartridge PRG-RAM, with each buffer split into top and bottom halves stored as 8 planes per half at pages starting $60 + buf*16 + half*8 + (y&7) and byte index ((y>>3)&7)*24 + (x>>3), and with the 24 bytes at offset 192 of each page holding the \"cell touched\" flags.",
+            "scenarios": [
+              {
+                "name": "Draw into buffer",
+                "when": "WHEN the 3D core draws pixels (for example via a line draw), THEN the pixel bits SHALL be written to the PRG-RAM pages computed as page($60 + buf*16 + half*8 + (y&7)) : ((y>>3)&7)*24 + (x>>3) and the cell touched flags SHALL be stored in the 24-byte area at offset 192 of that page, as described in the framebuffer comment.",
+                "then": "Pixels and touched flags are updated in cartridge PRG-RAM according to the page/byte mapping"
+              },
+              {
+                "name": "Top/bottom bitplanes",
+                "when": "WHEN the framebuffer is presented, THEN the top half SHALL be mapped through bitplane 0 and the bottom half SHALL be mapped through bitplane 1 of the same 192 tiles (minimising CHR-RAM usage) as documented in src/gfx3d.s comment.",
+                "then": "Top and bottom halves are represented through separate bitplanes of the same tiles"
+              }
+            ],
+            "evidence": [
+              "src/gfx3d.s (framebuffer comment and page mapping)",
+              "tools/kross-test-render.js (uses draw routines and PRG-RAM slice as framebuffer)"
+            ]
+          },
+          {
+            "name": "Exported assembly API",
+            "text": "The assembly module SHALL export its drawing and object API symbols (including at least _draw_line, _fb_begin, _fb_submit, _fb_reset and the object/table symbols listed via .export in src/gfx3d.s) so they can be referenced and called from C code and test harnesses.",
+            "scenarios": [
+              {
+                "name": "Call drawing entrypoint from emulator/test harness",
+                "when": "WHEN the upper-layer C code or test harness invokes an exported routine (for example _draw_line), THEN the symbol SHALL be available for linkage/call as declared by the .export directives in src/gfx3d.s (e.g. _draw_line, _fb_begin, _fb_submit, _fb_reset, _obj_center, _obj_wire, _obj_norm, _obj_dot, _obj_fwd, _obj_rot, _obj_setid, _rot_setk, _rot_all, _move_all_z, _rsin, _proj_ratio and the data symbols such as _objs and _sintab).",
+                "then": "The exported symbol resolves and may be invoked from C/test harness"
+              },
+              {
+                "name": "C-level extern resolution",
+                "when": "WHEN main.c or effects.c declare externs like objs or sintab, THEN they SHALL correspond to the exported assembly symbols (as shown by the .export and extern declarations).",
+                "then": "C files SHALL refer to the assembly symbols by extern names"
+              }
+            ],
+            "evidence": [
+              "src/gfx3d.s (.export lines listing many exported symbols)",
+              "tools/kross-test-render.js (calls g.call('_draw_line'))",
+              "src/main.c (extern declarations referencing exported symbols)"
+            ]
+          },
+          {
+            "name": "Starfield occlusion and OAM clearing",
+            "text": "The starfield module SHALL provide _fx_starfield_impl to compute circle occlusion for the eight sprite stars using the _oc_x/_oc_y/_oc_r arrays and SHALL provide _fx_clear_sprites which clears sprite entries by writing 240 into the OAM sprite slots.",
+            "scenarios": [
+              {
+                "name": "Clear OAM sprites",
+                "when": "WHEN _fx_clear_sprites is called, THEN it SHALL write 240 into the OAM entries iterating from index 22*4 to 44*4-1 as implemented in src/stars.s (clearing sprite Y bytes to 240).",
+                "then": "OAM sprite slots are cleared by writing the sentinel value 240"
+              },
+              {
+                "name": "Compute star occlusion",
+                "when": "WHEN _fx_starfield_impl is executed, THEN it SHALL read occlusion radii and positions from _oc_r/_oc_x/_oc_y and perform bounding-box rejection and normalization (no 32-bit multiplies) as implemented in src/stars.s.",
+                "then": "Occlusion checks read occlusion arrays and perform bounding and normalization steps"
+              }
+            ],
+            "evidence": [
+              "src/stars.s (.export _fx_starfield_impl, _fx_clear_sprites and implementation)",
+              "src/stars.s (uses _oc_x, _oc_y, _oc_r arrays and zero-page temporaries)"
+            ]
+          },
+          {
+            "name": "Exported data tables and object array",
+            "text": "The 3D core SHALL expose data symbols such as _objs and _sintab for use by C code and the effects subsystem so that high-level code can read/write object state and lookup tables provided by the assembly module.",
+            "scenarios": [
+              {
+                "name": "C code reads object array",
+                "when": "WHEN the game logic in main.c or effects.c references objs, sintab or other tables, THEN those references SHALL resolve to the exported symbols from the assembly 3D core (as listed in .export directives).",
+                "then": "C code SHALL be able to access the object array and tables provided by the 3D core"
+              },
+              {
+                "name": "Shared 3D routines used by effects",
+                "when": "WHEN effects.c calls obj_center or other routines, THEN those SHALL be provided by the assembly exports (obj_center exported in src/gfx3d.s and declared extern in effects.c).",
+                "then": "Effects code SHALL call into the 3D core routines"
+              }
+            ],
+            "evidence": [
+              "src/gfx3d.s (.export _objs, _sintab and other table symbols)",
+              "src/main.c (extern u8 objs[NOBJ * 32]; extern const u8 sintab[17];)",
+              "src/effects.c (extern declarations and usage of obj_center and shared 3D routines)"
+            ]
+          }
+        ],
+        "design": "The gfx-3d-renderer is implemented in 6502 assembly for tight control and performance; it stores a 192x128, 1-bit-per-pixel framebuffer in cartridge PRG-RAM, arranged as 24x16 8x8 cells and using two full buffers (top/bottom halves are stored as separate plane pages). To minimise CHR-RAM usage the top half of the view is exposed through bitplane 0 and the bottom half through bitplane 1 of the same 192 tiles (see framebuffer layout comment in src/gfx3d.s). The assembly module exports a compact API of symbols (drawing, framebuffer control and object manipulation) for linkage from C code; C files (main.c, effects.c) use these extern symbols. Starfield and sprite helpers are implemented as separate assembly routines: _fx_starfield_impl computes circle occlusion against eight sprite stars using zero-page temporaries and occlusion arrays (_oc_x/_oc_y/_oc_r) while _fx_clear_sprites writes the OAM clear value directly into sprite RAM. The code favours zero-page allocation for hot variables and uses tables (sine table, fx tables) included at assembly-time for integer math without 32-bit multiplies.",
+        "tasks": [
+          {
+            "text": "Implement the framebuffer layout, zero-page temporaries and the page/byte mapping comment in src/gfx3d.s so the renderer stores a 192x128 1bpp framebuffer split into two buffers and top/bottom halves as described.",
+            "done": true,
+            "evidence": [
+              "src/gfx3d.s"
+            ]
+          },
+          {
+            "text": "Define and export the assembly API symbols (drawing primitives, framebuffer control, object routines and data symbols) via .export directives so they are callable from C and test harnesses.",
+            "done": true,
+            "evidence": [
+              "src/gfx3d.s",
+              "src/gfx3d.s (.export lines)"
+            ]
+          },
+          {
+            "text": "Implement starfield helper routines: _fx_starfield_impl for circle occlusion using _oc_x/_oc_y/_oc_r and _fx_clear_sprites to clear OAM entries (writing sentinel 240) as implemented in src/stars.s.",
+            "done": true,
+            "evidence": [
+              "src/stars.s"
+            ]
+          },
+          {
+            "text": "Add C-side extern declarations and callers (main.c and effects.c) for the assembly-provided symbols (objs, sintab, obj_center and other shared 3D routines) so the game logic and effects can invoke the renderer and helpers.",
+            "done": true,
+            "evidence": [
+              "src/main.c",
+              "src/effects.c"
+            ]
+          },
+          {
+            "text": "Provide a small test harness (tools/kross-test-render.js) that exercises draw-line/clip behaviour and inspects the PRG-RAM framebuffer slice to validate that drawing writes into the expected PRG-RAM region.",
+            "done": true,
+            "evidence": [
+              "tools/kross-test-render.js"
+            ]
+          }
+        ]
+      },
+      {
+        "domain": "audio-music",
+        "purpose": "Provide a compact NES music driver and a generator for song data used by the game. The driver exposes a small API to request playback and a tick function to advance music playback each NMI; the generator emits note tables and encoded tracks consumed by the driver.",
+        "requirements": [
+          {
+            "name": "Exported driver API",
+            "text": "The assembly SHALL export music_tick and _music_play so other code can call the tick handler and request playback.",
+            "scenarios": [
+              {
+                "name": "Symbols available to linker/runtime",
+                "when": "WHEN the build exports assembly symbols, THEN the symbols music_tick and _music_play SHALL be available for other modules to call.",
+                "then": "WHEN the build exports assembly symbols, THEN the symbols music_tick and _music_play SHALL be available for other modules to call."
+              },
+              {
+                "name": "Caller uses playback API",
+                "when": "WHEN game code invokes _music_play, THEN the symbol must exist and accept the song request encoding documented in the driver.",
+                "then": "WHEN game code invokes _music_play, THEN the symbol must exist and accept the song request encoding documented in the driver."
+              }
+            ],
+            "evidence": [
+              "src/music.s"
+            ]
+          },
+          {
+            "name": "Song request encoding",
+            "text": "The driver SHALL encode a requested song in the zeropage byte _mus_req as song_number + 1, with the special value $FF representing stop/silence.",
+            "scenarios": [
+              {
+                "name": "Request a valid song",
+                "when": "WHEN _music_play is called with a song index value X in 0..N-1, THEN the driver SHALL store X+1 into _mus_req (the request slot).",
+                "then": "WHEN _music_play is called with a song index value X in 0..N-1, THEN the driver SHALL store X+1 into _mus_req (the request slot)."
+              },
+              {
+                "name": "Request silence/stop",
+                "when": "WHEN _music_play is called with the value $FF, THEN the driver SHALL set _mus_req to $FF so that on the next music_tick the driver will clear mus_on and silence playback.",
+                "then": "WHEN _music_play is called with the value $FF, THEN the driver SHALL set _mus_req to $FF so that on the next music_tick the driver will clear mus_on and silence playback."
+              }
+            ],
+            "evidence": [
+              "src/music.s"
+            ]
+          },
+          {
+            "name": "Track data format",
+            "text": "Song and track data SHALL be represented as [note, length] byte pairs, with note value 0 indicating a rest and 0xFF acting as the loop/terminator marker.",
+            "scenarios": [
+              {
+                "name": "Generator emits track pairs",
+                "when": "WHEN tools/gen_music.py emits track data, THEN each track SHALL be encoded as successive note,length pairs and terminated by 0xFF.",
+                "then": "WHEN tools/gen_music.py emits track data, THEN each track SHALL be encoded as successive note,length pairs and terminated by 0xFF."
+              },
+              {
+                "name": "Driver reads notes and lengths",
+                "when": "WHEN the music driver reads track bytes from memory, THEN it SHALL interpret the bytes as note,length pairs with note 0 meaning rest and 0xFF indicating loop/end.",
+                "then": "WHEN the music driver reads track bytes from memory, THEN it SHALL interpret the bytes as note,length pairs with note 0 meaning rest and 0xFF indicating loop/end."
+              }
+            ],
+            "evidence": [
+              "src/music.s",
+              "tools/gen_music.py"
+            ]
+          },
+          {
+            "name": "APU channel ownership",
+            "text": "The music subsystem SHALL reserve pulse 2 for the lead voice and the triangle for bass, leaving pulse 1 and noise free for SFX.",
+            "scenarios": [
+              {
+                "name": "Music occupies lead/bass channels",
+                "when": "WHEN music is playing, THEN the driver SHALL control pulse 2 (lead) and the triangle (bass) channels for the music.",
+                "then": "WHEN music is playing, THEN the driver SHALL control pulse 2 (lead) and the triangle (bass) channels for the music."
+              },
+              {
+                "name": "SFX use remaining channels",
+                "when": "WHEN sound effects are played by game code, THEN pulse 1 and noise SHALL remain available for SFX (not owned by the music driver).",
+                "then": "WHEN sound effects are played by game code, THEN pulse 1 and noise SHALL remain available for SFX (not owned by the music driver)."
+              }
+            ],
+            "evidence": [
+              "src/music.s",
+              "src/main.c"
+            ]
+          }
+        ],
+        "design": "The music subsystem is a tiny NES music driver implemented in 6502 assembly and a small Python tool that generates song data. The driver exports two symbols: music_tick (to be called from the NMI/tick path) and _music_play (caller-facing API to request a song). Runtime state and per-channel pointers live in zeropage variables (mus_ptr, mus_p, mus_tick, mus_tempo, mus_duty, mus_on, _mus_req, etc.). Song definitions and note/period tables are generated by tools/gen_music.py into build/music.inc and included into the assembly via .include \"../build/music.inc\". The song data format produced by the tool is a sequence of [note, length] pairs terminated with 0xFF; generator-level song metadata (tempo, duty) is present and the assembly driver reads initial bytes as tempo/duty and then per-channel track data via mus_ptr. The driver reserves specific APU channels: pulse 2 (driver channel 0) for lead and triangle (driver channel 1) for bass; pulse 1 and noise are left free for SFX, as documented in source comments.",
+        "tasks": [
+          {
+            "text": "Implement the 6502 assembly music driver exposing music_tick and _music_play and declaring zeropage state (mus_ptr, mus_p, mus_tick, mus_tempo, mus_duty, mus_on, _mus_req).",
+            "done": true,
+            "evidence": [
+              "src/music.s"
+            ]
+          },
+          {
+            "text": "Create a generator (tools/gen_music.py) that encodes notes into integer indices, assembles tracks as note:length pairs and appends 0xFF terminators for inclusion into the assembly build.",
+            "done": true,
+            "evidence": [
+              "tools/gen_music.py"
+            ]
+          },
+          {
+            "text": "Include the generated music.inc in the assembly build (via .include \"../build/music.inc\") so the driver can read tempo/duty and per-track data at runtime.",
+            "done": true,
+            "evidence": [
+              "src/music.s"
+            ]
+          },
+          {
+            "text": "Add a runtime test harness that exercises audio generation and asserts non-silent audio for several tracks (the test invokes the music request and runs frames while collecting audio samples).",
+            "done": true,
+            "evidence": [
+              "tools/kross-test-rom.js"
+            ]
+          },
+          {
+            "text": "Document and implement the channel ownership convention in the engine (comments and code show effects use pulse1/noise while music owns pulse2/triangle).",
+            "done": true,
+            "evidence": [
+              "src/main.c"
+            ]
+          }
+        ]
+      },
+      {
+        "domain": "nes-runtime",
+        "purpose": "Provide the low-level startup, MMC1 mapper initialization and PRG-bank switching glue so the game runs on MMC1/mapper-1 ROM images with 64K PRG and CHR-RAM. Export runtime symbols and embed CHR blobs used by the PPU and game code.",
+        "requirements": [
+          {
+            "name": "ROM header and mapper identification",
+            "text": "The ROM SHALL contain an iNES header that declares 4 x 16K PRG banks, zero CHR-ROM (CHR-RAM), and mapper 1 with the battery bit set as emitted in src/crt0.s.",
+            "scenarios": [
+              {
+                "name": "ROM image loaded by emulator",
+                "when": "WHEN the ROM is read by an NES emulator, the NES header bytes emitted in crt0.s are used to describe the cartridge layout",
+                "then": ""
+              },
+              {
+                "name": "Mapper and PRG-RAM presence validated",
+                "when": "WHEN test harness or emulator inspects the loaded ROM, the header flags SHALL cause the mapper type to be reported as mapper 1 and PRG-RAM (battery) to be enabled",
+                "then": ""
+              }
+            ],
+            "evidence": [
+              "src/crt0.s",
+              "README.md",
+              "tools/kross-test-rom.js"
+            ]
+          },
+          {
+            "name": "MMC1 reset and control initialization on reset",
+            "text": "On reset the startup code SHALL reset the MMC1 shift register by writing 0x80 to $8000 and SHALL program the MMC1 control by writing the value 0x0E to $8000 via the MMC1 macro sequence shown in src/crt0.s.",
+            "scenarios": [
+              {
+                "name": "Power-on reset executes MMC1 reset",
+                "when": "WHEN the reset label in crt0.s runs at power-on, it SHALL write 0x80 to $8000 to reset the MMC1 shift register",
+                "then": ""
+              },
+              {
+                "name": "MMC1 control configured",
+                "when": "WHEN the MMC1 reset sequence is followed, the reset code SHALL write the control byte 0x0E to $8000 using the MMC1 macro sequence (multiple STA $8000/LSR steps) to set mirroring/PRG/CHR mode as in src/crt0.s",
+                "then": ""
+              }
+            ],
+            "evidence": [
+              "src/crt0.s"
+            ]
+          },
+          {
+            "name": "PRG bank switching mechanism and FXCALL wrapper",
+            "text": "PRG bank switching SHALL be performed by the select_bank routine which issues multiple STA $E000 stores with LSR between them, and the FXCALL wrapper SHALL switch to the banked implementation (A=1/jsr select_bank), call it, then restore the bank (A=0/jmp select_bank) as defined in src/banks.s.",
+            "scenarios": [
+              {
+                "name": "Selecting a PRG bank",
+                "when": "WHEN select_bank is invoked with A containing the bank-control bits, it SHALL perform a sequence of STA $E000 separated by LSR instructions (five stores) to drive the mapper's shift-register writes as implemented in src/banks.s",
+                "then": ""
+              },
+              {
+                "name": "Calling banked implementations",
+                "when": "WHEN a banked FXCALL-wrapped function is invoked, the wrapper SHALL set A=1 and call select_bank to switch into the implementation bank, jsr the implementation, then set A=0 and jump to select_bank to restore the previous bank",
+                "then": ""
+              }
+            ],
+            "evidence": [
+              "src/banks.s"
+            ]
+          },
+          {
+            "name": "Embedded CHR assets",
+            "text": "The build SHALL embed CHR binary blobs into the ROM: build/chr_bg.bin at symbol _chr_bg and build/chr_spr.bin at symbol _chr_spr via .incbin in src/crt0.s.",
+            "scenarios": [
+              {
+                "name": "CHR background inclusion",
+                "when": "WHEN the assembly is linked, the background CHR binary SHALL be included into the ROM at symbol _chr_bg via .incbin of build/chr_bg.bin",
+                "then": ""
+              },
+              {
+                "name": "CHR sprite inclusion",
+                "when": "WHEN the assembly is linked, the sprite CHR binary SHALL be included into the ROM at symbol _chr_spr via .incbin of build/chr_spr.bin",
+                "then": ""
+              }
+            ],
+            "evidence": [
+              "src/crt0.s"
+            ]
+          },
+          {
+            "name": "Exported startup and runtime symbols",
+            "text": "The startup module SHALL export __STARTUP__ (absolute = 1) and SHALL export runtime helper symbols and zero-page symbols (for example _ppu_wait_nmi, _pad_poll, _vbuf, _chr_bg, _chr_spr and those declared with .exportzp) as declared in src/crt0.s.",
+            "scenarios": [
+              {
+                "name": "Startup symbol available to linker",
+                "when": "WHEN the assembly exports symbols, the symbol __STARTUP__ SHALL be exported as an absolute symbol as declared in crt0.s",
+                "then": ""
+              },
+              {
+                "name": "Runtime helpers exported",
+                "when": "WHEN other code links against the runtime, symbols like _ppu_wait_nmi, _pad_poll, _vbuf, _chr_bg, _chr_spr and zero-page exports declared with .exportzp SHALL be available for external linkage as indicated in crt0.s",
+                "then": ""
+              }
+            ],
+            "evidence": [
+              "src/crt0.s"
+            ]
+          }
+        ],
+        "design": "This runtime implements NES MMC1 (mapper 1, SNROM-style) startup and PRG-bank switching in 6502 assembly. The ROM header is emitted in crt0.s and marks the image as 4x16K PRG with CHR-RAM and battery-backed PRG-RAM. On reset the code performs the MMC1 reset and control writes via a small MMC1 macro that repeatedly stores to $8000 to clock the mapper shift register. PRG bank switching at runtime is done by repeated STA $E000 stores driven by select_bank (which shifts A between stores); FXCALL is a calling convention wrapper that sets A=1 and jsr select_bank to switch into the bank containing an implementation, calls the banked implementation, then restores A=0 and jumps to select_bank to switch back. CHR asset blobs are embedded with .incbin into named symbols _chr_bg and _chr_spr. The fixed/always-present core (NMI, music, vectors, 3D core and trampolines) is placed in the fixed last 16K bank as noted in comments.",
+        "tasks": [
+          {
+            "text": "Emit iNES header declaring 4 PRG banks, CHR-RAM and mapper 1 with battery bit (implemented in the HEADER segment of src/crt0.s).",
+            "done": true,
+            "evidence": [
+              "src/crt0.s"
+            ]
+          },
+          {
+            "text": "Implement reset sequence that resets and configures MMC1: write 0x80 to $8000 then issue MMC1 control writes (implemented by the MMC1 macro and reset label in src/crt0.s).",
+            "done": true,
+            "evidence": [
+              "src/crt0.s"
+            ]
+          },
+          {
+            "text": "Implement select_bank routine and FXCALL macro to perform PRG bank switches and provide banked-call wrappers for FX and game subsystems (implemented in src/banks.s).",
+            "done": true,
+            "evidence": [
+              "src/banks.s"
+            ]
+          },
+          {
+            "text": "Embed CHR assets into the ROM via .incbin into symbols _chr_bg and _chr_spr (see .incbin directives in src/crt0.s).",
+            "done": true,
+            "evidence": [
+              "src/crt0.s"
+            ]
+          },
+          {
+            "text": "Provide deterministic JSNES-based runtime checks that validate mapper type, basic PPU output and that the ROM boots (the repository includes test harness scripts to exercise the built novadrift.nes and assert mapper and screen contents).",
+            "done": false,
+            "evidence": [
+              "tools/kross-test-rom.js",
+              "tools/kross-test-player.js"
+            ]
+          }
+        ]
+      },
+      {
+        "domain": "web-player-and-tests",
+        "purpose": "Provide an offline browser player and Node-based test harnesses to run the generated NOVA DRIFT NES player in a deterministic environment, and to exercise the linked ROM (symbol resolution, frame capture and routine invocation) from host tooling.",
+        "requirements": [
+          {
+            "name": "Pages identity and packaging",
+            "text": "The generated play/index HTML pages SHALL be identical files and SHALL include a downloadable novadrift.nes anchor.",
+            "scenarios": [
+              {
+                "name": "Verify pages are identical",
+                "when": "WHEN the Node harness reads both files and compares them",
+                "then": "THEN the test harness will assert that index.html equals play.html and fail if they differ"
+              },
+              {
+                "name": "Offline player contains ROM download link",
+                "when": "WHEN the harness inspects the generated HTML for href=\"novadrift.nes\" download=\"novadrift.nes\"",
+                "then": "THEN the test harness will find a novadrift.nes download anchor and pass the regex check"
+              }
+            ],
+            "evidence": [
+              "tools/kross-test-player.js",
+              "tools/make_player.py",
+              "play.html",
+              "index.html"
+            ]
+          },
+          {
+            "name": "Deterministic browser API for player scripts",
+            "text": "The Node test harness SHALL provide a minimal deterministic browser-like environment (document.getElementById -> screen with getContext/putImageData, AudioContext stub, performance.now/requestAnimationFrame, navigator.getGamepads, and localStorage backed by a Map) so embedded player scripts can render frames and receive input deterministically.",
+            "scenarios": [
+              {
+                "name": "Rendering produces frame draw calls",
+                "when": "WHEN the harness runs the embedded player script for a fixed number of virtual frames using run(180)",
+                "then": "THEN the harness asserts that the fake canvas putImageData was called enough times (draws>100) to indicate rendering occurred"
+              },
+              {
+                "name": "Input events are delivered",
+                "when": "WHEN the harness invokes key('keydown', ...) / key('keyup', ...) or click(id) to trigger registered listeners",
+                "then": "THEN the embedded player observes key events / clicks via the harness' events table and element .events handlers"
+              }
+            ],
+            "evidence": [
+              "tools/kross-test-player.js"
+            ]
+          },
+          {
+            "name": "ROM symbol resolution and address access",
+            "text": "The ROM test tool SHALL parse build/novadrift.dbg and build/novadrift.lbl to populate a symbol table and SHALL allow callers to resolve symbols to addresses and read memory at those addresses via Game.address and Game.get.",
+            "scenarios": [
+              {
+                "name": "Symbols parsed from debug files",
+                "when": "WHEN tools/kross-test-rom.js parses the .dbg and .lbl files and builds the symbols map",
+                "then": "THEN the Game.address(name) call returns a numeric address for named symbols parsed from build/novadrift.dbg or build/novadrift.lbl"
+              },
+              {
+                "name": "Memory reads by symbol or address",
+                "when": "WHEN a test uses Game.get with a symbol name or numeric address",
+                "then": "THEN Game.get(s|addr, bytes) will read memory at the resolved address"
+              }
+            ],
+            "evidence": [
+              "tools/kross-test-rom.js",
+              "build/novadrift.dbg",
+              "build/novadrift.lbl",
+              "novadrift.nes"
+            ]
+          },
+          {
+            "name": "Isolated ROM routine invocation",
+            "text": "The Game helper in tools/kross-test-rom.js SHALL provide an isolated call(s,a,x) mechanism that sets CPU registers, installs an RTS sentinel, runs the emulator, and returns a composed result after the routine returns.",
+            "scenarios": [
+              {
+                "name": "Invoke a ROM routine until return",
+                "when": "WHEN Game.call is used to invoke an in-ROM routine: it sets registers, pushes an RTS sentinel, sets REG_PC to the routine address and emulates until PC==0x5fff",
+                "then": "THEN the Game.call(s,a,x) helper will run NES CPU emulation until the synthetic RTS sentinel at 0x5fff is reached and return the accumulator/X composite"
+              }
+            ],
+            "evidence": [
+              "tools/kross-test-rom.js"
+            ]
+          }
+        ],
+        "design": "The repository produces a self-contained offline web player (index.html / play.html) by embedding JSNES and the ROM bytes into a generated page (tools/make_player.py). The same HTML is used both for the interactive index and the offline player (tools/make_player.py writes index.html and play.html). Test harnesses run the embedded player code in Node by extracting inline <script> blocks from the generated page and executing the last script in a vm.Context (tools/kross-test-player.js). The Node harness provides deterministic, minimal browser-like stubs: a document/getElementById that returns a fake canvas with getContext producing createImageData/putImageData, an AudioContext stub, performance.now and a requestAnimationFrame replacement, navigator.getGamepads, localStorage backed by a Map, and an events table for addEventListener to simulate keyboard/clicks. A separate ROM-level test tool (tools/kross-test-rom.js) parses build/novadrift.dbg and build/novadrift.lbl to build a symbol table, instantiates jsnes.NES with an onFrame callback to capture frames, and offers helpers to run frames, read memory by symbol/address, and invoke ROM routines by setting CPU state and pushing an RTS sentinel. Tests invoked in the main block of tools/kross-test-rom.js assert mapper type, on-screen text, PPU VRAM bytes, and non-empty frames before saving screenshots.",
+        "tasks": [
+          {
+            "text": "Generate the offline web player pages (index.html and play.html) by embedding JSNES and the ROM into a single HTML template and write both files identically (tools/make_player.py produced play.html and index.html).",
+            "done": true,
+            "evidence": [
+              "tools/make_player.py",
+              "play.html",
+              "index.html"
+            ]
+          },
+          {
+            "text": "Implement a Node-based player test harness that extracts inline <script> blocks from the generated page, executes the last script inside a vm.Context, and supplies deterministic browser stubs (canvas, AudioContext, performance/requestAnimationFrame, localStorage, navigator.getGamepads).",
+            "done": true,
+            "evidence": [
+              "tools/kross-test-player.js"
+            ]
+          },
+          {
+            "text": "Add deterministic rendering verification: stub canvas.getContext/putImageData to count draws and assert a minimum number of draws after a fixed simulated run to confirm the player renders frames.",
+            "done": true,
+            "evidence": [
+              "tools/kross-test-player.js"
+            ]
+          },
+          {
+            "text": "Implement a ROM exercise tool that parses build/novadrift.dbg and build/novadrift.lbl to build a symbol map, instantiates jsnes.NES with an onFrame callback, and exposes helpers to run frames, read memory by symbol/address, and call ROM routines.",
+            "done": true,
+            "evidence": [
+              "tools/kross-test-rom.js",
+              "build/novadrift.dbg",
+              "build/novadrift.lbl"
+            ]
+          },
+          {
+            "text": "Add runtime checks in the ROM test tool main block to validate mapper type, on-screen title text, PPU VRAM expected bytes and that the screen buffer contains non-zero pixels; fail the run if any assertion does not hold.",
+            "done": true,
+            "evidence": [
+              "tools/kross-test-rom.js"
+            ]
+          }
+        ]
+      }
+    ],
+    "summary": "Реконструировано доменов: 5; требований: 22"
+  },
+  "critique": {
+    "ok": false,
+    "fidelity_score": 0.89,
+    "coverage_score": 0.9,
+    "issues": [
+      {
+        "domain": "core-game-logic",
+        "kind": "fabricated",
+        "detail": "The tasks / evidence for the core-game-logic mention tools/kross-test-combat.js as supporting evidence for combat/encounter tests, but that file is not present in the provided candidate file list. The claim of an automated test file named tools/kross-test-combat.js is not backed by the supplied repository snapshot.",
+        "suggestion": "Either supply the referenced tools/kross-test-combat.js file or remove the specific filename from the evidence. If the test exists under a different name (e.g. tools/kross-test-rom.js), update the spec evidence to reference the actual file and show the test exercising the claimed combat edge cases."
+      },
+      {
+        "domain": "gfx-3d-renderer",
+        "kind": "malformed",
+        "detail": "The gfx-3d-renderer requirement titled 'Exported data tables and object array' is truncated in the spec: the WHEN/THEN text is cut off ('WHEN the game logic in main'). Because the requirement lacks a complete WHEN→THEN scenario it is malformed and cannot be fully validated against the code.",
+        "suggestion": "Restore the full requirement text including the WHEN and THEN clauses so the behavior being claimed can be validated (for example: WHEN C code reads/writes object array, THEN exported symbols _objs/_sintab etc. must be available and match the expected layout)."
+      },
+      {
+        "domain": "core-game-logic / gfx-3d-renderer",
+        "kind": "unsupported",
+        "detail": "The reconstructed design text asserts the build targets and toolchain (cc65/ca65) and the use of pragmas to place data in ROM/RODATA, but the provided evidence is limited to assembly and C files and does not explicitly show build configuration, pragmas or toolchain-specific directives.",
+        "suggestion": "Add explicit build files (Makefile, ca65/cc65 config, or build scripts) or point to pragmas/attributes in the source that demonstrate cc65/ca65 usage and placement of data in ROM/RODATA. If the claim is only an implementation note, tone it down or supply concrete evidence."
+      }
+    ],
+    "summary": "Overall the reconstructed specifications have strong fidelity to the code for the major requirements in core-game-logic and gfx-3d-renderer: menu dispatch, title initialization, enemy kill handling, distant-foe removal, star-system tables, framebuffer layout comments, exported assembly API, and starfield sprite routines are all present and evidenced in the sources. However, a referenced test file is missing from the provided files (fabricated evidence), one gfx-3d requirement is malformed (truncated WHEN/THEN), and the claim about the exact build toolchain/pragmas is not explicitly supported by the snapshot. Because of the fabricated and malformed issues, ok is false. Fix the missing/incorrect evidence and restore the truncated requirement to reach a fully clean validation."
+  },
+  "a2a": [
+    {
+      "sender": "spec-author",
+      "receiver": "validator",
+      "performative": "inform",
+      "taskId": "014014cef1ed",
+      "state": "working",
+      "payload": {
+        "domains": [
+          "core-game-logic",
+          "gfx-3d-renderer",
+          "audio-music",
+          "nes-runtime",
+          "web-player-and-tests"
+        ]
+      },
+      "ts": 1795880045.9503474
+    },
+    {
+      "sender": "validator",
+      "receiver": "spec-author",
+      "performative": "input-required",
+      "taskId": "014014cef1ed",
+      "state": "input-required",
+      "payload": {
+        "need": "critique"
+      },
+      "ts": 1795880045.950351
+    },
+    {
+      "sender": "spec-author",
+      "receiver": "validator",
+      "performative": "critique",
+      "taskId": "64ef05e46bfd",
+      "state": "completed",
+      "payload": {
+        "ok": false,
+        "issues": 4
+      },
+      "ts": 1795880070.1581426
+    },
+    {
+      "sender": "spec-author",
+      "receiver": "validator",
+      "performative": "inform",
+      "taskId": "e2399977b287",
+      "state": "working",
+      "payload": {
+        "domains": [
+          "core-game-logic",
+          "gfx-3d-renderer",
+          "audio-music",
+          "nes-runtime",
+          "web-player-and-tests"
+        ]
+      },
+      "ts": 1795880303.5710263
+    },
+    {
+      "sender": "validator",
+      "receiver": "spec-author",
+      "performative": "input-required",
+      "taskId": "e2399977b287",
+      "state": "input-required",
+      "payload": {
+        "need": "critique"
+      },
+      "ts": 1795880303.57103
+    },
+    {
+      "sender": "spec-author",
+      "receiver": "validator",
+      "performative": "critique",
+      "taskId": "a2c7762b0896",
+      "state": "completed",
+      "payload": {
+        "ok": false,
+        "issues": 3
+      },
+      "ts": 1795880323.2848854
+    }
+  ],
+  "log": [
+    "[18:29:47] ════ ЗАПУСК openspec-archaeologist 0.1.0 ════",
+    "[18:29:47]   цель: https://github.com/Rai220/astra_elite",
+    "[18:29:47]   провайдер: litellm",
+    "[18:29:47]   модель (strong): gpt-5-mini",
+    "[18:29:47]   модель (fast): gpt-5-mini",
+    "[18:29:47]   max_tokens / timeout / retries: 16384 / 120.0s / 1",
+    "[18:29:47]   budget_usd: None",
+    "[18:29:47]   embeddings: text-embedding-3-small",
+    "[18:29:47]   verbose: False",
+    "[18:29:47] ▶ START clone_repo  ⇐ tools.clone_repo  (https://github.com/Rai220/astra_elite)",
+    "[18:29:47] ■ END   clone_repo  (archaeo-yjtstvz0)",
+    "[18:29:47] ▶ START build_rag_index  ⇐ tools.CodeIndex.build  (/tmp/archaeo-yjtstvz0)",
+    "[18:29:55] ■ END   build_rag_index  (чанков=131)",
+    "[18:29:55] ▶ START [#1] explore  ⇐ crew.explorer.explore  (критерий 1 — LangGraph-узел / состояние)",
+    "[Explorer] 33 файлов, языки: .js, .s, .py, (none), .html, .md; точек входа ~5; тестов ~7",
+    "[18:29:55] ■ END   explore  (33 файлов, языки: .js, .s, .py, (none), .html, .md; точек входа ~5; тестов ~7)  +0 tok  0.0s",
+    "[18:29:55] • Σ накоплено: tokens=0  $0.0000  t=0s",
+    "[18:29:55] ▶ START [#2] analyze  ⇐ crew.analyst.analyze  (критерии 1,2 — structured-генерация + Router)",
+    "[18:30:11] · LLM gpt-5-mini  in=2120 out=2534 total=4654  $0.0056  16.0s  finish=stop",
+    "[18:30:11] · llm.structured  (→ DomainMap)",
+    "[Analyst] домены (5): core-game-logic, gfx-3d-renderer, audio-music, nes-runtime, web-player-and-tests",
+    "[Router] доменов=5 → ветка 'spec_author'",
+    "[18:30:11] ■ END   analyze  (доменов=5)  +4654 tok  16.0s",
+    "[18:30:11] • Σ накоплено: tokens=4654  $0.0056  t=16s",
+    "[18:30:11] ▶ START [#3] spec_author  ⇐ crew.spec_author.spec_author  (критерии 4,5 — A2A + tool-calls (RAG))",
+    "[18:30:11] • домен 1/5: core-game-logic",
+    "[18:30:11] · RAG \"core-game-logic Core game loop and high-level game logic: state machine for menus and in-space gameplay, trading/shipyard/market interactions, combat orchestration and effect hooks called from C/assembly boundary. This is where the game's rules, progression (credits, fuel, cargo, difficulty modes) and gameplay flow are implemented.\"  → 4 hits: tools/kross-test-rom.js(0.50), tools/kross-test-rom.js(0.48), src/main.c(0.47), src/main.c(0.47)",
+    "[18:30:11] · llm.call_tools  (домен=core-game-logic)",
+    "[18:30:15] · LLM gpt-5-mini  in=307 out=247 total=554  $0.0006  3.6s  finish=tool_calls",
+    "[18:30:16] · RAG \"combat\"  → 3 hits: tools/kross-test-combat.js(0.37), tools/kross-test-combat.js(0.35), tools/kross-test-rom.js(0.35)",
+    "[18:30:16] · tool search_code({'query': 'combat'})  → 2494 chars  0.75s",
+    "[18:30:16] · tool read_file({'rel_path': 'README.md'})  → 14036 chars  0.00s",
+    "[18:30:28] · LLM gpt-5-mini  in=3322 out=1649 total=4971  $0.0041  11.8s  finish=stop",
+    "[18:30:28] · llm.structured  (→ SpecDraft (core-game-logic))",
+    "[18:31:00] · LLM gpt-5-mini  in=4289 out=4639 total=8928  $0.0103  32.8s  finish=stop",
+    "[18:31:00] • домен 2/5: gfx-3d-renderer",
+    "[18:31:01] · RAG \"gfx-3d-renderer 3D wireframe rendering and visual presentation: perspective projection, ship/station/planet drawing, radar and starfield, plus low-level NES rendering helpers implemented in assembly. This subsystem produces the frame buffers / tiles used by the game loop.\"  → 4 hits: src/gfx3d.s(0.57), src/effects.c(0.56), src/main.c(0.55), tools/kross-test-render.js(0.54)",
+    "[18:31:01] · llm.call_tools  (домен=gfx-3d-renderer)",
+    "[18:31:05] · LLM gpt-5-mini  in=294 out=312 total=606  $0.0007  4.0s  finish=tool_calls",
+    "[18:31:05] · RAG \"perspective\"  → 3 hits: tools/kross-test-faces.js(0.34), src/gfx3d.s(0.31), src/main.c(0.30)",
+    "[18:31:05] · tool search_code({'query': 'perspective'})  → 2465 chars  0.44s",
+    "[18:31:05] · tool read_file({'rel_path': 'README.md'})  → 14036 chars  0.00s",
+    "[18:31:18] · LLM gpt-5-mini  in=3332 out=1632 total=4964  $0.0041  12.7s  finish=stop",
+    "[18:31:18] · llm.structured  (→ SpecDraft (gfx-3d-renderer))",
+    "[18:31:44] · LLM gpt-5-mini  in=4383 out=4000 total=8383  $0.0091  26.2s  finish=stop",
+    "[18:31:44] • домен 3/5: audio-music",
+    "[18:31:45] · RAG \"audio-music Audio and music subsystem: music/sound effects driver code running on the NES target and tools to author/compile music data. Responsible for the in-game themes and SFX playback used by the game.\"  → 4 hits: src/music.s(0.51), tools/kross-test-rom.js(0.51), tools/kross-test-player.js(0.50), src/main.c(0.48)",
+    "[18:31:45] · llm.call_tools  (домен=audio-music)",
+    "[18:31:49] · LLM gpt-5-mini  in=275 out=316 total=591  $0.0007  3.7s  finish=tool_calls",
+    "[18:31:49] · tool read_file({'rel_path': 'src/music.s'})  → 3178 chars  0.00s",
+    "[18:31:49] · tool read_file({'rel_path': 'tools/gen_music.py'})  → 3345 chars  0.00s",
+    "[18:32:01] · LLM gpt-5-mini  in=3028 out=1696 total=4724  $0.0041  12.3s  finish=stop",
+    "[18:32:01] · llm.structured  (→ SpecDraft (audio-music))",
+    "[18:32:32] · LLM gpt-5-mini  in=3924 out=4337 total=8261  $0.0097  30.7s  finish=stop",
+    "[18:32:32] • домен 4/5: nes-runtime",
+    "[18:32:32] · RAG \"nes-runtime NES runtime & banked ROM layout: startup/CRT0, bank switching and other low-level NES-specific glue (mapper / PRG/CHR considerations) that the game relies on to run on an MMC1/mapper-1 ROM image.\"  → 4 hits: src/crt0.s(0.65), tools/kross-test-rom.js(0.61), tools/kross-test-player.js(0.61), tools/kross-test-rom.js(0.60)",
+    "[18:32:32] · llm.call_tools  (домен=nes-runtime)",
+    "[18:32:38] · LLM gpt-5-mini  in=285 out=510 total=795  $0.0011  6.0s  finish=tool_calls",
+    "[18:32:38] · tool read_file({'rel_path': 'src/crt0.s'})  → 6726 chars  0.00s",
+    "[18:32:38] · tool read_file({'rel_path': 'src/banks.s'})  → 2433 chars  0.00s",
+    "[18:32:57] · LLM gpt-5-mini  in=3019 out=2902 total=5921  $0.0066  19.2s  finish=stop",
+    "[18:32:57] · llm.structured  (→ SpecDraft (nes-runtime))",
+    "[18:33:19] · LLM gpt-5-mini  in=3985 out=3082 total=7067  $0.0072  21.8s  finish=stop",
+    "[18:33:19] • домен 5/5: web-player-and-tests",
+    "[18:33:20] · RAG \"web-player-and-tests Browser player and test harnesses: HTML entry points and JS/Python test utilities used to run the ROM in-browser and to exercise subsystems (render, player, faces, effects, ROM tests). This includes the play/index pages and the kross-* test scripts that exercise behaviour from the host/tooling side.\"  → 4 hits: tools/kross-test-player.js(0.54), tools/kross-test-rom.js(0.50), tools/make_player.py(0.50), tools/kross-test-rom.js(0.47)",
+    "[18:33:20] · llm.call_tools  (домен=web-player-and-tests)",
+    "[18:33:24] · LLM gpt-5-mini  in=347 out=445 total=792  $0.0010  4.5s  finish=tool_calls",
+    "[18:33:24] · tool read_file({'rel_path': 'play.html'})  → 20000 chars  0.00s",
+    "[18:33:24] · tool read_file({'rel_path': 'tools/kross-test-player.js'})  → 4461 chars  0.00s",
+    "[18:33:41] · LLM gpt-5-mini  in=3742 out=2244 total=5986  $0.0054  17.0s  finish=stop",
+    "[18:33:41] · llm.structured  (→ SpecDraft (web-player-and-tests))",
+    "[18:34:05] · LLM gpt-5-mini  in=3632 out=3510 total=7142  $0.0079  24.3s  finish=stop",
+    "[SpecAuthor] Реконструировано доменов: 5; требований: 22 (A2A task 014014cef1ed)",
+    "[SpecAuthor] tool-calls: search_code×2, read_file×8",
+    "[18:34:05] ■ END   spec_author  (Реконструировано доменов: 5; требований: 22)  +69685 tok  234.8s",
+    "[18:34:05] • Σ накоплено: tokens=74339  $0.0782  t=251s",
+    "[18:34:05] ▶ START [#4] validate  ⇐ crew.validator.validate  (критерии 2,6 — Reflector + fidelity/coverage)",
+    "[18:34:06] · RAG \"core-game-logic\"  → 2 hits: src/main.c(0.49), tools/kross-test-rom.js(0.46)",
+    "[18:34:06] · RAG \"gfx-3d-renderer\"  → 2 hits: src/effects.c(0.50), src/gfx3d.s(0.48)",
+    "[18:34:07] · RAG \"audio-music\"  → 2 hits: src/music.s(0.41), src/main.c(0.40)",
+    "[18:34:08] · RAG \"nes-runtime\"  → 2 hits: tools/kross-test-player.js(0.40), tools/kross-benchmark.js(0.37)",
+    "[18:34:08] · RAG \"web-player-and-tests\"  → 2 hits: tools/kross-test-player.js(0.36), tools/kross-benchmark.js(0.35)",
+    "[18:34:30] · LLM gpt-5-mini  in=3658 out=3106 total=6764  $0.0071  21.5s  finish=stop",
+    "[18:34:30] · llm.structured  (→ Critique)",
+    "[Validator] ok=False fidelity=0.92 issues=4 (cycle 1/2)",
+    "[Reflector] ok=False цикл 1/2 → 'revise'",
+    "[18:34:30] ■ END   validate  (ok=False fidelity=0.92 coverage=0.90 issues: fabricated×2, malformed×1, unsupported×1)  +6764 tok  24.2s",
+    "[18:34:30] • Σ накоплено: tokens=81103  $0.0853  t=275s",
+    "[18:34:30] ▶ START [#5] spec_author  ⇐ crew.spec_author.spec_author  (критерии 4,5 — A2A + tool-calls (RAG))",
+    "[18:34:30] • домен 1/5: core-game-logic",
+    "[18:34:30] · RAG \"core-game-logic Core game loop and high-level game logic: state machine for menus and in-space gameplay, trading/shipyard/market interactions, combat orchestration and effect hooks called from C/assembly boundary. This is where the game's rules, progression (credits, fuel, cargo, difficulty modes) and gameplay flow are implemented.\"  → 4 hits: tools/kross-test-rom.js(0.50), tools/kross-test-rom.js(0.48), src/main.c(0.47), src/main.c(0.47)",
+    "[18:34:30] · llm.call_tools  (домен=core-game-logic)",
+    "[18:34:33] · LLM gpt-5-mini  in=307 out=151 total=458  $0.0004  2.6s  finish=tool_calls",
+    "[18:34:33] · RAG \"combat\"  → 3 hits: tools/kross-test-combat.js(0.37), tools/kross-test-combat.js(0.35), tools/kross-test-rom.js(0.35)",
+    "[18:34:33] · tool search_code({'query': 'combat'})  → 2494 chars  0.58s",
+    "[18:34:37] · LLM gpt-5-mini  in=1211 out=218 total=1429  $0.0007  4.2s  finish=tool_calls",
+    "[18:34:38] · RAG \"_foe_ai\"  → 3 hits: src/main.c(0.54), src/gfx3d.s(0.43), src/main.c(0.40)",
+    "[18:34:38] · tool search_code({'query': '_foe_ai'})  → 2450 chars  0.37s",
+    "[18:34:40] · LLM gpt-5-mini  in=2067 out=20 total=2087  $0.0006  1.7s  finish=tool_calls",
+    "[18:34:40] · tool read_file({'rel_path': 'src/main.c'})  → 20000 chars  0.00s",
+    "[18:34:40] · llm.structured  (→ SpecDraft (core-game-logic))",
+    "[18:35:09] · LLM gpt-5-mini  in=5528 out=4208 total=9736  $0.0098  29.5s  finish=stop",
+    "[18:35:09] • домен 2/5: gfx-3d-renderer",
+    "[18:35:10] · RAG \"gfx-3d-renderer 3D wireframe rendering and visual presentation: perspective projection, ship/station/planet drawing, radar and starfield, plus low-level NES rendering helpers implemented in assembly. This subsystem produces the frame buffers / tiles used by the game loop.\"  → 4 hits: src/gfx3d.s(0.57), src/effects.c(0.56), src/main.c(0.55), tools/kross-test-render.js(0.54)",
+    "[18:35:10] · llm.call_tools  (домен=gfx-3d-renderer)",
+    "[18:35:12] · LLM gpt-5-mini  in=294 out=89 total=383  $0.0003  2.5s  finish=tool_calls",
+    "[18:35:12] · tool read_file({'rel_path': 'README.md'})  → 14036 chars  0.00s",
+    "[18:35:16] · LLM gpt-5-mini  in=2241 out=319 total=2560  $0.0012  3.6s  finish=tool_calls",
+    "[18:35:16] · tool read_file({'rel_path': 'src/gfx3d.s'})  → 20000 chars  0.00s",
+    "[18:35:16] · tool read_file({'rel_path': 'src/stars.s'})  → 2616 chars  0.00s",
+    "[18:35:30] · LLM gpt-5-mini  in=5547 out=1835 total=7382  $0.0051  14.0s  finish=stop",
+    "[18:35:30] · llm.structured  (→ SpecDraft (gfx-3d-renderer))",
+    "[18:35:56] · LLM gpt-5-mini  in=5751 out=4102 total=9853  $0.0096  26.2s  finish=stop",
+    "[18:35:56] • домен 3/5: audio-music",
+    "[18:35:57] · RAG \"audio-music Audio and music subsystem: music/sound effects driver code running on the NES target and tools to author/compile music data. Responsible for the in-game themes and SFX playback used by the game.\"  → 4 hits: src/music.s(0.51), tools/kross-test-rom.js(0.51), tools/kross-test-player.js(0.50), src/main.c(0.48)",
+    "[18:35:57] · llm.call_tools  (домен=audio-music)",
+    "[18:36:01] · LLM gpt-5-mini  in=275 out=188 total=463  $0.0004  4.0s  finish=tool_calls",
+    "[18:36:01] · tool read_file({'rel_path': 'src/music.s'})  → 3178 chars  0.00s",
+    "[18:36:01] · tool read_file({'rel_path': 'tools/gen_music.py'})  → 3345 chars  0.00s",
+    "[18:36:17] · LLM gpt-5-mini  in=3028 out=2046 total=5074  $0.0048  16.2s  finish=stop",
+    "[18:36:17] · llm.structured  (→ SpecDraft (audio-music))",
+    "[18:36:44] · LLM gpt-5-mini  in=4451 out=4090 total=8541  $0.0093  26.7s  finish=stop",
+    "[18:36:44] • домен 4/5: nes-runtime",
+    "[18:36:44] · RAG \"nes-runtime NES runtime & banked ROM layout: startup/CRT0, bank switching and other low-level NES-specific glue (mapper / PRG/CHR considerations) that the game relies on to run on an MMC1/mapper-1 ROM image.\"  → 4 hits: src/crt0.s(0.65), tools/kross-test-rom.js(0.61), tools/kross-test-player.js(0.61), tools/kross-test-rom.js(0.60)",
+    "[18:36:44] · llm.call_tools  (домен=nes-runtime)",
+    "[18:36:48] · LLM gpt-5-mini  in=285 out=316 total=601  $0.0007  3.2s  finish=tool_calls",
+    "[18:36:48] · tool read_file({'rel_path': 'README.md'})  → 14036 chars  0.00s",
+    "[18:36:48] · tool read_file({'rel_path': 'src/crt0.s'})  → 6726 chars  0.00s",
+    "[18:36:49] · LLM gpt-5-mini  in=4293 out=21 total=4314  $0.0011  1.7s  finish=tool_calls",
+    "[18:36:49] · tool read_file({'rel_path': 'src/banks.s'})  → 2433 chars  0.00s",
+    "[18:37:11] · LLM gpt-5-mini  in=5048 out=2673 total=7721  $0.0066  22.1s  finish=stop",
+    "[18:37:11] · llm.structured  (→ SpecDraft (nes-runtime))",
+    "[18:37:34] · LLM gpt-5-mini  in=5197 out=3404 total=8601  $0.0081  22.8s  finish=stop",
+    "[18:37:34] • домен 5/5: web-player-and-tests",
+    "[18:37:35] · RAG \"web-player-and-tests Browser player and test harnesses: HTML entry points and JS/Python test utilities used to run the ROM in-browser and to exercise subsystems (render, player, faces, effects, ROM tests). This includes the play/index pages and the kross-* test scripts that exercise behaviour from the host/tooling side.\"  → 4 hits: tools/kross-test-player.js(0.54), tools/kross-test-rom.js(0.50), tools/make_player.py(0.50), tools/kross-test-rom.js(0.47)",
+    "[18:37:35] · llm.call_tools  (домен=web-player-and-tests)",
+    "[18:37:38] · LLM gpt-5-mini  in=347 out=253 total=600  $0.0006  3.5s  finish=tool_calls",
+    "[18:37:38] · tool read_file({'rel_path': 'play.html'})  → 20000 chars  0.00s",
+    "[18:37:38] · tool read_file({'rel_path': 'tools/kross-test-player.js'})  → 4461 chars  0.00s",
+    "[18:37:58] · LLM gpt-5-mini  in=3742 out=2255 total=5997  $0.0054  20.3s  finish=stop",
+    "[18:37:58] · llm.structured  (→ SpecDraft (web-player-and-tests))",
+    "[18:38:23] · LLM gpt-5-mini  in=4159 out=3134 total=7293  $0.0073  24.6s  finish=stop",
+    "[SpecAuthor] Реконструировано доменов: 5; требований: 22 (A2A task e2399977b287)",
+    "[SpecAuthor] tool-calls: search_code×2, read_file×11",
+    "[18:38:23] ■ END   spec_author  (Реконструировано доменов: 5; требований: 22)  +83093 tok  233.4s",
+    "[18:38:23] • Σ накоплено: tokens=164196  $0.1574  t=508s",
+    "[18:38:23] ▶ START [#6] validate  ⇐ crew.validator.validate  (критерии 2,6 — Reflector + fidelity/coverage)",
+    "[18:38:24] · RAG \"core-game-logic\"  → 2 hits: src/main.c(0.49), tools/kross-test-rom.js(0.46)",
+    "[18:38:24] · RAG \"gfx-3d-renderer\"  → 2 hits: src/effects.c(0.50), src/gfx3d.s(0.48)",
+    "[18:38:24] · RAG \"audio-music\"  → 2 hits: src/music.s(0.41), src/main.c(0.40)",
+    "[18:38:25] · RAG \"nes-runtime\"  → 2 hits: tools/kross-test-player.js(0.40), tools/kross-benchmark.js(0.37)",
+    "[18:38:25] · RAG \"web-player-and-tests\"  → 2 hits: tools/kross-test-player.js(0.36), tools/kross-benchmark.js(0.35)",
+    "[18:38:43] · LLM gpt-5-mini  in=3738 out=2535 total=6273  $0.0060  17.6s  finish=stop",
+    "[18:38:43] · llm.structured  (→ Critique)",
+    "[Validator] ok=False fidelity=0.89 issues=3 (cycle 2/2)",
+    "[Reflector] ok=False цикл 2/2 → 'curate'",
+    "[18:38:43] ■ END   validate  (ok=False fidelity=0.89 coverage=0.90 issues: fabricated×1, malformed×1, unsupported×1)  +6273 tok  19.7s",
+    "[18:38:43] • Σ накоплено: tokens=170469  $0.1634  t=528s",
+    "[18:38:43] ▶ START [#7] curator  ⇐ crew.curator.curate  (критерии 3,6 — память + отчёт)",
+    "[Curator] записано: out",
+    "[18:38:43] • записан out/changes/reconstruct-base-specs/design.md  (5521 B)",
+    "[18:38:43] • записан out/changes/reconstruct-base-specs/proposal.md  (408 B)",
+    "[18:38:43] • записан out/changes/reconstruct-base-specs/specs/audio-music/spec.md  (3841 B)",
+    "[18:38:43] • записан out/changes/reconstruct-base-specs/specs/core-game-logic/spec.md  (4890 B)",
+    "[18:38:43] • записан out/changes/reconstruct-base-specs/specs/gfx-3d-renderer/spec.md  (5314 B)",
+    "[18:38:43] • записан out/changes/reconstruct-base-specs/specs/nes-runtime/spec.md  (4081 B)",
+    "[18:38:43] • записан out/changes/reconstruct-base-specs/specs/web-player-and-tests/spec.md  (3574 B)",
+    "[18:38:43] • записан out/changes/reconstruct-base-specs/tasks.md  (5986 B)",
+    "[18:38:43] • записан out/config.yaml  (84 B)",
+    "[18:38:43] • записан out/run.log  (16799 B)",
+    "[18:38:43] • записан out/specs/audio-music/spec.md  (3835 B)",
+    "[18:38:43] • записан out/specs/core-game-logic/spec.md  (4884 B)",
+    "[18:38:43] • записан out/specs/gfx-3d-renderer/spec.md  (5308 B)",
+    "[18:38:43] • записан out/specs/nes-runtime/spec.md  (4075 B)",
+    "[18:38:43] • записан out/specs/web-player-and-tests/spec.md  (3568 B)",
+    "[Curator] долгосрочная память: memory/astra_elite.md",
+    "[18:38:43] ■ END   curator  (out=out)  +0 tok  0.0s",
+    "[18:38:43] • Σ накоплено: tokens=170469  $0.1634  t=528s"
+  ],
+  "output_dir": "out",
+  "diagram": "out/architecture.svg",
+  "usage": {
+    "models": {
+      "gpt-5-mini": {
+        "calls": 36,
+        "prompt_tokens": 101451,
+        "completion_tokens": 69018,
+        "reasoning_tokens": 0,
+        "total_tokens": 170469
+      }
+    },
+    "totals": {
+      "calls": 36,
+      "total_tokens": 170469
+    },
+    "cost_usd": 0.163399
+  }
+}

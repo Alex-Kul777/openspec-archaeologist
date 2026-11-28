@@ -110,7 +110,7 @@ def curate(state: ArchaeologistState) -> dict:
     log = list(state.get("log", []))
     log.append(trace.emit(f"[Curator] записано: {out}"))
     for fp in sorted(out.rglob("*")):
-        if fp.is_file():
+        if fp.is_file() and fp.name not in ("run.log",):
             log.append(trace.emit(trace.artifact(str(fp), fp.stat().st_size)))
 
     # Long-term persona memory: keep a durable observation about this repo

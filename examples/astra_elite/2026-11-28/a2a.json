@@ -1,0 +1,82 @@
+[
+  {
+    "sender": "spec-author",
+    "receiver": "validator",
+    "performative": "inform",
+    "taskId": "014014cef1ed",
+    "state": "working",
+    "payload": {
+      "domains": [
+        "core-game-logic",
+        "gfx-3d-renderer",
+        "audio-music",
+        "nes-runtime",
+        "web-player-and-tests"
+      ]
+    },
+    "ts": 1795880045.9503474
+  },
+  {
+    "sender": "validator",
+    "receiver": "spec-author",
+    "performative": "input-required",
+    "taskId": "014014cef1ed",
+    "state": "input-required",
+    "payload": {
+      "need": "critique"
+    },
+    "ts": 1795880045.950351
+  },
+  {
+    "sender": "spec-author",
+    "receiver": "validator",
+    "performative": "critique",
+    "taskId": "64ef05e46bfd",
+    "state": "completed",
+    "payload": {
+      "ok": false,
+      "issues": 4
+    },
+    "ts": 1795880070.1581426
+  },
+  {
+    "sender": "spec-author",
+    "receiver": "validator",
+    "performative": "inform",
+    "taskId": "e2399977b287",
+    "state": "working",
+    "payload": {
+      "domains": [
+        "core-game-logic",
+        "gfx-3d-renderer",
+        "audio-music",
+        "nes-runtime",
+        "web-player-and-tests"
+      ]
+    },
+    "ts": 1795880303.5710263
+  },
+  {
+    "sender": "validator",
+    "receiver": "spec-author",
+    "performative": "input-required",
+    "taskId": "e2399977b287",
+    "state": "input-required",
+    "payload": {
+      "need": "critique"
+    },
+    "ts": 1795880303.57103
+  },
+  {
+    "sender": "spec-author",
+    "receiver": "validator",
+    "performative": "critique",
+    "taskId": "a2c7762b0896",
+    "state": "completed",
+    "payload": {
+      "ok": false,
+      "issues": 3
+    },
+    "ts": 1795880323.2848854
+  }
+]
