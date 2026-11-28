@@ -10,7 +10,7 @@ from pathlib import Path
 
 import re
 
-from ..memory import load_observations, save_observation
+from ..memory import recall, remember
 from ..models import Reconstruction, SpecDraft
 from ..state import ArchaeologistState
 from .. import trace
@@ -117,10 +117,10 @@ def curate(state: ArchaeologistState) -> dict:
     # (course Занятие 3 «Управление долгосрочной памятью»); file store, no secrets.
     repo_name = Path((state.get("repo_url") or state["repo_path"]).rstrip("/").removesuffix(".git")).name
     try:
-        memo = save_observation(repo_name, recon.summary[:300])
+        memo = remember(repo_name, recon.summary[:300])
         log.append(trace.emit(f"[Curator] долгосрочная память: {memo}"))
     except Exception as exc:  # memory is auxiliary — reconstruction stays the deliverable
         log.append(trace.emit(f"[Curator] долгосрочная память пропущена: {exc}"))
 
-    prior = load_observations(repo_name)
+    prior = recall(repo_name)
     return {"final_specs": recon, "log": log, "output_dir": str(out), "scratch": (state.get("scratch", "") + ("\n" + prior if prior else ""))[:2000]}

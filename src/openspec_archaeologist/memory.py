@@ -13,6 +13,7 @@ All functions are deterministic (no LLM calls) so runs stay reproducible.
 """
 from __future__ import annotations
 
+import os
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -105,3 +106,87 @@ def load_observations(repo: str, memory_dir=None) -> str:
     if not path.is_file():
         return ""
     return path.read_text(encoding="utf-8").strip()
+
+
+# --------------------------------------------------- long-term (PostgreSQL) --- #
+def postgres_dsn() -> str | None:
+    """DSN for the long-term memory DB (``DATABASE_URL`` or ``POSTGRES_DSN``)."""
+    return (os.environ.get("DATABASE_URL") or os.environ.get("POSTGRES_DSN") or "").strip() or None
+
+
+def _pg_conn(dsn: str):
+    """Open a psycopg connection and ensure the long-term memory schema."""
+    import psycopg
+
+    conn = psycopg.connect(dsn, connect_timeout=5)
+    with conn.cursor() as cur:
+        cur.execute(
+            "CREATE TABLE IF NOT EXISTS long_term_memory ("
+            "id BIGSERIAL PRIMARY KEY, repo TEXT NOT NULL, "
+            "ts TIMESTAMPTZ NOT NULL DEFAULT now(), note TEXT NOT NULL)"
+        )
+        cur.execute("CREATE INDEX IF NOT EXISTS ltm_repo_idx ON long_term_memory (repo)")
+    conn.commit()
+    return conn
+
+
+def pg_save_observation(repo: str, note: str, dsn: str | None = None) -> str:
+    """Append one long-term observation about repo to the Postgres store."""
+    if _looks_secret(note):
+        raise ValueError("наблюдение похоже на секрет (key/token/…) — в БД не пишем")
+    dsn = dsn or postgres_dsn()
+    if not dsn:
+        raise RuntimeError("DATABASE_URL/POSTGRES_DSN не задан")
+    conn = _pg_conn(dsn)
+    try:
+        with conn.cursor() as cur:
+            cur.execute(
+                "INSERT INTO long_term_memory (repo, note) VALUES (%s, %s)",
+                (repo, note.strip()),
+            )
+        conn.commit()
+    finally:
+        conn.close()
+    return f"postgres:long_term_memory[{repo}]"
+
+
+def pg_load_observations(repo: str, dsn: str | None = None, limit: int = 50) -> str:
+    """Read back the most recent long-term observations for repo (oldest first)."""
+    dsn = dsn or postgres_dsn()
+    if not dsn:
+        raise RuntimeError("DATABASE_URL/POSTGRES_DSN не задан")
+    conn = _pg_conn(dsn)
+    try:
+        with conn.cursor() as cur:
+            cur.execute(
+                "SELECT ts, note FROM long_term_memory WHERE repo=%s ORDER BY ts DESC LIMIT %s",
+                (repo, limit),
+            )
+            rows = cur.fetchall()
+    finally:
+        conn.close()
+    return "\n".join(f"- {ts.isoformat(timespec='seconds')} — {note}" for ts, note in reversed(rows))
+
+
+def remember(repo: str, note: str, *, dsn: str | None = None, use_db: bool = True) -> str:
+    """Save a long-term observation to Postgres if configured, else the file store."""
+    dsn = dsn or postgres_dsn()
+    if use_db and dsn:
+        try:
+            return pg_save_observation(repo, note, dsn)
+        except Exception:  # noqa: BLE001 - DB is an enhancement; never break the run
+            pass
+    return str(save_observation(repo, note))
+
+
+def recall(repo: str, *, dsn: str | None = None, use_db: bool = True) -> str:
+    """Read long-term observations from Postgres if configured, else the file store."""
+    dsn = dsn or postgres_dsn()
+    if use_db and dsn:
+        try:
+            value = pg_load_observations(repo, dsn)
+            if value:
+                return value
+        except Exception:  # noqa: BLE001 - fall back to files
+            pass
+    return load_observations(repo)
