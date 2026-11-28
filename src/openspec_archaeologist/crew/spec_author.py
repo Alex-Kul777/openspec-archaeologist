@@ -158,8 +158,10 @@ def spec_author(state: ArchaeologistState) -> dict:
 
     # --- A2A: hand the draft to the Validator ------------------------------ #
     task = A2ATask(initiator="spec-author", responder="validator")
-    task.send("inform", {"domains": [s.domain for s in specs]}, state="working")
-    task.reply("input-required", {"need": "critique"}, state="input-required")
+    m1 = task.send("inform", {"domains": [s.domain for s in specs]}, state="working")
+    trace_lines.append(trace.emit(trace.a2a(m1.sender, m1.receiver, m1.performative, m1.state, task.id)))
+    m2 = task.reply("input-required", {"need": "critique"}, state="input-required")
+    trace_lines.append(trace.emit(trace.a2a(m2.sender, m2.receiver, m2.performative, m2.state, task.id)))
     a2a = list(state.get("a2a", [])) + task.transcript()
 
     log = list(state.get("log", []))

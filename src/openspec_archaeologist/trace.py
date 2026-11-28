@@ -178,6 +178,13 @@ def retry(attempt: int, attempts: int, err: str) -> str:
     return f"[{stamp()}] ! retry {attempt}/{attempts}: {err[:120]}"
 
 
+def a2a(sender: str, receiver: str, performative: str, state: str,
+        task: str = "") -> str:
+    """An A2A protocol hop: ``· a2a <from>→<to> <performative> (<state>) task=…``."""
+    t = f"  task={task}" if task else ""
+    return f"[{stamp()}] · a2a {sender}→{receiver} {performative} ({state}){t}"
+
+
 def issue_summary(issues: Sequence[object]) -> str:
     """Compact breakdown of Validator issues by kind (for a block END marker)."""
     kinds: dict[str, int] = {}
@@ -227,6 +234,7 @@ _RESET = "\033[0m"
 #: Colour per marker kind (kept deliberately low-key so a screencast stays readable).
 _COLOR_BY_KIND = {
     "progress": "\033[92m",  # bright green — cycle progress / ETA
+    "a2a": "\033[96m",       # bright cyan  — agent-to-agent exchange
     "start": "\033[32m",     # green   — block begins
     "end": "\033[36m",       # cyan    — block ends
     "llm": "\033[35m",       # magenta — LLM call detail
@@ -258,6 +266,8 @@ def kind_of(line: str) -> str:
         return "start"
     if "■ END" in line:
         return "end"
+    if "· a2a" in line:
+        return "a2a"
     if "· LLM" in line:
         return "llm"
     if "· tool" in line:

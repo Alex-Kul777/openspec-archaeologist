@@ -52,7 +52,7 @@ def validate(state: ArchaeologistState) -> dict:
     critique = llm.structured(SYSTEM, user, Critique)
 
     task = A2ATask(initiator="spec-author", responder="validator")
-    task.send("critique", {"ok": critique.ok, "issues": len(critique.issues)}, state="completed")
+    m = task.send("critique", {"ok": critique.ok, "issues": len(critique.issues)}, state="completed")
     a2a = list(state.get("a2a", [])) + task.transcript()
 
     cycles = int(state.get("cycles", 0)) + 1
@@ -64,6 +64,7 @@ def validate(state: ArchaeologistState) -> dict:
     )
     log = trim_log(list(state.get("log", [])) + [
         trace.emit(trace.call(llm.structured, "→ Critique")),
+        trace.emit(trace.a2a(m.sender, m.receiver, m.performative, m.state, task.id)),
         trace.emit(f"[{note.split(':')[0]}] {note.split(': ', 1)[1]}"),
         trace.emit(f"[Reflector] ok={critique.ok} цикл {cycles}/{max_cycles} → '{branch}'"),
     ])
