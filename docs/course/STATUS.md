@@ -41,10 +41,11 @@
 1. **Вернуть `MODEL_STRONG=gpt-5.1`** и перегнать eval (4.2) + критичные ноутбуки для финального качества.
 2. Сдать пакет на ревью (ждёт пакетный апрув Алекса).
 3. Косметика: разнести композитные символы `A/B` в reuse-матрице; свернуть 64 символа → 14 требований.
+4. **Скринкаст/деck:** change `add-defense-materials` — деck+voiceover готовы; осталось PDF + запись MP4 (навык `narrated-slides-video`) + облако + ссылка в README.
 
 ## 🗂️ GitLab (сдача)
 - **Новый проект (готов к сдаче):** `akulikov/openspec-archaeologist` (id 1415, private) —
-  https://git.standard-data.ru/akulikov/openspec-archaeologist · `main` = `1fb69a9`.
+  https://git.standard-data.ru/akulikov/openspec-archaeologist · `main` = `424cc62`.
   Создан через API в **личном** namespace (в группе курса создавать нельзя — нет Maintainer).
   Remote: `gitlab-oa`. Креды — в gitignored `.env` (`GITLAB_USER`/`GITLAB_PASSWORD`) и PAT (env `GITLAB`).
 - **Старый репо** `razrabotka_ii_agentov_29_30_oktyabrya_2026/akulikov` (sdd-trainer) — **не тронут**.
