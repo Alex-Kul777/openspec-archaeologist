@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "notebook_symbols": {
+    "checked": 58,
+    "failures": []
+  },
+  "declared_paths": {
+    "checked": 200,
+    "failures": []
+  },
+  "claims": [
+    {
+      "name": "MCP-сервер (FastMCP)",
+      "ok": true,
+      "evidence": "src/openspec_archaeologist/mcp_server.py"
+    },
+    {
+      "name": "MCP-клиент (stdio round-trip)",
+      "ok": true,
+      "evidence": "src/openspec_archaeologist/mcp_client.py"
+    },
+    {
+      "name": "MCP-клиент console-script",
+      "ok": true,
+      "evidence": "pyproject.toml [project.scripts]"
+    },
+    {
+      "name": "Native function calling (bind_tools/tool_calls)",
+      "ok": true,
+      "evidence": "src/openspec_archaeologist/llm.py::call_tools"
+    },
+    {
+      "name": "Инструменты узла (search_code + read_file)",
+      "ok": true,
+      "evidence": "src/openspec_archaeologist/crew/spec_author.py::_evidence_tools"
+    },
+    {
+      "name": "Инструмент search_docs (опц., Tavily)",
+      "ok": true,
+      "evidence": "tools.search_docs + spec_author._evidence_tools"
+    },
+    {
+      "name": "Долговременная память в PostgreSQL",
+      "ok": true,
+      "evidence": "src/openspec_archaeologist/memory.py"
+    },
+    {
+      "name": "Кратковременная память (rolling-summary)",
+      "ok": true,
+      "evidence": "src/openspec_archaeologist/memory.py"
+    },
+    {
+      "name": "A2A-протокол (lifecycle)",
+      "ok": true,
+      "evidence": "src/openspec_archaeologist/a2a.py"
+    },
+    {
+      "name": "README: инструменты задокументированы",
+      "ok": true,
+      "evidence": "README.md → Инструменты"
+    }
+  ]
+}
