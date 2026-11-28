@@ -11,6 +11,7 @@ import time
 from .. import llm
 from .. import tools as tools_mod
 from .. import trace
+from ..config import Settings
 from ..a2a import A2ATask
 from ..models import Critique, DomainMap, Reconstruction, SpecDraft
 from ..state import ArchaeologistState
@@ -39,8 +40,26 @@ def _feedback(critique: Critique | None) -> str:
     return "\n\nЗамечания Validator'а, которые НАДО исправить:\n" + "\n".join(lines)
 
 
+def _tavily_enabled() -> bool:
+    """True, если настроен внешний API Tavily (иначе инструмент не объявляем).
+
+    Деградация штатная: без ключа крю работает на локальном RAG, а объявляемый
+    в README инструмент ``search_docs`` не попадает в набор (декларация = код).
+    """
+    try:
+        return bool(Settings.from_env().tavily_api_key)
+    except Exception:  # noqa: BLE001 - отсутствие ключа — не ошибка
+        return False
+
+
 def _evidence_tools(repo_path: str, index: CodeIndex | None) -> dict:
-    """Two grounded tools for one LLM step (course criterion 5: ≥2 tools, incl. RAG)."""
+    """Grounded tools for one LLM step (criterion 5: ≥2 tools, incl. RAG).
+
+    Always exposes the local tools (``search_code`` RAG + ``read_file``); when
+    ``TAVILY_API_KEY`` is configured it also exposes ``search_docs`` — the single
+    *external* HTTP API. Exposing it only when usable keeps the README's tool list
+    in exact agreement with the code (reviewer lesson: no stub declarations).
+    """
 
     def search_code(query: str) -> str:
         """RAG-поиск по коду репозитория; query — символ, домен или поведение."""
@@ -53,7 +72,21 @@ def _evidence_tools(repo_path: str, index: CodeIndex | None) -> dict:
         """Прочитать текстовый файл репозитория по относительному пути."""
         return tools_mod.read_file(repo_path, rel_path)
 
-    return {"search_code": search_code, "read_file": read_file}
+    tool_map: dict = {"search_code": search_code, "read_file": read_file}
+
+    if _tavily_enabled():
+        def search_docs(query: str) -> str:
+            """Свежие OpenSpec/SDD-документы из интернета (Tavily, внешний HTTP API)."""
+            hits = tools_mod.search_docs(query, max_results=3)
+            if not hits:
+                return "нет результатов"
+            return "\n\n".join(
+                f"### {h['title']} ({h['url']})\n{h['content'][:600]}" for h in hits
+            )
+
+        tool_map["search_docs"] = search_docs
+
+    return tool_map
 
 
 def spec_author(state: ArchaeologistState) -> dict:
@@ -89,7 +122,8 @@ def spec_author(state: ArchaeologistState) -> dict:
                 trace_lines.append(trace.emit(trace.call(llm.call_tools, f"домен={d.name}")))
                 invocations, _ = llm.call_tools(
                     "Собери доказательства из кода домена: сделай 1–2 вызова инструментов — "
-                    "RAG-поиск (search_code) и/или чтение файла (read_file).",
+                    "RAG-поиск (search_code) и/или чтение файла (read_file); если доступен, "
+                    "можно свежие доки (search_docs).",
                     f"Домен {d.name}: {d.description}. Файлы: {', '.join(d.evidence)}",
                     _evidence_tools(state["repo_path"], index),
                 )

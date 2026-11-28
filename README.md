@@ -49,7 +49,12 @@ START → explore → analyze →「Router」→ spec_author → validate →「
 - **Паттерны MAS:** Router (выбор ветки) + Reflector (цикл ревизии, ≤ `max_cycles`).
 - **Агенты:** Explorer, Analyst, SpecAuthor, Validator, Curator. Протокол — **A2A**
   (task lifecycle `submitted → working → input-required → completed`).
-- **Инструменты:** `analyze_repo`, `search_code` (RAG), `read_file`, `list_tree`, `search_docs`.
+- **LLM-инструменты (native function calling, критерий 5):** `search_code` (RAG по коду) и
+  `read_file`. Модель **сама** выбирает инструменты через `bind_tools`/`tool_calls`
+  (`llm.call_tools`) — это настоящий агентный цикл, а не пред-инъекция в промпт.
+  Опционально (при заданном `TAVILY_API_KEY`) добавляется `search_docs` — единственный внешний HTTP API.
+- **Внутренние helper'ы / MCP-инструменты:** `analyze_repo`, `list_tree`, `detect_languages` —
+  вызываются узлами напрямую и экспонируются MCP-сервером (`python -m openspec_archaeologist.mcp_server`).
 - Домен-модель и решения: [`docs/CONTEXT.md`](docs/CONTEXT.md), [`docs/adr/ADR.md`](docs/adr/ADR.md).
 
 ## Примеры с метриками
@@ -90,6 +95,9 @@ A2A-протокол · git · OpenSpec CLI (валидация).
 
 - Глубина реконструкции — домены + требования + `design.md` + `tasks.md`; не полная
   формальная верификация.
+- `search_docs` (Tavily) — **опциональный** внешний API: без `TAVILY_API_KEY` не подключается,
+  и крю опирается только на локальный RAG. Список инструментов в этом файле совпадает с кодом —
+  заглушек нет (см. change `add-reviewer-feedback-alignment`).
 - Целевые стеки v1: Python / C / JS (по расширениям); прочие — по мере надобности.
 
 ## Соответствие материалам курса
