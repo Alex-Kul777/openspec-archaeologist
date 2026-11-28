@@ -18,6 +18,7 @@ from langchain_openai import OpenAIEmbeddings
 
 from .config import Settings
 from .models import RepoAnalysis
+from . import trace
 
 # --------------------------------------------------------------------------- #
 # Repository scan (adapted from sdd-trainer, ADR-013)
@@ -165,10 +166,12 @@ class CodeIndex:
         q = self._embed([query])[0]
         sims = self._vectors @ q
         order = np.argsort(-sims)[:k]
-        return [
+        hits = [
             {"path": self.chunks[i][0], "score": float(sims[i]), "text": self.chunks[i][1]}
             for i in order
         ]
+        trace.emit(trace.rag(query, [(h["path"], h["score"]) for h in hits]))
+        return hits
 
 
 def search_docs(query: str, max_results: int = 5) -> list[dict]:

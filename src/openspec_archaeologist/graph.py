@@ -35,7 +35,8 @@ _NODE_META = {
     ),
     "validate": (
         "критерии 2,6 — Reflector + fidelity/coverage",
-        lambda o: f"ok={o['critique'].ok} fidelity={o['critique'].fidelity_score:.2f} coverage={o['critique'].coverage_score:.2f}",
+        lambda o: (f"ok={o['critique'].ok} fidelity={o['critique'].fidelity_score:.2f} "
+                   f"coverage={o['critique'].coverage_score:.2f} issues: {trace.issue_summary(o['critique'].issues)}"),
     ),
     "curator": (
         "критерии 3,6 — память + отчёт",
@@ -46,6 +47,10 @@ _NODE_META = {
 
 def _tokens() -> int:
     return metrics.METER.snapshot()["totals"]["total_tokens"]
+
+
+#: Run start time (set in :func:`run`) for cumulative elapsed in block markers.
+_T0 = time.time()
 
 
 def _instrumented(name: str, fn):
@@ -59,8 +64,12 @@ def _instrumented(name: str, fn):
     criterion, brief = _NODE_META[name]
 
     def node(state: ArchaeologistState) -> dict:
+        step = int(state.get("_step", 0)) + 1
         state2 = dict(state)
-        state2["log"] = list(state.get("log", [])) + [trace.emit(trace.start(name, fn, criterion))]
+        state2["_step"] = step
+        state2["log"] = list(state.get("log", [])) + [
+            trace.emit(trace.start(name, fn, criterion, step=step))
+        ]
         t0 = time.time()
         tok0 = _tokens()
         out = fn(state2)
@@ -71,7 +80,13 @@ def _instrumented(name: str, fn):
         except Exception:  # noqa: BLE001 - the marker must never break the run
             evidence = ""
         out = dict(out)
-        out["log"] = list(out.get("log", state2["log"])) + [trace.emit(trace.end(name, evidence, tok, dt))]
+        out["_step"] = step
+        log = list(out.get("log", state2["log"]))
+        log.append(trace.emit(trace.end(name, evidence, tok, dt)))
+        snap = metrics.METER.snapshot()
+        log.append(trace.emit(trace.totals(
+            snap["totals"]["total_tokens"], snap["cost_usd"], time.time() - _T0)))
+        out["log"] = log
         return out
 
     node.__name__ = f"{name}_node"
@@ -102,6 +117,8 @@ def run(repo_path: str, *, repo_url: str = "", output_dir: str = "", max_cycles:
     """Execute the graph once and return the final state."""
     from .tools import analyze_repo
 
+    global _T0
+    _T0 = time.time()
     graph = build_graph()
     state: ArchaeologistState = {
         "repo_path": repo_path,

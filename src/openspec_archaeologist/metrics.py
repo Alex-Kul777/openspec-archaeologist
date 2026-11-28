@@ -53,6 +53,12 @@ def price_for(model: str) -> tuple[float, float]:
     return _FALLBACK_PRICE
 
 
+def cost_for(model: str, prompt_tokens: int, completion_tokens: int) -> float:
+    """USD cost of a single call (input+output), for per-call log lines."""
+    pin, pout = price_for(model)
+    return round(prompt_tokens * pin / 1e6 + completion_tokens * pout / 1e6, 6)
+
+
 def count_tokens(text: str, model: str = "gpt-5-mini") -> int:
     """Token count via tiktoken; falls back to ~4 chars/token offline."""
     try:

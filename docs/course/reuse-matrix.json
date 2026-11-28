@@ -55,7 +55,7 @@
     "product_ru": "Каждая персона (Analyst/SpecAuthor/…) задаёт строгую роль, чтобы извлекать структуру, а не рассуждать свободно.",
     "product_doc": "Return a validated ``schema`` instance (structured/controlled generation).",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::structured:145"
+      "src/openspec_archaeologist/llm.py::structured:162"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -79,7 +79,7 @@
     "symbols": [
       "src/openspec_archaeologist/config.py::Settings:29",
       "src/openspec_archaeologist/config.py::Settings.from_env",
-      "src/openspec_archaeologist/llm.py::available_providers:34"
+      "src/openspec_archaeologist/llm.py::available_providers:35"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -121,8 +121,8 @@
     "product_ru": "Минимальный текстовый вызов спрятан за `llm.ask(system, user)`; рабочий путь крю — `llm.structured(...)` с pydantic-схе…",
     "product_doc": "Plain text completion.",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::ask:135",
-      "src/openspec_archaeologist/llm.py::structured:145"
+      "src/openspec_archaeologist/llm.py::ask:150",
+      "src/openspec_archaeologist/llm.py::structured:162"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -143,7 +143,7 @@
     "product_ru": "Это критерий курса **1**: результат приходит как pydantic-объект, невалидный ответ отклоняется до попадания в пайплайн.",
     "product_doc": "Return a validated ``schema`` instance (structured/controlled generation).",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::structured:145"
+      "src/openspec_archaeologist/llm.py::structured:162"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -165,7 +165,7 @@
     "product_ru": "Это фундамент: все схемы собраны в `src/openspec_archaeologist/models.py` и валидируются pydantic, поэтому брак LLM отс…",
     "product_doc": "Return a validated ``schema`` instance (structured/controlled generation).",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::structured:145",
+      "src/openspec_archaeologist/llm.py::structured:162",
       "src/openspec_archaeologist/models.py::DomainCandidate:46"
     ],
     "reuse": "code",
@@ -207,7 +207,7 @@
     "product_ru": "Наш граф реализует минимум два паттерна — Router и Reflector — как условные ребра `src/openspec_archaeologist/graph.py`.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:81"
+      "src/openspec_archaeologist/graph.py::build_graph:96"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -247,7 +247,7 @@
     "product_ru": "Узлы — персоны (explore, analyze, spec_author, validate, curator), ребра — порядок и ветвления.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:81"
+      "src/openspec_archaeologist/graph.py::build_graph:96"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -308,7 +308,7 @@
     "product_ru": "Это скелет крю: `build_graph()` собирает и компилирует граф персон.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:81"
+      "src/openspec_archaeologist/graph.py::build_graph:96"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -349,7 +349,7 @@
     "product_ru": "Именно условные ребра дают паттерны: `analyze →(Router)→ …` и `validate →(Reflector)→ spec_author|curator`.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:81"
+      "src/openspec_archaeologist/graph.py::build_graph:96"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -416,7 +416,7 @@
     "product_ru": "Промпты Analyst/SpecAuthor задают пошаговый разбор (сначала сигналы, потом вывод).",
     "product_doc": "Return a validated ``schema`` instance (structured/controlled generation).",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::structured:145"
+      "src/openspec_archaeologist/llm.py::structured:162"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -517,7 +517,7 @@
     "product_ru": "Фиксирует реализацию критерия курса **2** (Router + Reflector).",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:81"
+      "src/openspec_archaeologist/graph.py::build_graph:96"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -836,7 +836,7 @@
     "product_ru": "`build_graph()` собирает граф поверх `ArchaeologistState`; память — часть того же состояния.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:81"
+      "src/openspec_archaeologist/graph.py::build_graph:96"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1221,7 +1221,7 @@
     "product_doc": "Router: go to spec_author, or short-circuit to curator when empty.",
     "symbols": [
       "src/openspec_archaeologist/crew/router.py::route:13",
-      "src/openspec_archaeologist/graph.py::build_graph:81"
+      "src/openspec_archaeologist/graph.py::build_graph:96"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1306,7 +1306,7 @@
     "product_ru": "Координация — граф LangGraph: условные рёбра Router/Reflector направляют поток между узлами.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:81"
+      "src/openspec_archaeologist/graph.py::build_graph:96"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1667,7 +1667,7 @@
     "product_ru": "ChromaDB не порождается: тот же паттерн chunk→embed→top-k реализован in-memory в `CodeIndex` (ADR-010).",
     "product_doc": "Tiny local vector index: chunk → embed → cosine search.",
     "symbols": [
-      "src/openspec_archaeologist/tools.py::CodeIndex:122"
+      "src/openspec_archaeologist/tools.py::CodeIndex:123"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1726,7 +1726,7 @@
     "product_ru": "Узлы крю вызывают инструменты и вкладывают результаты в промпт LLM (grounding).",
     "product_doc": "Passive scan: OpenSpec presence + spec/changes evidence (no network, no LLM).",
     "symbols": [
-      "src/openspec_archaeologist/tools.py::analyze_repo:43"
+      "src/openspec_archaeologist/tools.py::analyze_repo:44"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1747,9 +1747,9 @@
     "product_ru": "Вместо свободного function-calling — pydantic-схемы: каждый LLM-шаг возвращает валидированный объект.",
     "product_doc": "Providers that are configured *right now* (have a usable token).",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::available_providers:34",
-      "src/openspec_archaeologist/llm.py::active_provider:29",
-      "src/openspec_archaeologist/llm.py::structured:145"
+      "src/openspec_archaeologist/llm.py::available_providers:35",
+      "src/openspec_archaeologist/llm.py::active_provider:30",
+      "src/openspec_archaeologist/llm.py::structured:162"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1949,7 +1949,7 @@
     "product_ru": "`CodeIndex` — ровно этот минимум: 60 строк на чанк, эмбед, top-k косинусом; без внешней БД.",
     "product_doc": "Tiny local vector index: chunk → embed → cosine search.",
     "symbols": [
-      "src/openspec_archaeologist/tools.py::CodeIndex:122"
+      "src/openspec_archaeologist/tools.py::CodeIndex:123"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2008,7 +2008,7 @@
     "product_ru": "`CodeIndex`: чанкинг → эмбеддинги → косинусный поиск по коду репозитория (ADR-010).",
     "product_doc": "Tiny local vector index: chunk → embed → cosine search.",
     "symbols": [
-      "src/openspec_archaeologist/tools.py::CodeIndex:122"
+      "src/openspec_archaeologist/tools.py::CodeIndex:123"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2030,7 +2030,7 @@
     "product_ru": "Критерий 5 закрыт: LLM-узлы используют ≥2 инструмента, включая RAG-поиск по коду.",
     "product_doc": "Tiny local vector index: chunk → embed → cosine search.",
     "symbols": [
-      "src/openspec_archaeologist/tools.py::CodeIndex:122"
+      "src/openspec_archaeologist/tools.py::CodeIndex:123"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2150,7 +2150,7 @@
     "product_ru": "БД не порождается: источник данных крю — сам репозиторий (файловая система).",
     "product_doc": "Passive scan: OpenSpec presence + spec/changes evidence (no network, no LLM).",
     "symbols": [
-      "src/openspec_archaeologist/tools.py::analyze_repo:43"
+      "src/openspec_archaeologist/tools.py::analyze_repo:44"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2171,7 +2171,7 @@
     "product_ru": "Таблицы не порождаются; аналог «данных» — дерево файлов репозитория.",
     "product_doc": "Relative paths of all files under the repo (bounded).",
     "symbols": [
-      "src/openspec_archaeologist/tools.py::list_tree:106"
+      "src/openspec_archaeologist/tools.py::list_tree:107"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2394,7 +2394,7 @@
     "product_ru": "`count_tokens()` использует tiktoken, а при его отсутствии деградирует до эвристики ~4 символа/токен (та же, что в `mem…",
     "product_doc": "Token count via tiktoken; falls back to ~4 chars/token offline.",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::count_tokens:56",
+      "src/openspec_archaeologist/metrics.py::count_tokens:62",
       "src/openspec_archaeologist/memory.py::approx_tokens:44"
     ],
     "reuse": "code",
@@ -2417,7 +2417,7 @@
     "product_doc": "Feed a LangChain AIMessage: reads usage_metadata if present.",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::TokenMeter.record",
-      "src/openspec_archaeologist/metrics.py::TokenMeter:87"
+      "src/openspec_archaeologist/metrics.py::TokenMeter:93"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2460,8 +2460,8 @@
     "product_ru": "`llm.ask()` автоматически пишет usage в модульный `METER` — каждый вызов агента учтён без ручного кода.",
     "product_doc": "Plain text completion.",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::ask:135",
-      "src/openspec_archaeologist/metrics.py::METER:150"
+      "src/openspec_archaeologist/llm.py::ask:150",
+      "src/openspec_archaeologist/metrics.py::METER:156"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2482,7 +2482,7 @@
     "product_ru": "`TokenMeter` пишет usage каждого вызова (включая reasoning-токены) и считает стоимость по прайсу за 1M токенов.",
     "product_doc": "Accumulates LLM usage per model and prices the run (course 7: efficiency).",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::TokenMeter:87"
+      "src/openspec_archaeologist/metrics.py::TokenMeter:93"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2504,8 +2504,8 @@
     "product_doc": "Flat JSON-friendly dict for reports (eval/ writes these).",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::TokenMeter.snapshot",
-      "src/openspec_archaeologist/llm.py::ask:135",
-      "src/openspec_archaeologist/metrics.py::METER:150"
+      "src/openspec_archaeologist/llm.py::ask:150",
+      "src/openspec_archaeologist/metrics.py::METER:156"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2546,7 +2546,7 @@
     "product_ru": "Дешёвая метрика для регрессионных прогонов: детерминированная, работает офлайн.",
     "product_doc": "Automatic reward: Jaccard overlap of content tokens, 0..1 (no LLM).",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::reward_simulation:169"
+      "src/openspec_archaeologist/metrics.py::reward_simulation:175"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2567,7 +2567,7 @@
     "product_ru": "`JudgeVerdict` (pydantic): score 0..1 + rationale — контролируемая генерация для оценки.",
     "product_doc": "Reward via LLM-as-a-judge (structured output; course 7).",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::llm_judge_reward:189"
+      "src/openspec_archaeologist/metrics.py::llm_judge_reward:195"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2589,8 +2589,8 @@
     "product_doc": "Automatic reward: Jaccard overlap of content tokens, 0..1 (no LLM).",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::reward_simulation/llm_judge_reward",
-      "src/openspec_archaeologist/metrics.py::reward_simulation:169",
-      "src/openspec_archaeologist/metrics.py::llm_judge_reward:189"
+      "src/openspec_archaeologist/metrics.py::reward_simulation:175",
+      "src/openspec_archaeologist/metrics.py::llm_judge_reward:195"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2611,8 +2611,8 @@
     "product_ru": "try/except вокруг каждого вызова — паттерн устойчивости; упавший вызов = False в серии.",
     "product_doc": "Share of failed runs (course 7: Error Rate, ER).",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::error_rate:160",
-      "src/openspec_archaeologist/llm.py::ask:135"
+      "src/openspec_archaeologist/metrics.py::error_rate:166",
+      "src/openspec_archaeologist/llm.py::ask:150"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2634,8 +2634,8 @@
     "product_doc": "Share of successful runs (course 7: Success Rate).",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::success_rate/error_rate",
-      "src/openspec_archaeologist/metrics.py::success_rate:155",
-      "src/openspec_archaeologist/metrics.py::error_rate:160"
+      "src/openspec_archaeologist/metrics.py::success_rate:161",
+      "src/openspec_archaeologist/metrics.py::error_rate:166"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2656,7 +2656,7 @@
     "product_ru": "`SbSVerdict`: winner A|B|TIE + rationale — та же схема structured output, что у агентов.",
     "product_doc": "Side-by-side comparison via LLM-as-a-judge: A, B or TIE.",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::sbs_judge:201"
+      "src/openspec_archaeologist/metrics.py::sbs_judge:207"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2677,7 +2677,7 @@
     "product_ru": "Роль агента-судьи — это `sbs_judge` в цикле: серию пар прогоняем одним вызовом на пару, вердикты собираем в список.",
     "product_doc": "Side-by-side comparison via LLM-as-a-judge: A, B or TIE.",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::sbs_judge:201"
+      "src/openspec_archaeologist/metrics.py::sbs_judge:207"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2698,7 +2698,7 @@
     "product_ru": "`win_rate(judgments, winner)` — терминальная агрегация серии парных сравнений.",
     "product_doc": "Share of judged pairs won by `winner` ('A'|'B'|'TIE' counted separately).",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::win_rate:213"
+      "src/openspec_archaeologist/metrics.py::win_rate:219"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2719,7 +2719,7 @@
     "product_ru": "Вердикты + win rate собираются в JSON — формат для eval-отчётов.",
     "product_doc": "Share of judged pairs won by `winner` ('A'|'B'|'TIE' counted separately).",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::win_rate:213"
+      "src/openspec_archaeologist/metrics.py::win_rate:219"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2758,8 +2758,8 @@
     "product_doc": "Side-by-side comparison via LLM-as-a-judge: A, B or TIE.",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::sbs_judge/win_rate",
-      "src/openspec_archaeologist/metrics.py::sbs_judge:201",
-      "src/openspec_archaeologist/metrics.py::win_rate:213"
+      "src/openspec_archaeologist/metrics.py::sbs_judge:207",
+      "src/openspec_archaeologist/metrics.py::win_rate:219"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2819,7 +2819,7 @@
     "product_doc": "Flat JSON-friendly dict for reports (eval/ writes these).",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::TokenMeter.snapshot",
-      "src/openspec_archaeologist/metrics.py::METER:150",
+      "src/openspec_archaeologist/metrics.py::METER:156",
       "src/openspec_archaeologist/metrics.py::json"
     ],
     "reuse": "code",
@@ -2918,7 +2918,7 @@
     "product_ru": "Наша архитектура: Router маршрутизирует, Explorer (RAG) собирает факты, Analyst синтезирует, SpecAuthor пишет спеку, Va…",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:81"
+      "src/openspec_archaeologist/graph.py::build_graph:96"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2961,7 +2961,7 @@
     "product_ru": "`metrics.METER` уже собирает usage каждого вызова — метрики без вспомогательного кода в агентах (З7).",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::METER:150"
+      "src/openspec_archaeologist/metrics.py::METER:156"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2982,8 +2982,8 @@
     "product_ru": "`src/openspec_archaeologist/llm.py` — один клиент на два провайдера (litellm/gigachat) с structured output; embeddings…",
     "product_doc": "Return the selected provider (``litellm`` | ``gigachat``).",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::PROVIDERS:26",
-      "src/openspec_archaeologist/llm.py::active_provider:29"
+      "src/openspec_archaeologist/llm.py::PROVIDERS:27",
+      "src/openspec_archaeologist/llm.py::active_provider:30"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3023,7 +3023,7 @@
     "product_ru": "Корпус — исходники и спеки самого репо: CodeIndex индексирует код и markdown, RAG заземляет ответы агентов в факты кода.",
     "product_doc": "Tiny local vector index: chunk → embed → cosine search.",
     "symbols": [
-      "src/openspec_archaeologist/tools.py::CodeIndex:122"
+      "src/openspec_archaeologist/tools.py::CodeIndex:123"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3045,7 +3045,7 @@
     "product_doc": "Tiny local vector index: chunk → embed → cosine search.",
     "symbols": [
       "src/openspec_archaeologist/tools.py::CodeIndex.build",
-      "src/openspec_archaeologist/tools.py::CodeIndex:122"
+      "src/openspec_archaeologist/tools.py::CodeIndex:123"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3066,7 +3066,7 @@
     "product_ru": "Векторы чанков живут в памяти процесса (ADR-010): без внешней БД, детерминированно, воспроизводимо.",
     "product_doc": "Tiny local vector index: chunk → embed → cosine search.",
     "symbols": [
-      "src/openspec_archaeologist/tools.py::CodeIndex:122"
+      "src/openspec_archaeologist/tools.py::CodeIndex:123"
     ],
     "reuse": "code",
     "demo_uses_pkg": false,
@@ -3203,7 +3203,7 @@
     "product_ru": "RAG-шаг вшит в общий граф: Explorer получает top-k чанков из CodeIndex на каждом цикле.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:81"
+      "src/openspec_archaeologist/graph.py::build_graph:96"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3283,7 +3283,7 @@
     "product_ru": "Инструментный цикл встроен в Explorer/Analyst: вызовы инструментов и синтез идут в одном узле графа.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:81"
+      "src/openspec_archaeologist/graph.py::build_graph:96"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3324,7 +3324,7 @@
     "product_ru": "Multi-tool шаг (З5): один вызов LLM возвращает список инструментных вызовов — analyze_repo + read_file в одном раунде.",
     "product_doc": "Passive scan: OpenSpec presence + spec/changes evidence (no network, no LLM).",
     "symbols": [
-      "src/openspec_archaeologist/tools.py::analyze_repo:43"
+      "src/openspec_archaeologist/tools.py::analyze_repo:44"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3364,7 +3364,7 @@
     "product_ru": "Каждая нода — агент crew с pydantic-контрактом; сигнатуры едины: state → state.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:81"
+      "src/openspec_archaeologist/graph.py::build_graph:96"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3404,7 +3404,7 @@
     "product_ru": "`build_graph()` возвращает скомпилированный LangGraph-раннер — одна точка входа для CLI и MCP.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:81"
+      "src/openspec_archaeologist/graph.py::build_graph:96"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3425,7 +3425,7 @@
     "product_ru": "Основной граф собирает всё: маршрутизация Router → цикл Explorer/Analyst → авторство → валидация → curator-память.",
     "product_doc": "Compile and return the archaeologist graph.",
     "symbols": [
-      "src/openspec_archaeologist/graph.py::build_graph:81"
+      "src/openspec_archaeologist/graph.py::build_graph:96"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3487,7 +3487,7 @@
     "product_ru": "METER-снапшот сериализуется в metrics.json (З7); precision/recall/F1 — в eval-harness (ADR-012).",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/metrics.py::METER:150"
+      "src/openspec_archaeologist/metrics.py::METER:156"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3650,8 +3650,8 @@
     "product_ru": "Через OpenAI-совместимый шлюз доступны vision-вызовы (курсовой пример с фото ниже идёт на gpt-5-mini); product-артефакт…",
     "product_doc": "Return the selected provider (``litellm`` | ``gigachat``).",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::PROVIDERS:26",
-      "src/openspec_archaeologist/llm.py::active_provider:29"
+      "src/openspec_archaeologist/llm.py::PROVIDERS:27",
+      "src/openspec_archaeologist/llm.py::active_provider:30"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3823,7 +3823,7 @@
     "product_ru": "`llm.ask()` под `LLM_PROVIDER=gigachat` — тот же вызов, что и для litellm; usage пишется в общий METER.",
     "product_doc": "Plain text completion.",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::ask:135"
+      "src/openspec_archaeologist/llm.py::ask:150"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3865,7 +3865,7 @@
     "product_ru": "structured() строится на tool-calling; смена провайдера не меняет контракт pydantic-схем — контролируемая генерация на…",
     "product_doc": "Return a validated ``schema`` instance (structured/controlled generation).",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::structured:145"
+      "src/openspec_archaeologist/llm.py::structured:162"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3907,9 +3907,9 @@
     "product_ru": "Требование «Второй провайдер LLM»: тот же `src/openspec_archaeologist/llm.py`-интерфейс поверх cloud.ru (OpenAI-совмест…",
     "product_doc": "Return the selected provider (``litellm`` | ``gigachat``).",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::PROVIDERS:26",
-      "src/openspec_archaeologist/llm.py::active_provider:29",
-      "src/openspec_archaeologist/llm.py::available_providers:34"
+      "src/openspec_archaeologist/llm.py::PROVIDERS:27",
+      "src/openspec_archaeologist/llm.py::active_provider:30",
+      "src/openspec_archaeologist/llm.py::available_providers:35"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3932,7 +3932,7 @@
     "product_ru": "Требование «Обработка ошибок и трассировка»: evidence-grounding + fidelity-gate Validator'а, `with_retry` на LLM-вызова…",
     "product_doc": "Run ``fn`` with bounded exponential-backoff retries (course: error handling).",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::with_retry:92"
+      "src/openspec_archaeologist/llm.py::with_retry:106"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -4011,7 +4011,7 @@
     "product_ru": "Две модели (strong/fast) + `with_retry`: transient-сбои шлюза (5xx) ретраятся с экспоненциальной задержкой, последняя о…",
     "product_doc": "Run ``fn`` with bounded exponential-backoff retries (course: error handling).",
     "symbols": [
-      "src/openspec_archaeologist/llm.py::with_retry:92"
+      "src/openspec_archaeologist/llm.py::with_retry:106"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,

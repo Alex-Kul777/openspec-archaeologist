@@ -64,7 +64,9 @@ def spec_author(state: ArchaeologistState) -> dict:
     specs: list[SpecDraft] = []
     tool_counts: dict[str, int] = {}
     trace_lines: list[str] = []
-    for d in domains.domains[:6]:
+    _domains = domains.domains[:6]
+    for _di, d in enumerate(_domains, 1):
+        trace_lines.append(trace.emit(trace.note(f"домен {_di}/{len(_domains)}: {d.name}")))
         evidence = ""
         if index is not None:
             hits = index.search(f"{d.name} {d.description}", k=4)

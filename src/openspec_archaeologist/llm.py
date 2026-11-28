@@ -19,6 +19,7 @@ from langchain_openai import ChatOpenAI
 from pydantic import BaseModel
 
 from .config import Settings
+from . import trace
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -83,6 +84,19 @@ _PERMANENT_HINTS = (
 )
 
 
+def _log_call(reply, llm, dt: float) -> None:
+    """Emit a per-call detail line (model, tokens, $, latency, finish reason)."""
+    from . import metrics
+
+    um = getattr(reply, "usage_metadata", None) or {}
+    ptok = um.get("input_tokens", 0)
+    ctok = um.get("output_tokens", 0)
+    model = getattr(llm, "model_name", "unknown")
+    usd = metrics.cost_for(model, ptok, ctok)
+    finish = (getattr(reply, "response_metadata", {}) or {}).get("finish_reason", "") or ""
+    trace.emit(trace.llm_call(model, ptok, ctok, usd, dt, finish))
+
+
 def _retryable(exc: Exception) -> bool:
     """Retry transient failures only; skip permanent client/schema errors (N1)."""
     msg = f"{type(exc).__name__}: {exc}".lower()
@@ -113,6 +127,7 @@ def with_retry(
                 raise
             last = exc
             if i < attempts - 1:
+                trace.emit(trace.retry(i + 1, attempts, f"{type(exc).__name__}: {exc}"))
                 time.sleep(base_delay * (2 ** i))
     assert last is not None
     raise last
@@ -135,10 +150,12 @@ def fast(temperature: float = 0.0) -> ChatOpenAI:
 def ask(system: str, user: str, *, model: str = "strong", temperature: float = 0.0) -> str:
     """Plain text completion."""
     llm = strong(temperature) if model == "strong" else fast(temperature)
+    t0 = time.time()
     reply = with_retry(lambda: llm.invoke([SystemMessage(content=system), HumanMessage(content=user)]))
     from . import metrics
 
     metrics.METER.record(reply, getattr(llm, "model_name", "unknown"))
+    _log_call(reply, llm, time.time() - t0)
     return reply.content if isinstance(reply.content, str) else str(reply.content)
 
 
@@ -159,6 +176,7 @@ def structured(
     """
     llm = strong(temperature) if model == "strong" else fast(temperature)
     runnable = llm.with_structured_output(schema, include_raw=True)
+    t0 = time.time()
     result = with_retry(
         lambda: runnable.invoke([SystemMessage(content=system), HumanMessage(content=user)])
     )
@@ -167,6 +185,7 @@ def structured(
     raw = result.get("raw") if isinstance(result, dict) else None
     if raw is not None:
         metrics.METER.record(raw, getattr(llm, "model_name", "unknown"))
+        _log_call(raw, llm, time.time() - t0)
     parsed = result.get("parsed") if isinstance(result, dict) else result
     if parsed is None:
         err = result.get("parsing_error") if isinstance(result, dict) else None
@@ -196,10 +215,12 @@ def call_tools(
     messages: list = [SystemMessage(content=system), HumanMessage(content=user)]
     invocations: list[dict] = []
     for _ in range(max_steps):
+        t0 = time.time()
         reply = with_retry(lambda: bound.invoke(messages))
         from . import metrics
 
         metrics.METER.record(reply, getattr(llm, "model_name", "unknown"))
+        _log_call(reply, llm, time.time() - t0)
         calls = getattr(reply, "tool_calls", None) or []
         if not calls:
             text = reply.content if isinstance(reply.content, str) else str(reply.content)
@@ -209,10 +230,12 @@ def call_tools(
             name = c.get("name", "")
             args = c.get("args") or {}
             fn = tool_map.get(name)
+            tt0 = time.time()
             try:
                 out = fn(**args) if fn else f"неизвестный инструмент: {name}"
             except Exception as exc:  # noqa: BLE001 - a tool error must not kill the step
                 out = f"ошибка инструмента {name}: {exc}"
+            trace.emit(trace.tool_call(name, args, len(str(out)), time.time() - tt0))
             invocations.append({"tool": name, "args": args, "result": str(out)[:2000]})
             messages.append(ToolMessage(content=str(out)[:6000], tool_call_id=c.get("id", "")))
     return invocations, ""

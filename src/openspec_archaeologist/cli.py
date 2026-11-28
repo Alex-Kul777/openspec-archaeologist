@@ -15,6 +15,7 @@ import time
 from pathlib import Path
 
 from . import __version__, metrics, trace
+from .config import Settings
 from .diagram import render_domain_svg
 from .graph import run
 from .tools import CodeIndex, clone_repo
@@ -36,11 +37,31 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-cycles", type=int, default=2, help="Reflector loop budget")
     ap.add_argument("--no-rag", action="store_true", help="disable the code RAG index")
     ap.add_argument("--report", default="", help="where to write the JSON report")
+    ap.add_argument("--quiet", action="store_true", help="не стримить лог (только итог)")
+    ap.add_argument("--verbose", action="store_true",
+                    help="больше деталей: аргументы инструментов, полный список хитов")
     args = ap.parse_args(argv)
 
     # Stream every trace line live to the terminal (so long stages show progress).
-    trace.set_sink(lambda line: print(line, flush=True))
-    trace.emit(trace.note("старт: openspec-archaeologist"))
+    trace.set_sink(None if args.quiet else (lambda line: print(line, flush=True)))
+    trace.set_verbose(args.verbose)
+    trace.begin()
+
+    # Run header — a snapshot of the config the run executes with (screencast-friendly).
+    try:
+        s = Settings.from_env()
+        trace.emit(trace.rule(f"ЗАПУСК openspec-archaeologist {__version__}"))
+        trace.emit(trace.kv("цель", args.repo))
+        trace.emit(trace.kv("провайдер", s.provider))
+        trace.emit(trace.kv("модель (strong)", s.model_strong))
+        trace.emit(trace.kv("модель (fast)", s.model_fast))
+        trace.emit(trace.kv("max_tokens / timeout / retries",
+                            f"{s.max_tokens} / {s.request_timeout}s / {s.max_retries}"))
+        trace.emit(trace.kv("budget_usd", s.budget_usd))
+        trace.emit(trace.kv("embeddings", s.embedding_model))
+        trace.emit(trace.kv("verbose", args.verbose))
+    except Exception as exc:  # noqa: BLE001 - header is informational
+        trace.emit(trace.note(f"config недоступен: {exc}"))
 
     repo_path, repo_url = _maybe_clone(args.repo)
 
@@ -88,7 +109,7 @@ def main(argv: list[str] | None = None) -> int:
         "reconstruction": final["reconstruction"].model_dump() if final.get("reconstruction") else None,
         "critique": critique.model_dump() if critique else None,
         "a2a": final.get("a2a", []),
-        "log": final.get("log", []),
+        "log": trace.lines(),
         "output_dir": final.get("output_dir", ""),
         "diagram": diagram_path,
         # Efficiency accounting (course 7 / ADR-012): tokens + USD per model.
