@@ -43,6 +43,7 @@
 3. Косметика: разнести композитные символы `A/B` в reuse-матрице; свернуть 64 символа → 14 требований.
 4. **Скринкаст/деck:** change `add-defense-materials` — деck+PDF+voiceover готовы; осталось запись MP4 (навык `narrated-slides-video`) + облако + ссылка в README.
 5. **CI-гейт:** `.github/workflows/ci.yml` — pytest+openspec validate на push/PR; первый прогон поймал 2 регрессии (mcp<2, nbformat) — починено, CI зелёный.
+6. **Учёт фидбэка прошлого курса:** `search_docs`→опц. tool (декларация=код), README native tool-calling; скринкаст требует **живой записи экрана** (change `add-reviewer-feedback-alignment`, archived).
 
 ## 🗂️ GitLab (сдача)
 - **Новый проект (готов к сдаче):** `akulikov/openspec-archaeologist` (id 1415, private) —
