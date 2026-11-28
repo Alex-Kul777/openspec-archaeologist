@@ -45,6 +45,7 @@
 5. **CI-гейт:** `.github/workflows/ci.yml` — pytest+openspec validate на push/PR; первый прогон поймал 2 регрессии (mcp<2, nbformat) — починено, CI зелёный.
 6. **Учёт фидбэка прошлого курса:** `search_docs`→опц. tool (декларация=код), README native tool-calling; скринкаст требует **живой записи экрана** (change `add-reviewer-feedback-alignment`, archived).
 7. **Максимум (appendix):** MCP-клиент (`mcp_client.py`, stdio round-trip) + долговременная память в **PostgreSQL** (`long_term_memory`; откат на файл) — change `add-mcp-client-and-pg-memory`, archived.
+8. **Defense-clarity:** A2A-хопы в живом логе (`· a2a …`) + углублены реплики 5–8 (change `add-a2a-trace`, archived). Осталось: живая запись экрана скринкаста.
 
 ## 🗂️ GitLab (сдача)
 - **Новый проект (готов к сдаче):** `akulikov/openspec-archaeologist` (id 1415, private) —
