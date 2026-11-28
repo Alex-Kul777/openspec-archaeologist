@@ -49,8 +49,9 @@ def _tokens() -> int:
     return metrics.METER.snapshot()["totals"]["total_tokens"]
 
 
-#: Run start time (set in :func:`run`) for cumulative elapsed in block markers.
+#: Run start time and node sequence counter (set/reset in :func:`run`).
 _T0 = time.time()
+_STEP = 0
 
 
 def _instrumented(name: str, fn):
@@ -64,9 +65,10 @@ def _instrumented(name: str, fn):
     criterion, brief = _NODE_META[name]
 
     def node(state: ArchaeologistState) -> dict:
-        step = int(state.get("_step", 0)) + 1
+        global _STEP
+        _STEP += 1
+        step = _STEP
         state2 = dict(state)
-        state2["_step"] = step
         state2["log"] = list(state.get("log", [])) + [
             trace.emit(trace.start(name, fn, criterion, step=step))
         ]
@@ -80,7 +82,6 @@ def _instrumented(name: str, fn):
         except Exception:  # noqa: BLE001 - the marker must never break the run
             evidence = ""
         out = dict(out)
-        out["_step"] = step
         log = list(out.get("log", state2["log"]))
         log.append(trace.emit(trace.end(name, evidence, tok, dt)))
         snap = metrics.METER.snapshot()
@@ -117,8 +118,9 @@ def run(repo_path: str, *, repo_url: str = "", output_dir: str = "", max_cycles:
     """Execute the graph once and return the final state."""
     from .tools import analyze_repo
 
-    global _T0
+    global _T0, _STEP
     _T0 = time.time()
+    _STEP = 0
     graph = build_graph()
     state: ArchaeologistState = {
         "repo_path": repo_path,
