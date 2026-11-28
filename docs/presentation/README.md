@@ -13,6 +13,11 @@
 
 ## Как открыть/проверить деck
 
+![Слайд 1](deck/preview/slide-01.png)
+![Слайд 4](deck/preview/slide-04.png)
+![Слайд 10 — живой лог](deck/preview/slide-10.png)
+![Слайд 16 — итог](deck/preview/slide-16.png)
+
 ```bash
 # локально в браузере
 xdg-open docs/presentation/deck/presentation.html
