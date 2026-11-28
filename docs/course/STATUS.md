@@ -41,7 +41,8 @@
 1. **Вернуть `MODEL_STRONG=gpt-5.1`** и перегнать eval (4.2) + критичные ноутбуки для финального качества.
 2. Сдать пакет на ревью (ждёт пакетный апрув Алекса).
 3. Косметика: разнести композитные символы `A/B` в reuse-матрице; свернуть 64 символа → 14 требований.
-4. **Скринкаст/деck:** change `add-defense-materials` — деck+voiceover готовы; осталось PDF + запись MP4 (навык `narrated-slides-video`) + облако + ссылка в README.
+4. **Скринкаст/деck:** change `add-defense-materials` — деck+PDF+voiceover готовы; осталось запись MP4 (навык `narrated-slides-video`) + облако + ссылка в README.
+5. **CI-гейт:** `.github/workflows/ci.yml` — pytest+openspec validate на push/PR; первый прогон поймал 2 регрессии (mcp<2, nbformat) — починено, CI зелёный.
 
 ## 🗂️ GitLab (сдача)
 - **Новый проект (готов к сдаче):** `akulikov/openspec-archaeologist` (id 1415, private) —
