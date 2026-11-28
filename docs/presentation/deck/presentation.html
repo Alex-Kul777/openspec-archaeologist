@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenSpec Archaeologist — защита проектной работы</title>
+<style>
+:root{
+  --bg:#0f1b2d; --bg2:#16233a; --panel:#1b2b45; --border:#2b3f5f;
+  --accent:#e58b6d; --accent2:#6aa9ff; --text:#e8eef7; --muted:#9fb0c7;
+  --green:#4caf7d; --red:#e5535b; --yellow:#e2c063;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#0a1422;color:var(--text);font-family:-apple-system,'Segoe UI',Roboto,'PT Sans',sans-serif;
+  display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--bg);padding:52px 64px;display:none;flex-direction:column;
+  box-shadow:0 10px 40px rgba(0,0,0,.5);border-radius:6px;overflow:hidden}
+.slide.active{display:flex}
+.tag{position:absolute;top:24px;right:32px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:5px 16px;background:rgba(27,43,69,.7)}
+.num{position:absolute;bottom:20px;right:34px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+h1{font-size:52px;font-weight:800;line-height:1.1}
+h2{font-size:38px;font-weight:700;color:var(--accent);line-height:1.14;margin-bottom:20px}
+h3{font-size:23px;font-weight:600;color:var(--accent2)}
+p{font-size:21px;line-height:1.45;color:var(--text)}
+.small{font-size:16px;color:var(--muted);line-height:1.45}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:22px 26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.mono{font-family:ui-monospace,'Cascadia Code',Menlo,Consolas,monospace}
+table{width:100%;border-collapse:collapse;font-size:18px}
+th{text-align:left;color:var(--accent2);padding:10px 12px;border-bottom:2px solid var(--border);
+  font-size:15px;letter-spacing:.05em;text-transform:uppercase}
+td{padding:9px 12px;border-bottom:1px solid var(--border);line-height:1.3}
+.code{background:#0a1626;border:1px solid var(--border);border-radius:10px;padding:16px 20px;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15.5px;line-height:1.55;color:#d7e3f4;white-space:pre}
+.term{background:#08111f;border:1px solid var(--border);border-radius:10px;padding:18px 22px;
+  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;line-height:1.6;color:#c3d2e5;white-space:pre-wrap}
+.term .ok{color:var(--green)} .term .cmd{color:var(--accent)} .term .dim{color:#64748b} .term .acc{color:var(--accent2)}
+.badge{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;
+  padding:6px 18px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--border);
+  border-radius:10px;padding:12px 18px;font-size:17px}
+.chip b{color:var(--accent)}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.node{background:var(--panel);border:2px solid var(--border);border-radius:10px;padding:14px 16px;text-align:center;font-size:16px}
+.node .m{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.node.good{border-color:var(--green)} .node.dec{border-color:var(--accent)}
+.arrow{color:var(--muted);font-size:20px}
+.kpi{font-size:34px;font-weight:800;color:var(--accent2)}
+.kpi small{display:block;font-size:14px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div id="stage" class="deck">
+
+<!-- 1 -->
+<section class="slide active">
+  <span class="tag">Итоговый проект · 2026</span>
+  <div style="margin:auto 0">
+    <div class="badge">Мультиагентная система на LangGraph</div>
+    <h1 style="margin:22px 0 14px">OpenSpec Archaeologist</h1>
+    <p style="font-size:26px;color:var(--accent2)">Даём репозиторий — получаем <b>OpenSpec</b>: агентская крю восстанавливает спецификации из кода</p>
+    <p class="small" style="margin-top:26px">Курс «Построение мультиагентной системы» · SberUniversity · репозиторий: github.com/Alex-Kul777/openspec-archaeologist</p>
+  </div>
+  <span class="num"></span>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <span class="tag">Проблема</span>
+  <h2>Код есть. Спецификаций — нет</h2>
+  <div class="grid2" style="margin-top:8px">
+    <div class="card">
+      <h3>brownfield-реальность</h3>
+      <p class="small" style="margin-top:10px">У команд годами живёт рабочий код, а <b>OpenSpec</b>/SDD-спек у него нет. Спецификация — источник истины, но её никто не писал.</p>
+      <p class="small" style="margin-top:10px">Переписать с нуля дорого; документация устарела; требования живут «в головах».</p>
+    </div>
+    <div class="card">
+      <h3>чего не хватает инструментам</h3>
+      <p class="small" style="margin-top:10px">OpenSpec умеет <b>накапливать</b> спеки через changes, но не умеет <b>восстанавливать</b> их из существующего кода.</p>
+      <p class="small" style="margin-top:10px">Этот пробел закрывает проект: реверс-реконструкция базового набора спек — по коду, с опорой на доказательства.</p>
+    </div>
+  </div>
+  <span class="num"></span>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <span class="tag">Продукт</span>
+  <h2>Что делает система</h2>
+  <p>На вход — путь или URL репозитория <b>без</b> <span class="mono">openspec/</span>. На выход — каталог <span class="mono">openspec/</span>: спеки с требованиями <span class="mono">SHALL</span> и сценариями <span class="mono">WHEN/THEN</span>, плюс change (proposal / design / tasks).</p>
+  <div class="grid3" style="margin-top:22px">
+    <div class="card"><h3>5 агентов-персон</h3><p class="small" style="margin-top:8px">Explorer · Analyst · SpecAuthor · Validator · Curator</p></div>
+    <div class="card"><h3>Router + Reflector</h3><p class="small" style="margin-top:8px">ветвление и цикл «критика→ревизия»</p></div>
+    <div class="card"><h3>Опора на код</h3><p class="small" style="margin-top:8px">RAG + инструменты; требования с evidence</p></div>
+  </div>
+  <p class="small" style="margin-top:22px">Ключевой принцип: <b>не выдумывать</b>. Каждое требование привязано к фрагменту кода (RAG) и проходит оценку верности (Validator, fidelity-gate).</p>
+  <span class="num"></span>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <span class="tag">Критерии 1–2 · LangGraph</span>
+  <h2>Граф крю: 5 узлов, Router и Reflector</h2>
+  <div class="flow" style="margin-top:10px">
+    <div class="node good">START</div><span class="arrow">→</span>
+    <div class="node">explore<span class="m">explorer</span></div><span class="arrow">→</span>
+    <div class="node">analyze<span class="m">analyst</span></div><span class="arrow">→</span>
+    <div class="node dec">Router</div><span class="arrow">→</span>
+    <div class="node">spec_author<span class="m">spec-author</span></div><span class="arrow">→</span>
+    <div class="node">validate<span class="m">validator</span></div><span class="arrow">→</span>
+    <div class="node dec">Reflector</div><span class="arrow">→</span>
+    <div class="node good">curator → END</div>
+  </div>
+  <div class="grid2" style="margin-top:24px">
+    <div class="card"><h3>Контролируемая генерация</h3><p class="small" style="margin-top:8px">Каждый ответ LLM — <b>валидированный pydantic-объект</b> (DomainMap / SpecDraft / Critique). Свободный текст не парсится.</p></div>
+    <div class="card"><h3>2 паттерна MAS</h3><p class="small" style="margin-top:8px"><b>Router</b> — условное ребро к генерации/сборке; <b>Reflector</b> — цикл ревизии до <span class="mono">ok</span> или лимита циклов.</p></div>
+  </div>
+  <span class="num"></span>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <span class="tag">Критерий 4 · агенты + протокол</span>
+  <h2>Агенты и протокол A2A</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Роли = промпт + инструменты</h3>
+      <p class="small" style="margin-top:10px">Каждый агент — отдельная персона со своим системным промптом и набором доступных инструментов (изоляция возможностей).</p>
+    </div>
+    <div class="card">
+      <h3>A2A-жизненный цикл</h3>
+      <p class="small" style="margin-top:10px"><span class="mono">submitted → working → input-required → completed</span></p>
+      <p class="small" style="margin-top:10px">SpecAuthor ↔ Validator обмениваются типизированными сообщениями; транскрипт пишется в отчёт.</p>
+    </div>
+  </div>
+  <div class="code" style="margin-top:20px">[SpecAuthor] Реконструировано доменов: 5; требований: 22 (A2A task 014014cef1ed)
+[Validator]  ok=False fidelity=0.92 issues: fabricated×2, malformed×1, unsupported×1
+[Reflector]  ok=False цикл 1/2 → 'revise'</div>
+  <span class="num"></span>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <span class="tag">Критерий 3 · состояние и память</span>
+  <h2>Состояние и память</h2>
+  <div class="grid2">
+    <div class="card"><h3>Краткосрочная</h3><p class="small" style="margin-top:10px">Единое состояние <span class="mono">ArchaeologistState</span> (TypedDict-каналы); обрезка лога и rolling-summary (<span class="mono">scratch</span>) перед вызовом LLM — чтобы контекст не раздувался.</p></div>
+    <div class="card"><h3>Долгосрочная</h3><p class="small" style="margin-top:10px">Файловый стор <span class="mono">memory/&lt;repo&gt;.md</span>: наблюдение о репозитории переносится между сессиями (без секретов).</p></div>
+  </div>
+  <div class="code" style="margin-top:20px">[Curator] записано: out
+[Curator] долгосрочная память: memory/astra_elite.md</div>
+  <span class="num"></span>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <span class="tag">Критерий 5 · инструменты и RAG</span>
+  <h2>≥2 инструмента в одном вызове LLM</h2>
+  <div class="flow" style="margin-top:6px">
+    <span class="chip"><b>search_code</b> — RAG по коду</span>
+    <span class="chip"><b>read_file</b> — чтение файла</span>
+    <span class="chip">list_tree · analyze_repo · search_docs</span>
+  </div>
+  <p class="small" style="margin-top:16px">Модель сама решает, какие инструменты вызвать (tool-calling), результаты возвращаются как <span class="mono">ToolMessage</span>. Локальный векторный индекс: эмбеддинги + cosine, без тяжёлой БД.</p>
+  <div class="term" style="margin-top:16px"><span class="dim">[18:30:16]</span> · RAG "combat"  → 3 hits: tools/kross-test-combat.js(0.37), src/main.c(0.31)…
+<span class="dim">[18:30:16]</span> · tool <span class="acc">search_code</span>({'query': 'combat'})  → 2494 chars  0.75s
+<span class="dim">[18:30:16]</span> · tool <span class="acc">read_file</span>({'rel_path': 'README.md'})  → 14036 chars  0.00s</div>
+  <span class="num"></span>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <span class="tag">Доп. критерии · MCP, провайдеры</span>
+  <h2>MCP-сервер и второй провайдер</h2>
+  <div class="grid2">
+    <div class="card"><h3>Инструменты по MCP</h3><p class="small" style="margin-top:10px">Инструменты крю отдаются внешним хостам через FastMCP — стандартный протокол интеграций. MCP-адаптер схем → OpenAI function.</p></div>
+    <div class="card"><h3>Смена провайдера</h3><p class="small" style="margin-top:10px">Один интерфейс, два провайдера: LiteLLM-шлюз (по умолчанию) и <b>GigaChat</b> (Cloud.ru). Агенты о смене не знают.</p></div>
+  </div>
+  <div class="code" style="margin-top:20px">LLM_PROVIDER=gigachat   # agents unaware; degrades gracefully without a token
+PROVIDERS = ("litellm", "gigachat")</div>
+  <span class="num"></span>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <span class="tag">Критерий 6 · метрики</span>
+  <h2>Эффективность и качество + cost-контроль</h2>
+  <div class="grid3" style="margin-top:6px">
+    <div class="card"><span class="kpi">170 469<small>токенов за прогон</small></span></div>
+    <div class="card"><span class="kpi">$0.16<small>стоимость прогона</small></span></div>
+    <div class="card"><span class="kpi">0.89<small>fidelity (Validator)</small></span></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="card"><h3>Эффективность</h3><p class="small" style="margin-top:8px">Учёт токенов и стоимости по моделям; лимиты <span class="mono">max_tokens</span>, таймаут, опциональный бюджет. Eval-harness: precision/recall/F1 к эталону.</p></div>
+    <div class="card"><h3>Качество</h3><p class="small" style="margin-top:8px">fidelity/coverage от Validator + структурная валидность (<span class="mono">openspec validate</span>). Success/error-rate по прогонам.</p></div>
+  </div>
+  <span class="num"></span>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <span class="tag">Живое демо · реальный прогон</span>
+  <h2>Детальный лог прогона (astra_elite)</h2>
+  <div class="term" style="margin-top:4px"><span class="dim">[18:29:55]</span> <span class="ok">▶ START</span> [#1] explore  ⇐ crew.explorer.explore
+<span class="dim">[18:30:11]</span> · LLM gpt-5-mini  in=2120 out=2534 total=4654  $0.0056  16.0s  finish=stop
+[Analyst] домены (5): core-game-logic, gfx-3d-renderer, audio-music, nes-runtime, web-player-and-tests
+[Router] доменов=5 → ветка 'spec_author'
+<span class="dim">[18:34:30]</span> <span class="ok">■ END</span>   validate  (ok=False fidelity=0.92 issues: fabricated×2…)  +6764 tok  24.2s
+<span class="dim">[18:38:43]</span> • Σ накоплено: tokens=170469  $0.1634  t=528s
+<span class="dim">[18:38:43]</span> • записан out/specs/core-game-logic/spec.md  (4884 B)
+Итого: 170469 токенов / 36 вызовов / $0.1634 / 528.1s</div>
+  <p class="small" style="margin-top:14px">Это дословные строки лога, а не сценарий. Фиксируются: время, шаг, модуль/метод, токены, вызовы инструментов, RAG-хиты, артефакты.</p>
+  <span class="num"></span>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <span class="tag">Результат</span>
+  <h2>Восстановленный <span class="mono">openspec/</span></h2>
+  <div class="grid2">
+    <div class="card"><h3>Спеки по доменам</h3><p class="small mono" style="margin-top:8px">specs/&lt;domain&gt;/spec.md</p><p class="small" style="margin-top:8px">Purpose + Requirements (SHALL) + Scenario (WHEN/THEN) + evidence-пути.</p></div>
+    <div class="card"><h3>Change-цикл</h3><p class="small mono" style="margin-top:8px">changes/reconstruct-base-specs/</p><p class="small" style="margin-top:8px">proposal.md · design.md · tasks.md · дельта-спеки (ADDED).</p></div>
+  </div>
+  <div class="code" style="margin-top:18px">### Requirement: Object position storage format
+Object position records SHALL be stored as signed little-endian 24-bit coordinates …
+#### Scenario: WHEN an object record stores negative Z
+- **WHEN** an object record stores negative Z
+- **THEN** the object-centering routine SHALL detect it as not visible
+_Evidence: src/effects.c: OB(i) macro definition_</div>
+  <span class="num"></span>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <span class="tag">Приложение · наследование</span>
+  <h2>Курс → проект: матрица переиспользования</h2>
+  <p class="small">Каждый раздел ноутбуков курса отражён в коде продукта — с обоснованием; авто-матрица со стражем (drift guard).</p>
+  <table style="margin-top:16px">
+    <tr><th>Раздел курса</th><th>В проекте</th><th>Критерий</th></tr>
+    <tr><td>LangGraph, State/Nodes/Edges</td><td>graph.py · state.py</td><td>1</td></tr>
+    <tr><td>Query generator + Router</td><td>crew/analyst.py · crew/router.py</td><td>1–2</td></tr>
+    <tr><td>Reflector / guardrails</td><td>crew/router.py::reflect · validator.py</td><td>2</td></tr>
+    <tr><td>Память: trim, summary, long-term</td><td>state.py · memory.py</td><td>3</td></tr>
+    <tr><td>A2A протокол и роли</td><td>a2a.py · crew/*</td><td>4</td></tr>
+    <tr><td>Tools + RAG</td><td>tools.py (CodeIndex) · spec_author</td><td>5</td></tr>
+    <tr><td>Метрики, LLM-as-judge</td><td>eval/harness.py · metrics.py</td><td>6</td></tr>
+  </table>
+  <span class="num"></span>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <span class="tag">Карта критериев</span>
+  <h2>6 обязательных критериев — закрыты</h2>
+  <table style="margin-top:8px">
+    <tr><th>#</th><th>Критерий</th><th>Компонент</th></tr>
+    <tr><td>1</td><td>LangGraph + контролируемая генерация</td><td>graph.py · pydantic-схемы (models.py)</td></tr>
+    <tr><td>2</td><td>≥2 паттерна MAS</td><td>Router + Reflector (crew/router.py)</td></tr>
+    <tr><td>3</td><td>Состояние + краткосрочная память</td><td>state.py · memory.py (trim/summary)</td></tr>
+    <tr><td>4</td><td>≥2 агента + протокол</td><td>5 персон · A2A (a2a.py)</td></tr>
+    <tr><td>5</td><td>≥2 инструмента в вызове</td><td>tools.py · llm.call_tools (RAG + файлы)</td></tr>
+    <tr><td>6</td><td>≥1 метрика эффективности и качества</td><td>metrics.py · eval/harness.py</td></tr>
+  </table>
+  <p class="small" style="margin-top:14px">Плюс продвинутые: долгосрочная память, RAG-узел, Tool-caller, MCP, мультимодальный артефакт (диаграмма доменов).</p>
+  <span class="num"></span>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <span class="tag">Приложение · бюджет</span>
+  <h2>Бюджет разработки агентом</h2>
+  <div class="grid3">
+    <div class="card"><span class="kpi">13<small>ноутбуков курса прогнано</small></span></div>
+    <div class="card"><span class="kpi">39<small>тестов, 0 ошибок</small></span></div>
+    <div class="card"><span class="kpi">$0.16<small>типовой прогон крю</small></span></div>
+  </div>
+  <p class="small" style="margin-top:20px">Проект разрабатывался ИИ-агентом; стоимость контролируется лимитами (max_tokens, бюджет, opt-in reasoning). Eval-прогоны: ≈$0.06–0.15 каждый. API-ключ — в рамках курса.</p>
+  <span class="num"></span>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <span class="tag">Примеры и артефакты</span>
+  <h2>Что лежит в репозитории</h2>
+  <div class="grid2">
+    <div class="card"><h3 class="mono">examples/astra_elite/2026-11-28/</h3><p class="small" style="margin-top:8px">Полный прогон: <span class="mono">run.log</span>, <span class="mono">report.json</span>, <span class="mono">a2a.json</span>, восстановленный <span class="mono">openspec/</span> и визуалы (граф, лог, метрики).</p></div>
+    <div class="card"><h3 class="mono">eval/runs/</h3><p class="small" style="margin-top:8px">Оценка против эталона: <span class="mono">sdd-trainer</span> (precision/recall/F1) и <span class="mono">openspec-fw</span>.</p></div>
+  </div>
+  <div class="grid2" style="margin-top:20px">
+    <div class="card"><h3 class="mono">docs/course/</h3><p class="small" style="margin-top:8px">Матрица соответствия, reuse-matrix (аудит + product-facing), STATUS, cost-control.</p></div>
+    <div class="card"><h3 class="mono">openspec/</h3><p class="small" style="margin-top:8px">Проект сам ведётся по SDD: спеки + архив change'ов (course-alignment, cli-observability, …).</p></div>
+  </div>
+  <span class="num"></span>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <span class="tag">Итог</span>
+  <h2>Готово к сдаче</h2>
+  <div class="grid2">
+    <div class="card"><h3>Продукт</h3><p class="small" style="margin-top:8px">Рабочая MAS на LangGraph; 6 критериев закрыты; 39 тестов; воспроизводимый прогон и метрики.</p></div>
+    <div class="card"><h3>Материалы</h3><p class="small" style="margin-top:8px">Деck, скринкаст ≤10 мин, README с обязательными разделами, примеры с метриками.</p></div>
+  </div>
+  <div style="margin-top:26px">
+    <p><b>Репозиторий:</b> <span class="mono">github.com/Alex-Kul777/openspec-archaeologist</span></p>
+    <p style="margin-top:8px"><b>Сдача:</b> <span class="mono">git.standard-data.ru</span> → <span class="mono">akulikov/openspec-archaeologist</span></p>
+    <p style="margin-top:8px"><b>Скринкаст:</b> ссылка — в README</p>
+  </div>
+  <p class="small" style="margin-top:auto">Спасибо за внимание — готов ответить на вопросы.</p>
+  <span class="num"></span>
+</section>
+
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let idx=0;
+function go(n){idx=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===idx));
+  const num=slides[idx].querySelector('.num'); if(num) num.textContent=(idx+1)+' / '+slides.length;}
+window.go=go; window.slideCount=()=>slides.length;
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);
+  document.getElementById('stage').style.transform='scale('+s+')';}
+addEventListener('resize',fit);
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();go(idx+1);}
+  if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(idx-1);}
+  if(e.key==='Home')go(0); if(e.key==='End')go(slides.length-1);
+});
+fit(); go(0);
+</script>
+</body>
+</html>
