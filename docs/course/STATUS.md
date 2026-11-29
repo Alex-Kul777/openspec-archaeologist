@@ -47,6 +47,7 @@
 7. **Максимум (appendix):** MCP-клиент (`mcp_client.py`, stdio round-trip) + долговременная память в **PostgreSQL** (`long_term_memory`; откат на файл) — change `add-mcp-client-and-pg-memory`, archived.
 8. **Defense-clarity:** A2A-хопы в живом логе (`· a2a …`) + углублены реплики 5–8 (change `add-a2a-trace`, archived). Осталось: живая запись экрана скринкаста.
 9. **Fact-check:** `notebooks/fact_check.py` — сверка продукт↔ноутбуки (`path::symbol`, пути, заявленное↔код, детектор стабов), отчёт `docs/course/fact-check.md`, drift-guard в CI (change `add-fact-check`, archived).
+10. **Скринкаст (живая запись):** `out/live/screencast.mp4` (~4.3 мин; intro+живой прогон+outro, RU-озвучка). Скрипты: `notebooks/record_live_terminal.py`, `notebooks/assemble_screencast.py`. Осталось: загрузить в облако + ссылка в README (файл в репо не коммитим).
 
 ## 🗂️ GitLab (сдача)
 - **Новый проект (готов к сдаче):** `akulikov/openspec-archaeologist` (id 1415, private) —
