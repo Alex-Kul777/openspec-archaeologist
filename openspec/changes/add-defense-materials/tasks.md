@@ -12,7 +12,8 @@
 - [x] Проверка бюджета ≤10 мин (сумма реплик) — 989 слов ≈ 430 c
 
 ## 3. Скринкаст (сборка)
-- [ ] **Живая запись экрана** реального запуска (терминал, несколько минут) — рекомендация преподавателя №2
+- [x] **Живая запись экрана** реального запуска (терминал, ~3.6 мин) — `notebooks/record_live_terminal.py` + `live_terminal.html` (Playwright) — рекомендация преподавателя №2
+- [x] Сборка MP4: intro-карта + живой прогон + outro-карта + RU-озвучка (edge-tts) — `notebooks/assemble_screencast.py`, `out/live/screencast.mp4` (~4.3 мин)
 - [ ] edge-tts озвучка (`ru-RU-DmitryNeural`, +8%) — навык `narrated-slides-video`
 - [ ] headless-запись деck (Playwright 1920×1080), сборка MP4 (HQ + lossless)
 - [ ] QC (непустые кадры, звук) и загрузка в облако

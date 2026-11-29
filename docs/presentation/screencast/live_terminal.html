@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><title>live</title>
+<style>
+:root{--fg:#cfe3ff;--green:#4ee39b;--cyan:#63d7ff;--yellow:#e8c76a;--dim:#7d8aa0}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:#05080c;font-family:'DejaVu Sans Mono',ui-monospace,Menlo,Consolas,monospace;color:var(--fg)}
+.wrap{padding:26px 30px}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.dot{width:13px;height:13px;border-radius:50%}
+.r{background:#ff5f56}.y{background:#ffbd2e}.g{background:#27c93f}
+.title{color:var(--dim);font-size:17px;margin-left:10px}
+#term{background:#0a0e13;border:1px solid #1b2635;border-radius:8px;padding:18px 22px;height:912px;overflow:hidden;font-size:19px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.cursor{display:inline-block;width:10px;height:19px;background:var(--green);animation:b 1s steps(1) infinite;vertical-align:-3px}
+@keyframes b{50%{opacity:0}}
+.start{color:var(--green)}.end{color:var(--cyan)}.a2a{color:#7ef0ff}.llm{color:#c58cff}.tool{color:#6cf}.rag{color:#6cf}.retry{color:var(--yellow)}.sum{color:var(--dim)}.eta{color:#8ef0a8}
+</style></head><body>
+<div class="wrap">
+ <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+   <span class="title">openspec-archaeologist · живой прогон агентской крю (OpenSpec Archaeologist · SberUniversity)</span></div>
+ <pre id="term"></pre><span class="cursor"></span>
+</div>
+<script>
+const term=document.getElementById('term');const MAX=1400;
+function cls(l){
+  if(l.includes('▶ START'))return 'start'; if(l.includes('■ END'))return 'end';
+  if(l.includes('· a2a'))return 'a2a'; if(l.includes('· LLM'))return 'llm';
+  if(l.includes('· tool'))return 'tool'; if(l.includes('· RAG'))return 'rag';
+  if(l.includes('! retry'))return 'retry'; if(l.includes('⟨')||l.includes('ETA'))return 'eta';
+  if(l.includes('Σ')||l.includes('═'))return 'sum'; return '';
+}
+window.push=(l)=>{
+  const esc=String(l).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  term.insertAdjacentHTML('beforeend',`<span class="${cls(l)}">${esc}</span>\n`);
+  while(term.childNodes.length>MAX*2){term.removeChild(term.firstChild);}
+};
+window.ready=true;
+</script></body></html>

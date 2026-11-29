@@ -598,8 +598,8 @@
     "product_ru": "Долгосрочная память: наблюдения о разобранных репозиториях переживают сессию — следующий разбор того же репо начинается…",
     "product_doc": "Append a long-term observation about repo to memory/<repo>.md.",
     "symbols": [
-      "src/openspec_archaeologist/memory.py::save_observation:83",
-      "src/openspec_archaeologist/memory.py::load_observations:101"
+      "src/openspec_archaeologist/memory.py::save_observation:84",
+      "src/openspec_archaeologist/memory.py::load_observations:102"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -620,8 +620,8 @@
     "product_ru": "`scratch` ограничен бюджетом токенов — память не растёт бесконтрольно.",
     "product_doc": "Fold note into the rolling summary with oldest-first truncation.",
     "symbols": [
-      "src/openspec_archaeologist/memory.py::rolling_summary:57",
-      "src/openspec_archaeologist/memory.py::approx_tokens:44"
+      "src/openspec_archaeologist/memory.py::rolling_summary:58",
+      "src/openspec_archaeologist/memory.py::approx_tokens:45"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -664,7 +664,7 @@
     "product_ru": "`trim_messages` — тот же приём для канала `messages` графа.",
     "product_doc": "Return the most recent keep_last messages (dialog short-term memory).",
     "symbols": [
-      "src/openspec_archaeologist/memory.py::trim_messages:39"
+      "src/openspec_archaeologist/memory.py::trim_messages:40"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -685,8 +685,8 @@
     "product_ru": "`trim_by_tokens` + дешёвая оценка `approx_tokens` (~4 символа/токен, без токенизатора) — тот же принцип держит `scratch…",
     "product_doc": "Keep the tail of text within an approximate token budget.",
     "symbols": [
-      "src/openspec_archaeologist/memory.py::trim_by_tokens:49",
-      "src/openspec_archaeologist/memory.py::approx_tokens:44"
+      "src/openspec_archaeologist/memory.py::trim_by_tokens:50",
+      "src/openspec_archaeologist/memory.py::approx_tokens:45"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -707,7 +707,7 @@
     "product_ru": "`rolling_summary` — детерминированная свёртка заметок узлов в `scratch` (без LLM — воспроизводимость, ADR-012).",
     "product_doc": "Fold note into the rolling summary with oldest-first truncation.",
     "symbols": [
-      "src/openspec_archaeologist/memory.py::rolling_summary:57"
+      "src/openspec_archaeologist/memory.py::rolling_summary:58"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -728,7 +728,7 @@
     "product_ru": "Узел Validator держит `log` ограниченным (`trim_log`), а в промпты идёт `scratch`, не весь лог.",
     "product_doc": "Return the most recent keep_last log lines (short-term trimming).",
     "symbols": [
-      "src/openspec_archaeologist/memory.py::trim_log:34"
+      "src/openspec_archaeologist/memory.py::trim_log:35"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -749,8 +749,8 @@
     "product_ru": "Curator дописывает наблюдение в `memory/<repo>.md`; секретоподобные заметки отвергаются.",
     "product_doc": "Append a long-term observation about repo to memory/<repo>.md.",
     "symbols": [
-      "src/openspec_archaeologist/memory.py::save_observation:83",
-      "src/openspec_archaeologist/memory.py::load_observations:101"
+      "src/openspec_archaeologist/memory.py::save_observation:84",
+      "src/openspec_archaeologist/memory.py::load_observations:102"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -772,7 +772,7 @@
     "product_ru": "Краткосрочная — `messages` c редьюсером `add_messages`; долгосрочная — файлы `memory/*.md`.",
     "product_doc": "Shared state threaded through the agent crew.",
     "symbols": [
-      "src/openspec_archaeologist/memory.py::MEMORY_DIR:29",
+      "src/openspec_archaeologist/memory.py::MEMORY_DIR:30",
       "src/openspec_archaeologist/state.py::ArchaeologistState:17"
     ],
     "reuse": "code",
@@ -898,7 +898,7 @@
     "product_ru": "Соответствие доп. материалам фиксируется отдельными требованиями change (GigaChat, ошибки, мультимодальность).",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/memory.py::MEMORY_DIR:29",
+      "src/openspec_archaeologist/memory.py::MEMORY_DIR:30",
       "src/openspec_archaeologist/memory.py::MEMORY_DIR.resolve"
     ],
     "reuse": "code",
@@ -1040,7 +1040,7 @@
     "product_ru": "Каждая LLM-персона имеет строгий SYSTEM с форматом выхода (structured output).",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:17"
+      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:20"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1328,7 +1328,7 @@
     "product_ru": "У LLM-узлов строгие SYSTEM-промпты с фиксированным выходом (structured output), у детерминированных — контракты функций.",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:17"
+      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:20"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1907,7 +1907,7 @@
     "product_ru": "SpecAuthor генерирует требования только из найденных RAG-чанков — это анти-галлюцинационный механизм (evidence).",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:17"
+      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:20"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2395,7 +2395,7 @@
     "product_doc": "Token count via tiktoken; falls back to ~4 chars/token offline.",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::count_tokens:62",
-      "src/openspec_archaeologist/memory.py::approx_tokens:44"
+      "src/openspec_archaeologist/memory.py::approx_tokens:45"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -4032,8 +4032,8 @@
     "product_ru": "Защита: тримминг лога (KEEP_LAST=8), бюджеты токенов, rolling summary (З3) — состояние не переполняется.",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/memory.py::KEEP_LAST:23",
-      "src/openspec_archaeologist/memory.py::SCRATCH_BUDGET:26"
+      "src/openspec_archaeologist/memory.py::KEEP_LAST:24",
+      "src/openspec_archaeologist/memory.py::SCRATCH_BUDGET:27"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
