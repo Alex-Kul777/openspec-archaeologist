@@ -20,9 +20,13 @@ OpenSpec умеет *накапливать* спеки через changes, но
 
 ## Скринкаст
 
-<!-- TODO: ≤10 мин, ссылка на облако -->
+🎬 **Скринкаст демонстрации (ScreenRec, ~2.5 мин):** https://screenrec.com/share/m2yuczTRj9
 
-_(будет добавлено перед сдачей)_
+Показ полного цикла вживую в GUI-терминале (Control UI): заголовок конфига
+(провайдер / модель / `spec_lang`), построение RAG-индекса, 5 узлов крю с прогрессом по
+доменам, A2A-обмен SpecAuthor↔Validator, Reflector и Curator с записью `openspec/`.
+Прогон: `examples/demo_live`, `SPEC_LANG=ru`, `--max-cycles 1` → **fidelity 0.91 / coverage 1.00**,
+`openspec validate --all` 4/4.
 
 ## Как запустить
 
