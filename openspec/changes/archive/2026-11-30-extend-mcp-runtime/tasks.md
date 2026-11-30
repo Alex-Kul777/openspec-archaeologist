@@ -26,4 +26,4 @@
 - [x] `pytest -q` зелёный (82 passed, 3 skipped)
 - [x] `openspec validate --all` = valid
 - [x] Sync `specs/mcp-runtime`; archive change
-- [ ] commit + push ветки (origin + gitlab), CI на ветке зелёный
+- [x] commit + push ветки (origin + gitlab), CI на ветке зелёный
