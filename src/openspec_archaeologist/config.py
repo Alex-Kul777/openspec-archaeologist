@@ -45,6 +45,14 @@ class Settings:
     max_retries: int = 1
     reasoning_effort: str | None = None   # off by default (gateway rejects it for some models)
     budget_usd: float | None = None
+    #: Output language of the reconstructed specs: ``en`` (default — standard
+    #: OpenSpec artefact) or ``ru`` (Russian prose for defence/review; structural
+    #: keywords SHALL/WHEN/THEN and code identifiers stay English). Set via
+    #: ``SPEC_LANG``. See ADR-018 and README «Язык спецификаций».
+    spec_lang: str = "en"
+    #: Optional glossary file ("term — пояснение" per line) injected into the
+    #: SpecAuthor prompt so domain slang stays consistent and explained.
+    glossary_path: str | None = None
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -72,6 +80,9 @@ class Settings:
             model_strong = os.environ.get("MODEL_STRONG", "gpt-5.1")
             model_fast = os.environ.get("MODEL_FAST", "gpt-5-mini")
 
+        _lang = (os.environ.get("SPEC_LANG", "en").strip().lower() or "en")
+        spec_lang = _lang if _lang in ("en", "ru") else "en"
+
         return cls(
             provider=provider,
             api_key=api_key,
@@ -85,4 +96,6 @@ class Settings:
             max_retries=int(os.environ.get("LLM_MAX_RETRIES", "1")),
             reasoning_effort=(os.environ.get("LLM_REASONING_EFFORT", "").strip() or None),
             budget_usd=(float(os.environ["LLM_BUDGET_USD"]) if os.environ.get("LLM_BUDGET_USD") else None),
+            spec_lang=spec_lang,
+            glossary_path=(os.environ.get("GLOSSARY_PATH", "").strip() or None),
         )

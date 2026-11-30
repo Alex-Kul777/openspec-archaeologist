@@ -7,6 +7,7 @@ address them. Communicates with the Validator over the A2A protocol (ADR-006).
 from __future__ import annotations
 
 import time
+from pathlib import Path
 
 from .. import llm
 from .. import tools as tools_mod
@@ -31,6 +32,43 @@ SYSTEM = """Ты — SpecAuthor в агентской крю OpenSpec Archaeolog
 
 Опирайся ТОЛЬКО на приведённые фрагменты кода. Если чего-то не хватает — не
 додумывай, формулируй осторожно."""
+
+_LANG_EN = (
+    "Язык вывода — АНГЛИЙСКИЙ (по умолчанию; стандартный OpenSpec-артефакт). "
+    "Purpose, текст требований, описания WHEN/THEN, design и tasks пиши на английском."
+)
+
+_LANG_RU = (
+    "Язык вывода — РУССКИЙ (режим SPEC_LANG=ru, для русской защиты/ревью). "
+    "Пиши Purpose, текст требований, описания WHEN/THEN, design и tasks на РУССКОМ языке. "
+    "НЕ переводи: нормативный токен SHALL, заголовки разделов и идентификаторы кода "
+    "(имена функций/переменных/путей), аббревиатуры и доменные термины — оставляй как есть; "
+    "при первом употреблении термина дай краткое пояснение в скобках."
+)
+
+
+def _language_directive(settings=None) -> str:
+    """Language instruction for the SpecAuthor prompt (SPEC_LANG + glossary).
+
+    ``SPEC_LANG=ru`` switches prose to Russian while keeping the machine-checkable
+    tokens (SHALL, WHEN/THEN, headings) and code identifiers in English, so
+    ``openspec validate`` and the metrics keep working. A ``GLOSSARY_PATH`` file is
+    appended verbatim so domain slang stays consistent across domains.
+    """
+    lang = getattr(settings, "spec_lang", "en") or "en"
+    directive = _LANG_RU if lang == "ru" else _LANG_EN
+    gp = getattr(settings, "glossary_path", None)
+    if gp:
+        try:
+            text = Path(gp).read_text(encoding="utf-8").strip()
+        except OSError:
+            text = ""
+        if text:
+            directive += (
+                "\n\nГлоссарий терминов (держи перевод консистентным; оригинальные "
+                "термины не переводи, поясняй по глоссарию):\n" + text[:4000]
+            )
+    return directive
 
 
 def _feedback(critique: Critique | None) -> str:
@@ -91,6 +129,11 @@ def _evidence_tools(repo_path: str, index: CodeIndex | None) -> dict:
 
 def spec_author(state: ArchaeologistState) -> dict:
     """Node: produce ``reconstruction`` (Reconstruction) for all domains."""
+    try:
+        _settings = Settings.from_env()
+    except Exception:  # noqa: BLE001 - config is optional here; default to English
+        _settings = None
+    system_prompt = SYSTEM + "\n\n" + _language_directive(_settings)
     domains: DomainMap = state["domains"]
     critique = state.get("critique")
     index = state.get("_index")  # injected by the runner (optional)
@@ -143,7 +186,7 @@ def spec_author(state: ArchaeologistState) -> dict:
             f"{_feedback(critique)}{mem}"
         )
         trace_lines.append(trace.emit(trace.call(llm.structured, f"→ SpecDraft ({d.name})")))
-        draft = llm.structured(SYSTEM, user, SpecDraft)
+        draft = llm.structured(system_prompt, user, SpecDraft)
         draft.domain = d.name
         specs.append(draft)
 
