@@ -37,14 +37,20 @@
 Архитектурные паттерны LangGraph. Router выбирает ветку/агента; Reflector — цикл «критик ↔ автор» до устранения замечаний.
 
 ## A2A (Agent-to-Agent)
-Протокол межагентного взаимодействия. Здесь связывает SpecAuthor и Validator (задачи: `working → input-required → completed`).
+Протокол межагентного взаимодействия. Здесь связывает SpecAuthor и Validator (задачи: `working → input-required → completed`). Транспорт: по умолчанию `inproc`; при `A2A_TRANSPORT=mcp` Validator — отдельный MCP-сервис (межпроцессная координация).
+
+## MCP runtime (клиент-рантайм)
+Динамический слой поверх MCP: конвертация дескрипторов инструментов в схему OpenAI function-calling (`mcp_tool_to_openai_chat_tool`), агентный цикл `MCPToolRuntime` (LLM → tool_calls → вызов на сервере) и `MultiServerClient` (агрегация нескольких MCP-серверов).
+
+## Memory as a service
+Долговременная память может быть вынесена в отдельный MCP-сервер (`mcp_memory_server`): `remember`/`recall` обращаются к нему при `MEMORY_MCP_CMD`, иначе работают напрямую (Postgres при DSN, иначе файл).
 
 ## RAG (over code)
 Поиск по локальной векторной БД исходников; даёт агенту релевантные фрагменты кода для формулировки требований.
 
 ## Memory
 - **Краткосрочная**: история исследования в состоянии графа (+ trimming/summarization).
-- **Долгосрочная**: файловая память персон между сессиями.
+- **Долгосрочная**: файловая память персон между сессиями (или PostgreSQL, `long_term_memory`); может быть вынесена в MCP-сервис (`mcp_memory_server`).
 
 ## Metric
 - **Эффективность**: токены/вызовы LLM/время/стоимость на репозиторий.

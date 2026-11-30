@@ -92,14 +92,25 @@
 
 | Раздел | Как у нас | Обоснование | Критерий |
 |---|---|---|---|
-| Что такое MCP | `mcp/` — MCP-сервер (переиспользуем из sdd-trainer, ADR-013) | Отдать инструменты крю любому MCP-хосту | adv |
-| MCP-сервер | FastMCP поверх инструментов | Стандартный протокол интеграций | adv |
-| MCP-клиент (ручной/OpenAI/локальный) | CLI/демо-клиент | Показать «stepwise» вызов | adv |
-| MCP tool → OpenAI tool | адаптер схем MCP → OpenAI function | Совместимость | adv |
-| Postgre/SQLite мини-БД (пример) | нам не нужен; берём идею «внешний ресурс» | Обоснование: репо-инструменты вместо БД | — |
+| Что такое MCP | `mcp_server.py` + `mcp_client.py` (stdio, JSON-RPC) | Отдать инструменты крю любому MCP-хосту | adv |
+| MCP-сервер | FastMCP: файловые инструменты + `run_analysis`/`search_code`/`read_report` + ресурс `openspec://last-report` (ADR-016) | Стандартный протокол + фасад продукта | adv |
+| MCP-клиент (ручной/OpenAI/локальный) | CLI `--call`/`--run`; `MCPToolRuntime` tool-loop | Показать «stepwise» и агентный цикл | adv |
+| MCP tool → OpenAI tool | `mcp_tool_to_openai_chat_tool(s)` | Совместимость схем | adv |
+| Несколько MCP-серверов | `MultiServerClient` (агрегация, префикс при коллизии), `--extra-mcp` | Плагинность источников | adv |
+| Postgre как MCP-ресурс (пример) | `mcp_memory_server` (память как сервис) + `long_term_memory` | Перенос идеи «внешний сервис» | adv |
 
-**Код:** `mcp/` (задел), `cli.py`.
-**Требование:** `The tools SHALL be exposed over an MCP server so external hosts can drive the crew.`
+**Код:** `mcp_server.py`, `mcp_client.py`, `mcp_memory_server.py`, `memory.py`, `cli.py`.
+**Требования:** `The tools SHALL be exposed over an MCP server so external hosts can drive the crew.` + `mcp-runtime` (полный цикл/RAG/ресурс, динамический рантайм, память-сервис).
+
+## Занятие 6 (D). A2A поверх MCP — агент как отдельный сервис
+
+| Раздел | Как у нас | Обоснование | Критерий |
+|---|---|---|---|
+| Межпроцессная координация | `mcp_validator_server.py` (`validate_critique`); `A2A_TRANSPORT=inproc|mcp` (ADR-017) | Настоящая A2A-композиция | adv |
+| Надёжность | graceful-фолбэк на in-process судью; `VALIDATOR_DETERMINISTIC=1` (no-LLM) | Деградация без падения | adv |
+
+**Код:** `mcp_validator_server.py`, `crew/validator.py` (`judge`/`heuristic_critique`, транспорт).
+**Требование:** `mcp-a2a-transport` — `A2A_TRANSPORT=inproc|mcp` с фолбэком.
 
 ## Занятие 7. Метрики эффективности и оценка системы
 
@@ -196,7 +207,7 @@
 2. Мультимодальный узел (диаграмма архитектуры) — из Доп. Мультимодальность.
 3. Второй провайдер GigaChat в `llm.py` — из Доп. GigaChat.
 4. Явный блок «обработка ошибок/трассировка» (лог + A2A уже есть; добавить retry/валидацию) — из Доп. Обработка ошибок.
-5. MCP-сервер (задел из sdd-trainer) — из З6.
+5. MCP-сервер (задел из sdd-trainer) — из З6. ✅ Реализовано: сервер-фасад + клиент-рантайм + память-сервис (ADR-016) и A2A поверх MCP (ADR-017).
 
 ## Далее
 - Оформить эту матрицу как **OpenSpec-change** `openspec/changes/add-course-alignment/` (proposal + specs + design + tasks).

@@ -25,6 +25,7 @@ openspec-archaeologist = "openspec_archaeologist.cli:main"
 openspec-archaeologist-mcp = "openspec_archaeologist.mcp_server:main"
 openspec-archaeologist-mcp-client = "openspec_archaeologist.mcp_client:main"
 openspec-archaeologist-memory-mcp = "openspec_archaeologist.mcp_memory_server:main"
+openspec-archaeologist-validator-mcp = "openspec_archaeologist.mcp_validator_server:main"
 
 [build-system]
 requires = ["setuptools>=68"]

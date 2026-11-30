@@ -55,6 +55,7 @@ Decision: SpecAuthor ↔ Validator через A2A (`python_a2a`), задачи �
 Consequences:
   - + современный протокол, легко демонстрировать
   - - нужен отдельный сервер-поток в демо
+  - ~ транспорт уточнён в ADR-017: по умолчанию in-process, опционально MCP (`A2A_TRANSPORT=mcp`)
 
 ## ADR-007: Доступ к LLM — litellm.standard-data.ru (Standard Data), OpenAI-модели
 Date: 2026-11-19
@@ -139,3 +140,26 @@ Consequences:
   - + скиллы редактируемы и лежат в проекте; версии воспроизводимы (lock)
   - + скиллы планирования (grill-with-docs, to-spec) соответствуют тому, что уже используется
   - - +920 КБ в репозитории; обновление — вручную (`npx skills@latest update`)
+
+## ADR-016: MCP — сервер-фасад + динамический рантайм + память-сервис (A+B+C)
+Date: 2026-11-30
+Status: accepted
+Context: Минимальный MCP (4 файловых инструмента + клиент list/call) не покрывал содержательно задел З6 («два независимых сервиса», tool-loop по MCP, Postgres как MCP-ресурс). Change `extend-mcp-runtime`.
+Decision:
+  - Сервер-фасад: к файловым инструментам добавлены `run_analysis` (полный прогон `graph.run`), `search_code` (RAG через `CodeIndex`), `read_report` и MCP-ресурс `openspec://last-report`.
+  - Клиентский рантайм: `mcp_tool_to_openai_chat_tool(s)` + `MCPToolRuntime` (tool-loop с инъекцией `llm_call`) + `MultiServerClient` (агрегация, префикс при коллизии) + CLI `--extra-mcp`/`--run`.
+  - Память как MCP-сервис: `mcp_memory_server.py` (`mem_save/mem_load/mem_list`); `memory.remember/recall` — диспетчер через MCP при `MEMORY_MCP_CMD`, иначе Postgres/файл.
+Consequences:
+  - + настоящий MCP round-trip и переиспользование в чужих хостах; Analyst может тянуть внешние MCP-источники
+  - + обратная совместимость: старые API сохранены, MCP-память включается только при `MEMORY_MCP_CMD`
+  - - серверный процесс должен иметь ключи провайдера/эмбеддингов для `run_analysis`/`search_code`
+
+## ADR-017: A2A поверх MCP — агент как отдельный сервис (D)
+Date: 2026-11-30
+Status: accepted
+Context: A2A (ADR-006) был внутрипроцессным. Задел — межпроцессная координация (З6, «два независимых сервиса»). Change `mcp-a2a-transport`.
+Decision: `A2A_TRANSPORT=inproc|mcp`. В `mcp` — Validator как отдельный сервис `mcp_validator_server.py` (`validate_critique`), SpecAuthor зовёт его по MCP (`mcp_client.call_server_tool_argv`). Graceful-фолбэк на in-process судью; `VALIDATOR_DETERMINISTIC=1` — no-LLM режим. A2A-payload помечается `via=inproc|mcp`. По умолчанию — `inproc`.
+Consequences:
+  - + межпроцессная композиция агентов (рестарт/масштабирование по отдельности), доказуемо (whoami/pid сервиса)
+  - + нулевой риск для дефолта; двойная деградация (транспорт + модель)
+  - - сериализация `SpecDraft`/`Critique` по протоколу; latency вызова сервиса
