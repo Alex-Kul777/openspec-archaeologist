@@ -48,6 +48,9 @@
 8. **Defense-clarity:** A2A-хопы в живом логе (`· a2a …`) + углублены реплики 5–8 (change `add-a2a-trace`, archived). Осталось: живая запись экрана скринкаста.
 9. **Fact-check:** `notebooks/fact_check.py` — сверка продукт↔ноутбуки (`path::symbol`, пути, заявленное↔код, детектор стабов), отчёт `docs/course/fact-check.md`, drift-guard в CI (change `add-fact-check`, archived).
 10. **Скринкаст (живая запись):** `out/live/screencast.mp4` (~4.3 мин; intro+живой прогон+outro, RU-озвучка). Скрипты: `notebooks/record_live_terminal.py`, `notebooks/assemble_screencast.py`. Осталось: загрузить в облако + ссылка в README (файл в репо не коммитим).
+11. **MCP-рантайм (A+B+C):** `mcp_server.py` += `run_analysis`/`search_code`/`read_report`/ресурс; `mcp_client.py` += конвертер + `MCPToolRuntime` + `MultiServerClient` + `--extra-mcp/--run`; `mcp_memory_server.py` + диспетчер памяти через MCP. change `extend-mcp-runtime` → spec `mcp-runtime` (archived). Ветка `feat/extend-mcp-runtime`, PR #1.
+12. **A2A поверх MCP (D):** `mcp_validator_server.py`; `A2A_TRANSPORT=inproc|mcp` с фолбэком и `VALIDATOR_DETERMINISTIC`. change `mcp-a2a-transport` (archived). Ветка `feat/mcp-a2a-transport`, PR #2 (stacked на #1).
+13. **Доки архитектуры и деки:** ADR-016/ADR-017, README/CONTEXT/alignment-matrix обновлены; в презентацию добавлены слайды MCP-рантайм и A2A-поверх-MCP.
 
 ## 🗂️ GitLab (сдача)
 - **Новый проект (готов к сдаче):** `akulikov/openspec-archaeologist` (id 1415, private) —

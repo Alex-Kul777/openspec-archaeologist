@@ -53,8 +53,18 @@ START → explore → analyze →「Router」→ spec_author → validate →「
   `read_file`. Модель **сама** выбирает инструменты через `bind_tools`/`tool_calls`
   (`llm.call_tools`) — это настоящий агентный цикл, а не пред-инъекция в промпт.
   Опционально (при заданном `TAVILY_API_KEY`) добавляется `search_docs` — единственный внешний HTTP API.
-- **Внутренние helper'ы / MCP-инструменты:** `analyze_repo`, `list_tree`, `detect_languages` —
-  вызываются узлами напрямую и экспонируются MCP-сервером (`python -m openspec_archaeologist.mcp_server`).
+- **A2A (протокол межагентного взаимодействия):** SpecAuthor ↔ Validator, task lifecycle
+  `submitted → working → input-required → completed`. Транспорт выбирается: по умолчанию
+  `inproc`; при `A2A_TRANSPORT=mcp` Validator — **отдельный процесс** `mcp_validator_server`
+  (`validate_critique`), с graceful-фолбэком на in-process судью и режимом `VALIDATOR_DETERMINISTIC=1`.
+- **MCP-слой (сервер + клиент-рантайм, appendix):**
+  - *сервер* (`python -m openspec_archaeologist.mcp_server`) отдаёт файловые инструменты
+    `analyze_repo`, `read_file`, `list_tree`, `detect_languages` **и фасад**: `run_analysis`
+    (полный прогон), `search_code` (RAG), `read_report`, MCP-ресурс `openspec://last-report`;
+  - *клиент-рантайм*: `mcp_tool_to_openai_chat_tool` + `MCPToolRuntime` (tool-loop) +
+    `MultiServerClient` (агрегация серверов), CLI `--extra-mcp`/`--run`;
+  - *память как сервис*: `mcp_memory_server` (`mem_save/mem_load/mem_list`); `remember/recall`
+    идут через MCP при `MEMORY_MCP_CMD`, иначе Postgres/файл.
 - Домен-модель и решения: [`docs/CONTEXT.md`](docs/CONTEXT.md), [`docs/adr/ADR.md`](docs/adr/ADR.md).
 
 ## Примеры с метриками

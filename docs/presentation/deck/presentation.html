@@ -174,14 +174,40 @@ td{padding:9px 12px;border-bottom:1px solid var(--border);line-height:1.3}
 
 <!-- 8 -->
 <section class="slide">
-  <span class="tag">Доп. критерии · MCP, провайдеры</span>
-  <h2>MCP-сервер и второй провайдер</h2>
+  <span class="tag">Доп. критерии · провайдеры</span>
+  <h2>Второй провайдер — без изменения агентов</h2>
   <div class="grid2">
-    <div class="card"><h3>Инструменты по MCP</h3><p class="small" style="margin-top:10px">Инструменты крю отдаются внешним хостам через FastMCP — стандартный протокол интеграций. MCP-адаптер схем → OpenAI function.</p></div>
-    <div class="card"><h3>Смена провайдера</h3><p class="small" style="margin-top:10px">Один интерфейс, два провайдера: LiteLLM-шлюз (по умолчанию) и <b>GigaChat</b> (Cloud.ru). Агенты о смене не знают.</p></div>
+    <div class="card"><h3>Один интерфейс</h3><p class="small" style="margin-top:10px">Агенты видят только <b>Settings</b> и <b>llm.py</b>. Смена провайдера невидима для крю.</p></div>
+    <div class="card"><h3>Два провайдера</h3><p class="small" style="margin-top:10px">LiteLLM-шлюз (по умолчанию) и <b>GigaChat</b> (Cloud.ru, OpenAI-совместимый). Без токена — graceful-деградация на litellm.</p></div>
   </div>
   <div class="code" style="margin-top:20px">LLM_PROVIDER=gigachat   # agents unaware; degrades gracefully without a token
 PROVIDERS = ("litellm", "gigachat")</div>
+  <span class="num"></span>
+</section>
+
+<section class="slide">
+  <span class="tag">Доп. критерии · MCP</span>
+  <h2>MCP — не только сервер, а полноценный рантайм</h2>
+  <div class="grid2">
+    <div class="card"><h3>A · Сервер-фасад</h3><p class="small" style="margin-top:8px">К файловым инструментам — полный цикл и RAG: <b>run_analysis</b>, <b>search_code</b> (RAG), <b>read_report</b>, ресурс <b>openspec://last-report</b>. Внешний хост пользуется продуктом, а не только читает файлы.</p></div>
+    <div class="card"><h3>B · Динамический клиент</h3><p class="small" style="margin-top:8px">MCP-инструмент → OpenAI-схема (<b>mcp_tool_to_openai_chat_tool</b>), tool-loop <b>MCPToolRuntime</b>, агрегация <b>MultiServerClient</b>; CLI <b>--extra-mcp</b> / <b>--run</b>.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>C · Память как MCP-сервис</h3><p class="small" style="margin-top:6px"><b>mcp_memory_server</b> (mem_save/mem_load/mem_list); remember/recall через MCP при <b>MEMORY_MCP_CMD</b>, иначе Postgres/файл (фолбэк).</p></div>
+  <div class="code" style="margin-top:14px">python -m openspec_archaeologist.mcp_server     # 7 tools + resource
+openspec-archaeologist-mcp-client --extra-mcp "npx -y @modelcontextprotocol/server-everything" --run "..."</div>
+  <span class="num"></span>
+</section>
+
+<section class="slide">
+  <span class="tag">Доп. критерии · A2A поверх MCP</span>
+  <h2>A2A поверх MCP: агент как отдельный сервис</h2>
+  <div class="grid2">
+    <div class="card"><h3>In-process (по умолчанию)</h3><p class="small" style="margin-top:8px">SpecAuthor ↔ Validator в одном LangGraph-процессе; A2A-конверт (task lifecycle) эмулируется. Просто и воспроизводимо.</p></div>
+    <div class="card"><h3>Через MCP (A2A_TRANSPORT=mcp)</h3><p class="small" style="margin-top:8px">Validator — отдельный процесс <b>mcp_validator_server</b> (<b>validate_critique</b>); SpecAuthor зовёт его по протоколу. Рестарт/масштабирование агента — независимо.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Надёжность</h3><p class="small" style="margin-top:6px">Graceful-фолбэк на in-process судью, если сервис недоступен; <b>VALIDATOR_DETERMINISTIC=1</b> — детерминированный no-LLM режим. A2A-payload помечается via=inproc|mcp.</p></div>
+  <div class="code" style="margin-top:14px">A2A_TRANSPORT=mcp   # Validator как MCP-сервис; fallback → inproc
+python -m openspec_archaeologist.mcp_validator_server</div>
   <span class="num"></span>
 </section>
 
