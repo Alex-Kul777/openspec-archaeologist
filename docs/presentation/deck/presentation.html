@@ -143,6 +143,27 @@ td{padding:9px 12px;border-bottom:1px solid var(--border);line-height:1.3}
   <span class="num"></span>
 </section>
 
+<section class="slide">
+  <span class="tag">Архитектура решения</span>
+  <h2>Архитектура решения: крю + MCP-сервисы</h2>
+  <div style="display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0 16px;font-size:15px">
+    <span style="background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:6px 14px">Explorer</span><span>→</span>
+    <span style="background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:6px 14px">Analyst</span><span>→</span>
+    <span style="background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:6px 14px">SpecAuthor</span><span>→</span>
+    <span style="background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:6px 14px">Validator</span><span>→</span>
+    <span style="background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:6px 14px">Curator</span>
+    <span style="color:var(--muted);font-size:13px;margin-left:6px">Router · Reflector</span>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>A · MCP-сервер (фасад)</h3><p class="small" style="margin-top:6px"><span class="mono">run_analysis · search_code · read_report</span> + ресурс <span class="mono">openspec://last-report</span>. Внешний хост пользуется продуктом.</p></div>
+    <div class="card"><h3>B · MCP-клиент-рантайм</h3><p class="small" style="margin-top:6px"><span class="mono">MCPToolRuntime</span> (tool-loop) + <span class="mono">MultiServerClient</span> → внешние источники (GitHub/Jira/FS).</p></div>
+    <div class="card"><h3>C · Память (MCP-сервис)</h3><p class="small" style="margin-top:6px"><span class="mono">mcp_memory_server</span>; Postgres <span class="mono">long_term_memory</span> / файл. remember/recall через MCP.</p></div>
+    <div class="card"><h3>D · A2A-транспорт</h3><p class="small" style="margin-top:6px">Validator — отдельный процесс <span class="mono">mcp_validator_server</span>; <span class="mono">A2A_TRANSPORT=inproc|mcp</span>, фолбэк.</p></div>
+  </div>
+  <div class="code" style="margin-top:16px">LLM: litellm / GigaChat (OpenAI-совместимый)   ·   RAG: text-embedding-3-small   ·   Спеки: openspec/</div>
+  <span class="num"></span>
+</section>
+
 <!-- 6 -->
 <section class="slide">
   <span class="tag">Критерий 3 · состояние и память</span>
