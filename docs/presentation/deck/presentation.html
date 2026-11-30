@@ -6,51 +6,43 @@
 <title>OpenSpec Archaeologist — защита проектной работы</title>
 <style>
 :root{
-  --bg:#0f1b2d; --bg2:#16233a; --panel:#1b2b45; --border:#2b3f5f;
-  --accent:#e58b6d; --accent2:#6aa9ff; --text:#e8eef7; --muted:#9fb0c7;
-  --green:#4caf7d; --red:#e5535b; --yellow:#e2c063;
+  --bg:#ffffff; --bg2:#f1f5fb; --panel:#e9f0fa; --border:#d6dfec;
+  --accent:#c0562f; --accent2:#1f6feb; --text:#16212e; --muted:#5a6b7f;
+  --green:#2e7d5b; --red:#c0362c; --yellow:#a9791a;
+  --fs1:42px; --fs2:22px; --fs3:15px;
+  --font:'Inter','Segoe UI',Roboto,'PT Sans',system-ui,sans-serif;
+  --mono:ui-monospace,'Cascadia Code',Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
-body{background:#0a1422;color:var(--text);font-family:-apple-system,'Segoe UI',Roboto,'PT Sans',sans-serif;
-  display:flex;align-items:center;justify-content:center;overflow:hidden}
+body{background:#e7edf5;color:var(--text);font-family:var(--font);display:flex;align-items:center;justify-content:center;overflow:hidden}
 #stage{width:1280px;height:720px;position:relative;transform-origin:center center}
-.slide{position:absolute;inset:0;background:var(--bg);padding:52px 64px;display:none;flex-direction:column;
-  box-shadow:0 10px 40px rgba(0,0,0,.5);border-radius:6px;overflow:hidden}
+.slide{position:absolute;inset:0;background:var(--bg);font-size:var(--fs3);padding:66px 64px 58px;display:none;flex-direction:column;justify-content:center;gap:16px;box-shadow:0 12px 34px rgba(20,40,70,.14);border-radius:8px;overflow:hidden}
 .slide.active{display:flex}
-.tag{position:absolute;top:24px;right:32px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:5px 16px;background:rgba(27,43,69,.7)}
-.num{position:absolute;bottom:20px;right:34px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-h1{font-size:52px;font-weight:800;line-height:1.1}
-h2{font-size:38px;font-weight:700;color:var(--accent);line-height:1.14;margin-bottom:20px}
-h3{font-size:23px;font-weight:600;color:var(--accent2)}
-p{font-size:21px;line-height:1.45;color:var(--text)}
-.small{font-size:16px;color:var(--muted);line-height:1.45}
-.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:22px 26px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
-.mono{font-family:ui-monospace,'Cascadia Code',Menlo,Consolas,monospace}
-table{width:100%;border-collapse:collapse;font-size:18px}
-th{text-align:left;color:var(--accent2);padding:10px 12px;border-bottom:2px solid var(--border);
-  font-size:15px;letter-spacing:.05em;text-transform:uppercase}
-td{padding:9px 12px;border-bottom:1px solid var(--border);line-height:1.3}
-.code{background:#0a1626;border:1px solid var(--border);border-radius:10px;padding:16px 20px;
-  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15.5px;line-height:1.55;color:#d7e3f4;white-space:pre}
-.term{background:#08111f;border:1px solid var(--border);border-radius:10px;padding:18px 22px;
-  font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;line-height:1.6;color:#c3d2e5;white-space:pre-wrap}
-.term .ok{color:var(--green)} .term .cmd{color:var(--accent)} .term .dim{color:#64748b} .term .acc{color:var(--accent2)}
-.badge{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;
-  padding:6px 18px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
-.chip{display:inline-flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--border);
-  border-radius:10px;padding:12px 18px;font-size:17px}
-.chip b{color:var(--accent)}
+h1,h2{font-size:var(--fs1);font-weight:800;line-height:1.12;color:var(--text)}
+h2{color:var(--accent);margin-bottom:2px}
+h3{font-size:var(--fs2);font-weight:700;color:var(--accent2)}
+p,td,th,.chip,.kpi{font-size:var(--fs2);line-height:1.4;color:var(--text)}
+.small,.kpi small{font-size:var(--fs3);color:var(--muted);line-height:1.45}
+.tag{position:absolute;top:22px;right:30px;font-size:var(--fs3);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:5px 14px;background:var(--bg2)}
+.num{position:absolute;bottom:16px;right:30px;font-size:var(--fs3);color:var(--muted);font-variant-numeric:tabular-nums}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px 24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.mono{font-family:var(--mono)}
+.code,.term{background:#0f1b2d;border:1px solid #24344d;border-radius:10px;padding:14px 18px;font-family:var(--mono);font-size:var(--fs3);line-height:1.5;color:#d7e3f4;white-space:pre-wrap;overflow:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;color:var(--accent2);padding:8px 12px;border-bottom:2px solid var(--border);font-size:var(--fs3);letter-spacing:.04em;text-transform:uppercase}
+td{padding:7px 12px;border-bottom:1px solid var(--border);font-size:var(--fs3);line-height:1.3}
+.badge{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:5px 16px;font-size:var(--fs3);letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:10px 16px}
 .flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.node{background:var(--panel);border:2px solid var(--border);border-radius:10px;padding:14px 16px;text-align:center;font-size:16px}
-.node .m{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.node{background:var(--panel);border:2px solid var(--border);border-radius:10px;padding:12px 14px;text-align:center;font-size:var(--fs3)}
+.node .m{display:block;font-size:var(--fs3);color:var(--muted);margin-top:4px}
 .node.good{border-color:var(--green)} .node.dec{border-color:var(--accent)}
-.arrow{color:var(--muted);font-size:20px}
-.kpi{font-size:34px;font-weight:800;color:var(--accent2)}
-.kpi small{display:block;font-size:14px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.arrow{color:var(--muted);font-size:var(--fs3)}
+.kpi{font-size:var(--fs1);font-weight:800;color:var(--accent2)}
+.kpi small{display:block;font-size:var(--fs3);font-weight:500;color:var(--muted);letter-spacing:.06em}
 </style>
 </head>
 <body>
@@ -62,8 +54,22 @@ td{padding:9px 12px;border-bottom:1px solid var(--border);line-height:1.3}
   <div style="margin:auto 0">
     <div class="badge">Мультиагентная система на LangGraph</div>
     <h1 style="margin:22px 0 14px">OpenSpec Archaeologist</h1>
-    <p style="font-size:26px;color:var(--accent2)">Даём репозиторий — получаем <b>OpenSpec</b>: агентская крю восстанавливает спецификации из кода</p>
+    <p style="color:var(--accent2)">Даём репозиторий — получаем <b>OpenSpec</b>: агентская крю восстанавливает спецификации из кода</p>
     <p class="small" style="margin-top:26px">Курс «Построение мультиагентной системы» · SberUniversity · репозиторий: github.com/Alex-Kul777/openspec-archaeologist</p>
+  </div>
+  <span class="num"></span>
+</section>
+
+<section class="slide">
+  <span class="tag">Содержание</span>
+  <h2>Содержание</h2>
+  <div class="grid2">
+    <div class="card"><h3>1 · Проблема и идея</h3><p class="small" style="margin-top:6px">Brownfield без спецификаций → восстановление OpenSpec из кода.</p></div>
+    <div class="card"><h3>2 · Крю на LangGraph</h3><p class="small" style="margin-top:6px">5 узлов, Router и Reflector, контролируемая генерация.</p></div>
+    <div class="card"><h3>3 · Агенты, A2A, архитектура</h3><p class="small" style="margin-top:6px">Роли, протокол и схема решения (крю + MCP-сервисы).</p></div>
+    <div class="card"><h3>4 · Память и инструменты</h3><p class="small" style="margin-top:6px">Краткосрочная/долгосрочная память; ≥2 инструмента в одном вызове (RAG).</p></div>
+    <div class="card"><h3>5 · MCP: сервер, рантайм, A2A</h3><p class="small" style="margin-top:6px">Сервер-фасад, динамический клиент, память-сервис, межпроцессный A2A.</p></div>
+    <div class="card"><h3>6 · Метрики и итог</h3><p class="small" style="margin-top:6px">Эффективность/качество, матрица курса, готовность к сдаче.</p></div>
   </div>
   <span class="num"></span>
 </section>
@@ -146,13 +152,13 @@ td{padding:9px 12px;border-bottom:1px solid var(--border);line-height:1.3}
 <section class="slide">
   <span class="tag">Архитектура решения</span>
   <h2>Архитектура решения: крю + MCP-сервисы</h2>
-  <div style="display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0 16px;font-size:15px">
+  <div style="display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0 16px;">
     <span style="background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:6px 14px">Explorer</span><span>→</span>
     <span style="background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:6px 14px">Analyst</span><span>→</span>
     <span style="background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:6px 14px">SpecAuthor</span><span>→</span>
     <span style="background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:6px 14px">Validator</span><span>→</span>
     <span style="background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:6px 14px">Curator</span>
-    <span style="color:var(--muted);font-size:13px;margin-left:6px">Router · Reflector</span>
+    <span style="color:var(--muted);margin-left:6px">Router · Reflector</span>
   </div>
   <div class="grid2">
     <div class="card"><h3>A · MCP-сервер (фасад)</h3><p class="small" style="margin-top:6px"><span class="mono">run_analysis · search_code · read_report</span> + ресурс <span class="mono">openspec://last-report</span>. Внешний хост пользуется продуктом.</p></div>
@@ -168,12 +174,13 @@ td{padding:9px 12px;border-bottom:1px solid var(--border);line-height:1.3}
 <section class="slide">
   <span class="tag">Критерий 3 · состояние и память</span>
   <h2>Состояние и память</h2>
-  <div class="grid2">
-    <div class="card"><h3>Краткосрочная</h3><p class="small" style="margin-top:10px">Единое состояние <span class="mono">ArchaeologistState</span> (TypedDict-каналы); обрезка лога и rolling-summary (<span class="mono">scratch</span>) перед вызовом LLM — чтобы контекст не раздувался.</p></div>
-    <div class="card"><h3>Долгосрочная</h3><p class="small" style="margin-top:10px">Файловый стор <span class="mono">memory/&lt;repo&gt;.md</span>: наблюдение о репозитории переносится между сессиями (без секретов).</p></div>
+  <div class="grid3">
+    <div class="card"><h3>Краткосрочная</h3><p class="small" style="margin-top:8px">Единое состояние <span class="mono">ArchaeologistState</span>; обрезка лога и rolling-summary (<span class="mono">scratch</span>) перед вызовом LLM.</p></div>
+    <div class="card"><h3>Долгосрочная (БД)</h3><p class="small" style="margin-top:8px">PostgreSQL-таблица <span class="mono">long_term_memory</span>: наблюдения о репозитории между сессиями; без DSN — файл <span class="mono">memory/&lt;repo&gt;.md</span>.</p></div>
+    <div class="card"><h3>Память как MCP-сервис</h3><p class="small" style="margin-top:8px"><span class="mono">mcp_memory_server</span> (<span class="mono">mem_save/mem_load</span>); remember/recall через MCP при <span class="mono">MEMORY_MCP_CMD</span>, иначе БД/файл.</p></div>
   </div>
-  <div class="code" style="margin-top:20px">[Curator] записано: out
-[Curator] долгосрочная память: memory/astra_elite.md</div>
+  <div class="code" style="margin-top:16px">[Curator] сохранил: postgres:long_term_memory[astra_elite]
+[MCP memory] mem_save → mem_load ok   (MEMORY_MCP_CMD=python -m …mcp_memory_server)</div>
   <span class="num"></span>
 </section>
 
@@ -221,12 +228,12 @@ openspec-archaeologist-mcp-client --extra-mcp "npx -y @modelcontextprotocol/serv
 
 <section class="slide">
   <span class="tag">Доп. критерии · A2A поверх MCP</span>
-  <h2>A2A поверх MCP: агент как отдельный сервис</h2>
+  <h2>Зачем A2A поверх MCP</h2>
   <div class="grid2">
-    <div class="card"><h3>In-process (по умолчанию)</h3><p class="small" style="margin-top:8px">SpecAuthor ↔ Validator в одном LangGraph-процессе; A2A-конверт (task lifecycle) эмулируется. Просто и воспроизводимо.</p></div>
-    <div class="card"><h3>Через MCP (A2A_TRANSPORT=mcp)</h3><p class="small" style="margin-top:8px">Validator — отдельный процесс <b>mcp_validator_server</b> (<b>validate_critique</b>); SpecAuthor зовёт его по протоколу. Рестарт/масштабирование агента — независимо.</p></div>
+    <div class="card"><h3>Агент как сервис</h3><p class="small" style="margin-top:8px">Validator — отдельный процесс (<span class="mono">mcp_validator_server</span>), а не функция в графе: независимый рестарт, масштабирование, вызов из чужого оркестратора.</p></div>
+    <div class="card"><h3>Включение — один флаг</h3><p class="small" style="margin-top:8px"><span class="mono">A2A_TRANSPORT=mcp</span>; иначе как раньше (<span class="mono">inproc</span>). Транспорт не меняет логику графа.</p></div>
   </div>
-  <div class="card" style="margin-top:14px"><h3>Надёжность</h3><p class="small" style="margin-top:6px">Graceful-фолбэк на in-process судью, если сервис недоступен; <b>VALIDATOR_DETERMINISTIC=1</b> — детерминированный no-LLM режим. A2A-payload помечается via=inproc|mcp.</p></div>
+  <div class="card" style="margin-top:14px"><h3>Гарантии и трейд-офф</h3><p class="small" style="margin-top:6px">Фолбэк на in-process судью при недоступном сервисе; <span class="mono">VALIDATOR_DETERMINISTIC=1</span> — no-LLM режим. Цена: сериализация <span class="mono">Critique</span> и latency вызова.</p></div>
   <div class="code" style="margin-top:14px">A2A_TRANSPORT=mcp   # Validator как MCP-сервис; fallback → inproc
 python -m openspec_archaeologist.mcp_validator_server</div>
   <span class="num"></span>
