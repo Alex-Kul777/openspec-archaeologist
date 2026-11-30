@@ -75,6 +75,8 @@ def main(argv: list[str] | None = None) -> int:
                             f"{s.max_tokens} / {s.request_timeout}s / {s.max_retries}"))
         trace.emit(trace.kv("budget_usd", s.budget_usd))
         trace.emit(trace.kv("embeddings", s.embedding_model))
+        trace.emit(trace.kv("spec_lang", s.spec_lang +
+                            (f" · glossary={s.glossary_path}" if s.glossary_path else "")))
         trace.emit(trace.kv("verbose", args.verbose))
     except Exception as exc:  # noqa: BLE001 - header is informational
         trace.emit(trace.note(f"config недоступен: {exc}"))
