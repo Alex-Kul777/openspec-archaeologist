@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import os
 import re
+import shlex
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -26,8 +27,8 @@ KEEP_LAST = 100
 #: Character budget for the rolling scratch summary (~ tokens * 4).
 SCRATCH_BUDGET = 600
 
-#: Long-term store root (relative to CWD by default; overridable for tests).
-MEMORY_DIR = Path("memory")
+#: Long-term store root (relative to CWD by default; overridable for tests/server).
+MEMORY_DIR = Path(os.environ.get("MEMORY_DIR", "memory"))
 
 _SECRET_RE = re.compile(r"(api[_-]?key|token|secret|password|authorization)", re.IGNORECASE)
 
@@ -168,8 +169,8 @@ def pg_load_observations(repo: str, dsn: str | None = None, limit: int = 50) -> 
     return "\n".join(f"- {ts.isoformat(timespec='seconds')} — {note}" for ts, note in reversed(rows))
 
 
-def remember(repo: str, note: str, *, dsn: str | None = None, use_db: bool = True) -> str:
-    """Save a long-term observation to Postgres if configured, else the file store."""
+def store_save(repo: str, note: str, *, dsn: str | None = None, use_db: bool = True) -> str:
+    """Save directly to the store (Postgres if DSN, else file) — no MCP dispatch."""
     dsn = dsn or postgres_dsn()
     if use_db and dsn:
         try:
@@ -179,8 +180,8 @@ def remember(repo: str, note: str, *, dsn: str | None = None, use_db: bool = Tru
     return str(save_observation(repo, note))
 
 
-def recall(repo: str, *, dsn: str | None = None, use_db: bool = True) -> str:
-    """Read long-term observations from Postgres if configured, else the file store."""
+def store_load(repo: str, *, dsn: str | None = None, use_db: bool = True) -> str:
+    """Read directly from the store (Postgres if DSN, else file) — no MCP dispatch."""
     dsn = dsn or postgres_dsn()
     if use_db and dsn:
         try:
@@ -190,3 +191,53 @@ def recall(repo: str, *, dsn: str | None = None, use_db: bool = True) -> str:
         except Exception:  # noqa: BLE001 - fall back to files
             pass
     return load_observations(repo)
+
+
+def store_list(*, dsn: str | None = None, use_db: bool = True) -> list[str]:
+    """Distinct repo identifiers present in the store."""
+    dsn = dsn or postgres_dsn()
+    if use_db and dsn:
+        try:
+            conn = _pg_conn(dsn)
+            try:
+                with conn.cursor() as cur:
+                    cur.execute("SELECT DISTINCT repo FROM long_term_memory ORDER BY repo")
+                    return [r[0] for r in cur.fetchall()]
+            finally:
+                conn.close()
+        except Exception:  # noqa: BLE001 - fall back to files
+            pass
+    root = MEMORY_DIR
+    if not root.is_dir():
+        return []
+    return sorted(p.stem for p in root.glob("*.md"))
+
+
+def memory_mcp_cmd() -> list[str] | None:
+    """argv of the memory MCP server from ``MEMORY_MCP_CMD`` (None if unset)."""
+    raw = os.environ.get("MEMORY_MCP_CMD", "").strip()
+    return shlex.split(raw) if raw else None
+
+
+def remember(repo: str, note: str, *, dsn: str | None = None, use_db: bool = True) -> str:
+    """Save a long-term observation: via memory-MCP server if configured, else store."""
+    cmd = memory_mcp_cmd()
+    if cmd:
+        try:
+            from .mcp_client import call_server_tool_argv
+            return call_server_tool_argv(cmd, "mem_save", {"repo": repo, "note": note}, timeout=30)
+        except Exception:  # noqa: BLE001 - MCP is optional; fall back to the store
+            pass
+    return store_save(repo, note, dsn=dsn, use_db=use_db)
+
+
+def recall(repo: str, *, dsn: str | None = None, use_db: bool = True) -> str:
+    """Read long-term observations: via memory-MCP server if configured, else store."""
+    cmd = memory_mcp_cmd()
+    if cmd:
+        try:
+            from .mcp_client import call_server_tool_argv
+            return call_server_tool_argv(cmd, "mem_load", {"repo": repo}, timeout=30)
+        except Exception:  # noqa: BLE001 - MCP is optional; fall back to the store
+            pass
+    return store_load(repo, dsn=dsn, use_db=use_db)
