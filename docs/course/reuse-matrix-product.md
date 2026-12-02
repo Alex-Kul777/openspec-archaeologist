@@ -15,30 +15,30 @@
 | 2.9 | Генератор запроса (Query generator) | Analyst превращает карту кода в плановое разложение на домены (DomainMap). | `src/openspec_archaeologist/models.py::DomainMap:56` | 2 |
 | 2.10 | Роутер (Router) | Если домены найдены — идём в `spec_author`, иначе сразу в `curator`. Это **паттерн №1** из критерия курса 2. | `src/openspec_archaeologist/crew/router.py::route:13` | — |
 | 2.12 | Рефлектор (Reflector) | Если Validator вернул `ok=false` и бюджет циклов не исчерпан — возврат к SpecAuthor. Это **паттерн №2** критерия 2. | `src/openspec_archaeologist/crew/router.py::reflect:21` | — |
-| 2.12 | Рефлектор (Reflector) | Если Validator вернул `ok=false` и бюджет циклов не исчерпан — возврат к SpecAuthor. Это **паттерн №2** критерия 2. | `src/openspec_archaeologist/models.py::Critique:124` | 1 |
+| 2.12 | Рефлектор (Reflector) | Если Validator вернул `ok=false` и бюджет циклов не исчерпан — возврат к SpecAuthor. Это **паттерн №2** критерия 2. | `src/openspec_archaeologist/models.py::Critique:125` | 1 |
 | 2.15 | Фильтр (Guardrails) | Validator считает fidelity/coverage и помечает `fabricated`/`contradiction`; плюс машинная проверка формы — `openspec v… | `src/openspec_archaeologist/models.py::CritiqueIssue:113` | — |
-| 3.3 | Для чего нужна память в MAS | Долгосрочная память: наблюдения о разобранных репозиториях переживают сессию — следующий разбор того же репо начинается… | `src/openspec_archaeologist/memory.py::save_observation:84` | — |
-| 3.3 | Для чего нужна память в MAS | Долгосрочная память: наблюдения о разобранных репозиториях переживают сессию — следующий разбор того же репо начинается… | `src/openspec_archaeologist/memory.py::load_observations:102` | — |
-| 3.4 | Какой должна быть память в мультиагентных системах | `scratch` ограничен бюджетом токенов — память не растёт бесконтрольно. | `src/openspec_archaeologist/memory.py::rolling_summary:58` | — |
-| 3.4 | Какой должна быть память в мультиагентных системах | `scratch` ограничен бюджетом токенов — память не растёт бесконтрольно. | `src/openspec_archaeologist/memory.py::approx_tokens:45` | 2 |
-| 3.6 | Trimming messages | `trim_messages` — тот же приём для канала `messages` графа. | `src/openspec_archaeologist/memory.py::trim_messages:40` | — |
-| 3.7 | Trimming by tokens | `trim_by_tokens` + дешёвая оценка `approx_tokens` (~4 символа/токен, без токенизатора) — тот же принцип держит `scratch… | `src/openspec_archaeologist/memory.py::trim_by_tokens:50` | — |
-| 3.9 | Управление краткосрочной памятью | Узел Validator держит `log` ограниченным (`trim_log`), а в промпты идёт `scratch`, не весь лог. | `src/openspec_archaeologist/memory.py::trim_log:35` | — |
-| 3.11 | Основные виды памяти | Краткосрочная — `messages` c редьюсером `add_messages`; долгосрочная — файлы `memory/*.md`. | `src/openspec_archaeologist/memory.py::MEMORY_DIR:30` | 1 |
+| 3.3 | Для чего нужна память в MAS | Долгосрочная память: наблюдения о разобранных репозиториях переживают сессию — следующий разбор того же репо начинается… | `src/openspec_archaeologist/memory.py::save_observation:85` | — |
+| 3.3 | Для чего нужна память в MAS | Долгосрочная память: наблюдения о разобранных репозиториях переживают сессию — следующий разбор того же репо начинается… | `src/openspec_archaeologist/memory.py::load_observations:103` | — |
+| 3.4 | Какой должна быть память в мультиагентных системах | `scratch` ограничен бюджетом токенов — память не растёт бесконтрольно. | `src/openspec_archaeologist/memory.py::rolling_summary:59` | — |
+| 3.4 | Какой должна быть память в мультиагентных системах | `scratch` ограничен бюджетом токенов — память не растёт бесконтрольно. | `src/openspec_archaeologist/memory.py::approx_tokens:46` | 2 |
+| 3.6 | Trimming messages | `trim_messages` — тот же приём для канала `messages` графа. | `src/openspec_archaeologist/memory.py::trim_messages:41` | — |
+| 3.7 | Trimming by tokens | `trim_by_tokens` + дешёвая оценка `approx_tokens` (~4 символа/токен, без токенизатора) — тот же принцип держит `scratch… | `src/openspec_archaeologist/memory.py::trim_by_tokens:51` | — |
+| 3.9 | Управление краткосрочной памятью | Узел Validator держит `log` ограниченным (`trim_log`), а в промпты идёт `scratch`, не весь лог. | `src/openspec_archaeologist/memory.py::trim_log:36` | — |
+| 3.11 | Основные виды памяти | Краткосрочная — `messages` c редьюсером `add_messages`; долгосрочная — файлы `memory/*.md`. | `src/openspec_archaeologist/memory.py::MEMORY_DIR:31` | 1 |
 | 3.12 | Особенности управления состоянием | Каждый узел (например Explorer) возвращает только свои каналы — LangGraph сливает их в состояние. | `src/openspec_archaeologist/crew/explorer.py::explore:31` | — |
 | 3.17 | Дополнительные материалы | Соответствие доп. материалам фиксируется отдельными требованиями change (GigaChat, ошибки, мультимодальность). | `src/openspec_archaeologist/memory.py::MEMORY_DIR.resolve` | — |
 | 4.3 | KQML (Knowledge Query and Manipulation Language) | KQML как таковой не порождается: взят его принцип — перформативы сообщений (request/inform/critique/revise/done). | `src/openspec_archaeologist/a2a.py::A2AMessage.performative` | — |
 | 4.3 | KQML (Knowledge Query and Manipulation Language) | KQML как таковой не порождается: взят его принцип — перформативы сообщений (request/inform/critique/revise/done). | `src/openspec_archaeologist/a2a.py::A2AMessage:22` | — |
 | 4.5 | Протоколы взаимодействия агентов | В продукте реализован A2A-подмножество: конверты + жизненный цикл задачи. | `src/openspec_archaeologist/a2a.py::A2ATask:45` | 2 |
-| 4.7 | 1. Системные инструкции (промпты) | Каждая LLM-персона имеет строгий SYSTEM с форматом выхода (structured output). | `src/openspec_archaeologist/crew/spec_author.py::SYSTEM:20` | — |
-| 4.11 | Риски и потенциальные проблемы | Митигируется строгим Validator'ом (ok только при fidelity≥0.8 без fabricated), бюджетом циклов и A2A-состоянием failed. | `src/openspec_archaeologist/crew/validator.py::SYSTEM:20` | — |
+| 4.7 | 1. Системные инструкции (промпты) | Каждая LLM-персона имеет строгий SYSTEM с форматом выхода (structured output). | `src/openspec_archaeologist/crew/spec_author.py::SYSTEM:21` | — |
+| 4.11 | Риски и потенциальные проблемы | Митигируется строгим Validator'ом (ok только при fidelity≥0.8 без fabricated), бюджетом циклов и A2A-состоянием failed. | `src/openspec_archaeologist/crew/validator.py::SYSTEM:29` | — |
 | 5.16 | Преимущества протоколов при создании мультиагентных систем | Весь обмен — transcript задач: можно аудитить каждый шаг; транспорт in-process заменяется HTTP без изменения агентов. | `src/openspec_archaeologist/a2a.py::A2ATask.transcript` | — |
 | 6.4 | Пример работы ChromaDB | ChromaDB не порождается: тот же паттерн chunk→embed→top-k реализован in-memory в `CodeIndex` (ADR-010). | `src/openspec_archaeologist/tools.py::CodeIndex:123` | 1 |
 | 7.3 | Общая схема работы инструментов | Узлы крю вызывают инструменты и вкладывают результаты в промпт LLM (grounding). | `src/openspec_archaeologist/tools.py::analyze_repo:44` | — |
 | 7.4 | Инструменты Open AI в Python | Вместо свободного function-calling — pydantic-схемы: каждый LLM-шаг возвращает валидированный объект. | `src/openspec_archaeologist/llm.py::active_provider:30` | 1 |
 | 7.9 | Представление инструментов в LLM | Контракты заданы docstrings + pydantic-моделями (`RepoAnalysis`, `DomainMap`, `Critique`) — LLM получает типизированный… | `src/openspec_archaeologist/models.py::RepoAnalysis:18` | — |
 | 7.13 | Общая идея Retrieval | Косинусная близость эмбеддингов запроса и чанков кода (`text-embedding-3-small`). | `src/openspec_archaeologist/tools.py::CodeIndex.search` | — |
-| 8.3 | Что такое MCP | Инструменты крю экспонированы внешним хостам через FastMCP-сервер (stdio-транспорт). | `src/openspec_archaeologist/mcp_server.py::mcp:19` | 1 |
+| 8.3 | Что такое MCP | Инструменты крю экспонированы внешним хостам через FastMCP-сервер (stdio-транспорт). | `src/openspec_archaeologist/mcp_server.py::mcp:27` | 1 |
 | 8.3 | Что такое MCP | Инструменты крю экспонированы внешним хостам через FastMCP-сервер (stdio-транспорт). | `src/openspec_archaeologist/mcp_server.py::mcp.list_tools` | — |
 | 8.3 | Что такое MCP | Инструменты крю экспонированы внешним хостам через FastMCP-сервер (stdio-транспорт). | `src/openspec_archaeologist/mcp_server.py::mcp.name` | — |
 | 8.6 | Загружаем таблицу | Таблицы не порождаются; аналог «данных» — дерево файлов репозитория. | `src/openspec_archaeologist/tools.py::list_tree:107` | — |
@@ -66,5 +66,5 @@
 | 11.3 | Зачем нужна мультимодальность | Один канал (текст) + один артефакт-изображение: SVG-диаграмма доменов — то, что человек читает глазами, а модель пишет… | `src/openspec_archaeologist/diagram.py::render_domain_svg:47` | — |
 | 11.4 | Coordinated Representation | Текст (спеки) и изображение (диаграмма) — координированные представления одного домена: `mermaid`-текст и SVG рисуют од… | `src/openspec_archaeologist/diagram.py::mermaid:37` | — |
 | 13.1 | Введение | Требование «Обработка ошибок и трассировка»: evidence-grounding + fidelity-gate Validator'а, `with_retry` на LLM-вызова… | `src/openspec_archaeologist/llm.py::with_retry:106` | — |
-| 13.6 | Некорректная работа с памятью и состоянием системы | Защита: тримминг лога (KEEP_LAST=8), бюджеты токенов, rolling summary (З3) — состояние не переполняется. | `src/openspec_archaeologist/memory.py::KEEP_LAST:24` | — |
-| 13.6 | Некорректная работа с памятью и состоянием системы | Защита: тримминг лога (KEEP_LAST=8), бюджеты токенов, rolling summary (З3) — состояние не переполняется. | `src/openspec_archaeologist/memory.py::SCRATCH_BUDGET:27` | — |
+| 13.6 | Некорректная работа с памятью и состоянием системы | Защита: тримминг лога (KEEP_LAST=8), бюджеты токенов, rolling summary (З3) — состояние не переполняется. | `src/openspec_archaeologist/memory.py::KEEP_LAST:25` | — |
+| 13.6 | Некорректная работа с памятью и состоянием системы | Защита: тримминг лога (KEEP_LAST=8), бюджеты токенов, rolling summary (З3) — состояние не переполняется. | `src/openspec_archaeologist/memory.py::SCRATCH_BUDGET:28` | — |

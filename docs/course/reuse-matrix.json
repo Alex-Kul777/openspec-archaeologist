@@ -438,7 +438,7 @@
     "product_doc": "Reflector: 'revise' (loop) or 'curate' (done).",
     "symbols": [
       "src/openspec_archaeologist/crew/router.py::reflect:21",
-      "src/openspec_archaeologist/models.py::Critique:124"
+      "src/openspec_archaeologist/models.py::Critique:125"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -493,7 +493,7 @@
     "product_ru": "Validator считает fidelity/coverage и помечает `fabricated`/`contradiction`; плюс машинная проверка формы — `openspec v…",
     "product_doc": "Validator verdict over the reconstructed specs (Reflector loop input).",
     "symbols": [
-      "src/openspec_archaeologist/models.py::Critique:124",
+      "src/openspec_archaeologist/models.py::Critique:125",
       "src/openspec_archaeologist/models.py::CritiqueIssue:113"
     ],
     "reuse": "code",
@@ -598,8 +598,8 @@
     "product_ru": "Долгосрочная память: наблюдения о разобранных репозиториях переживают сессию — следующий разбор того же репо начинается…",
     "product_doc": "Append a long-term observation about repo to memory/<repo>.md.",
     "symbols": [
-      "src/openspec_archaeologist/memory.py::save_observation:84",
-      "src/openspec_archaeologist/memory.py::load_observations:102"
+      "src/openspec_archaeologist/memory.py::save_observation:85",
+      "src/openspec_archaeologist/memory.py::load_observations:103"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -620,8 +620,8 @@
     "product_ru": "`scratch` ограничен бюджетом токенов — память не растёт бесконтрольно.",
     "product_doc": "Fold note into the rolling summary with oldest-first truncation.",
     "symbols": [
-      "src/openspec_archaeologist/memory.py::rolling_summary:58",
-      "src/openspec_archaeologist/memory.py::approx_tokens:45"
+      "src/openspec_archaeologist/memory.py::rolling_summary:59",
+      "src/openspec_archaeologist/memory.py::approx_tokens:46"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -664,7 +664,7 @@
     "product_ru": "`trim_messages` — тот же приём для канала `messages` графа.",
     "product_doc": "Return the most recent keep_last messages (dialog short-term memory).",
     "symbols": [
-      "src/openspec_archaeologist/memory.py::trim_messages:40"
+      "src/openspec_archaeologist/memory.py::trim_messages:41"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -685,8 +685,8 @@
     "product_ru": "`trim_by_tokens` + дешёвая оценка `approx_tokens` (~4 символа/токен, без токенизатора) — тот же принцип держит `scratch…",
     "product_doc": "Keep the tail of text within an approximate token budget.",
     "symbols": [
-      "src/openspec_archaeologist/memory.py::trim_by_tokens:50",
-      "src/openspec_archaeologist/memory.py::approx_tokens:45"
+      "src/openspec_archaeologist/memory.py::trim_by_tokens:51",
+      "src/openspec_archaeologist/memory.py::approx_tokens:46"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -707,7 +707,7 @@
     "product_ru": "`rolling_summary` — детерминированная свёртка заметок узлов в `scratch` (без LLM — воспроизводимость, ADR-012).",
     "product_doc": "Fold note into the rolling summary with oldest-first truncation.",
     "symbols": [
-      "src/openspec_archaeologist/memory.py::rolling_summary:58"
+      "src/openspec_archaeologist/memory.py::rolling_summary:59"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -728,7 +728,7 @@
     "product_ru": "Узел Validator держит `log` ограниченным (`trim_log`), а в промпты идёт `scratch`, не весь лог.",
     "product_doc": "Return the most recent keep_last log lines (short-term trimming).",
     "symbols": [
-      "src/openspec_archaeologist/memory.py::trim_log:35"
+      "src/openspec_archaeologist/memory.py::trim_log:36"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -749,8 +749,8 @@
     "product_ru": "Curator дописывает наблюдение в `memory/<repo>.md`; секретоподобные заметки отвергаются.",
     "product_doc": "Append a long-term observation about repo to memory/<repo>.md.",
     "symbols": [
-      "src/openspec_archaeologist/memory.py::save_observation:84",
-      "src/openspec_archaeologist/memory.py::load_observations:102"
+      "src/openspec_archaeologist/memory.py::save_observation:85",
+      "src/openspec_archaeologist/memory.py::load_observations:103"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -772,7 +772,7 @@
     "product_ru": "Краткосрочная — `messages` c редьюсером `add_messages`; долгосрочная — файлы `memory/*.md`.",
     "product_doc": "Shared state threaded through the agent crew.",
     "symbols": [
-      "src/openspec_archaeologist/memory.py::MEMORY_DIR:30",
+      "src/openspec_archaeologist/memory.py::MEMORY_DIR:31",
       "src/openspec_archaeologist/state.py::ArchaeologistState:17"
     ],
     "reuse": "code",
@@ -898,7 +898,7 @@
     "product_ru": "Соответствие доп. материалам фиксируется отдельными требованиями change (GigaChat, ошибки, мультимодальность).",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/memory.py::MEMORY_DIR:30",
+      "src/openspec_archaeologist/memory.py::MEMORY_DIR:31",
       "src/openspec_archaeologist/memory.py::MEMORY_DIR.resolve"
     ],
     "reuse": "code",
@@ -1040,7 +1040,7 @@
     "product_ru": "Каждая LLM-персона имеет строгий SYSTEM с форматом выхода (structured output).",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:20"
+      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:21"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1120,7 +1120,7 @@
     "product_doc": "A task that flows between two agents, tracking its lifecycle history.",
     "symbols": [
       "src/openspec_archaeologist/a2a.py::A2ATask:45",
-      "src/openspec_archaeologist/crew/validator.py::SYSTEM:20"
+      "src/openspec_archaeologist/crew/validator.py::SYSTEM:29"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1328,7 +1328,7 @@
     "product_ru": "У LLM-узлов строгие SYSTEM-промпты с фиксированным выходом (structured output), у детерминированных — контракты функций.",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:20"
+      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:21"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -1907,7 +1907,7 @@
     "product_ru": "SpecAuthor генерирует требования только из найденных RAG-чанков — это анти-галлюцинационный механизм (evidence).",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:20"
+      "src/openspec_archaeologist/crew/spec_author.py::SYSTEM:21"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -2108,7 +2108,7 @@
     "product_ru": "Инструменты крю экспонированы внешним хостам через FastMCP-сервер (stdio-транспорт).",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/mcp_server.py::mcp:19",
+      "src/openspec_archaeologist/mcp_server.py::mcp:27",
       "src/openspec_archaeologist/mcp_server.py::mcp.list_tools",
       "src/openspec_archaeologist/mcp_server.py::mcp.name"
     ],
@@ -2230,7 +2230,7 @@
     "product_ru": "Клиент — любой MCP-хост; в процессе тоже можно вызывать инструменты сервера.",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/mcp_server.py::mcp:19",
+      "src/openspec_archaeologist/mcp_server.py::mcp:27",
       "src/openspec_archaeologist/mcp_server.py::mcp.call_tool"
     ],
     "reuse": "code",
@@ -2271,7 +2271,7 @@
     "product_ru": "В продукте клиент — внешний MCP-хост; из пакета доступен in-process вызов (см. выше).",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/mcp_server.py::mcp:19",
+      "src/openspec_archaeologist/mcp_server.py::mcp:27",
       "src/openspec_archaeologist/mcp_server.py::mcp.call_tool"
     ],
     "reuse": "code",
@@ -2293,7 +2293,7 @@
     "product_ru": "JSON-схемы инструментов совместимы с function calling; внутри крю — pydantic-контракты.",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/mcp_server.py::mcp:19",
+      "src/openspec_archaeologist/mcp_server.py::mcp:27",
       "src/openspec_archaeologist/mcp_server.py::mcp.list_tools"
     ],
     "reuse": "code",
@@ -2334,7 +2334,7 @@
     "product_ru": "Внешний хост подключается по stdio и получает список инструментов с JSON-схемами.",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/mcp_server.py::mcp:19",
+      "src/openspec_archaeologist/mcp_server.py::mcp:27",
       "src/openspec_archaeologist/mcp_server.py::mcp.list_tools"
     ],
     "reuse": "code",
@@ -2395,7 +2395,7 @@
     "product_doc": "Token count via tiktoken; falls back to ~4 chars/token offline.",
     "symbols": [
       "src/openspec_archaeologist/metrics.py::count_tokens:62",
-      "src/openspec_archaeologist/memory.py::approx_tokens:45"
+      "src/openspec_archaeologist/memory.py::approx_tokens:46"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -3886,7 +3886,7 @@
     "product_ru": "MCP-сервер провайдер-агностичен (З6): инструменты археолога доступны любому хосту; полный стек — в Занятии 6.",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/mcp_server.py::mcp:19"
+      "src/openspec_archaeologist/mcp_server.py::mcp:27"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
@@ -4032,8 +4032,8 @@
     "product_ru": "Защита: тримминг лога (KEEP_LAST=8), бюджеты токенов, rolling summary (З3) — состояние не переполняется.",
     "product_doc": "",
     "symbols": [
-      "src/openspec_archaeologist/memory.py::KEEP_LAST:24",
-      "src/openspec_archaeologist/memory.py::SCRATCH_BUDGET:27"
+      "src/openspec_archaeologist/memory.py::KEEP_LAST:25",
+      "src/openspec_archaeologist/memory.py::SCRATCH_BUDGET:28"
     ],
     "reuse": "code",
     "demo_uses_pkg": true,
