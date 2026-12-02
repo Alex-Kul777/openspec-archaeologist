@@ -114,8 +114,9 @@ class CritiqueIssue(BaseModel):
     """A single problem found by the Validator."""
 
     domain: str
-    kind: Literal["fabricated", "unsupported", "missing", "malformed", "contradiction"] = Field(
-        description="fabricated — no code backing; missing — obvious behavior not speced; etc."
+    kind: Literal["fabricated", "unsupported", "missing", "malformed", "contradiction", "language"] = Field(
+        description="fabricated — no code backing; missing — obvious behavior not speced; "
+        "language — prose not in the requested SPEC_LANG (non-blocking warning); etc."
     )
     detail: str
     suggestion: str = ""

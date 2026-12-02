@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="828" height="242" viewBox="0 0 828 242" font-family="sans-serif">
+<rect width="828" height="242" fill="#ffffff"/>
+<text x="24" y="24" font-size="16" font-weight="bold">Architecture: 6 domain(s)</text>
+<rect x="24" y="54" width="220" height="64" rx="8" fill="#eef3ff" stroke="#3b5bdb" stroke-width="2"/>
+<text x="36" y="91" font-size="13" fill="#1b2559">core-gameplay</text>
+<rect x="304" y="54" width="220" height="64" rx="8" fill="#eef3ff" stroke="#3b5bdb" stroke-width="2"/>
+<text x="316" y="91" font-size="13" fill="#1b2559">graphics-and-effects</text>
+<rect x="584" y="54" width="220" height="64" rx="8" fill="#eef3ff" stroke="#3b5bdb" stroke-width="2"/>
+<text x="596" y="91" font-size="13" fill="#1b2559">audio-system</text>
+<rect x="24" y="154" width="220" height="64" rx="8" fill="#eef3ff" stroke="#3b5bdb" stroke-width="2"/>
+<text x="36" y="191" font-size="13" fill="#1b2559">web-player</text>
+<rect x="304" y="154" width="220" height="64" rx="8" fill="#eef3ff" stroke="#3b5bdb" stroke-width="2"/>
+<text x="316" y="191" font-size="13" fill="#1b2559">asset-pipeline</text>
+<rect x="584" y="154" width="220" height="64" rx="8" fill="#eef3ff" stroke="#3b5bdb" stroke-width="2"/>
+<text x="596" y="191" font-size="13" fill="#1b2559">build-and-packaging</text>
+</svg>
