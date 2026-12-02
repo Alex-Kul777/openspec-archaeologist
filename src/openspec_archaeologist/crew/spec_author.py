@@ -39,11 +39,36 @@ _LANG_EN = (
 )
 
 _LANG_RU = (
-    "Язык вывода — РУССКИЙ (режим SPEC_LANG=ru, для русской защиты/ревью). "
-    "Пиши Purpose, текст требований, описания WHEN/THEN, design и tasks на РУССКОМ языке. "
-    "НЕ переводи: нормативный токен SHALL, заголовки разделов и идентификаторы кода "
-    "(имена функций/переменных/путей), аббревиатуры и доменные термины — оставляй как есть; "
-    "при первом употреблении термина дай краткое пояснение в скобках."
+    "Язык вывода — РУССКИЙ (режим SPEC_LANG=ru, для русской защиты/ревью).\n"
+    "ОБЯЗАТЕЛЬНО переводи на РУССКИЙ ВСЕ человекочитаемые текстовые поля:\n"
+    "  • purpose — секция Purpose;\n"
+    "  • requirements[].name — заголовок требования (идёт в '### Requirement: <name>');\n"
+    "  • requirements[].text — текст требования (ОДНО предложение);\n"
+    "  • requirements[].scenarios[].name / when / then — название сценария и условия;\n"
+    "  • design — весь design.md;\n"
+    "  • tasks[].text — текст задач.\n"
+    "\nНЕЛЬЗЯ переводить (оставлять ДОСЛОВНО, как в коде):\n"
+    "  — нормативный токен SHALL и ярлыки WHEN / THEN;\n"
+    "  — заголовки секций (## Purpose, ### Requirement:, #### Scenario:);\n"
+    "  — идентификаторы кода: имена функций/переменных/типов/констант, пути файлов, "
+    "имена модулей/пакетов, переменные окружения (например title(), PAD_LEFT, CHR-RAM, "
+    "src/main.c, play.html);\n"
+    "  — аббревиатуры и устоявшиеся англицизмы (RAG, API, CLI, NES, LLM) — оставляй как есть.\n"
+    "\nТребование text ДОЛЖНО быть одним русским предложением и содержать слово SHALL "
+    "заглавными буквами (пример: «Система SHALL отрисовывать заголовочный экран при старте»).\n"
+    "\nПРИМЕР ПРАВИЛЬНО (RU):\n"
+    "  name: «Инициализация заголовочного экрана»\n"
+    "  text: «При запуске title() SHALL очищать слоты объектов и порождать объект T_BRUISER.»\n"
+    "  scenario name: «Ожидание START»\n"
+    "  when: «цикл заголовка активен»\n"
+    "  then: «управление не передаётся до нажатия START или A»\n"
+    "\nАНТИПРИМЕР (НЕПРАВИЛЬНО, так нельзя — всё на английском):\n"
+    "  name: «Title init»\n"
+    "  text: «On startup title() SHALL clear object slots and spawn a bruiser.»\n"
+    "\nСАМОПРОВЕРКА перед финальным ответом: пройди по КАЖДОМУ полю purpose, "
+    "requirements[].name, requirements[].text, scenarios[].name/when/then, tasks[].text — "
+    "убедись, что в них есть кириллица. Если какое-то поле осталось английским — переформулируй "
+    "его по-русски, сохранив идентификаторы кода и токен SHALL без изменений."
 )
 
 
@@ -69,6 +94,21 @@ def _language_directive(settings=None) -> str:
                 "термины не переводи, поясняй по глоссарию):\n" + text[:4000]
             )
     return directive
+
+
+def _is_russian(text: str, *, threshold: float = 0.3) -> bool:
+    """True, если среди букв текста достаточно кириллицы (диагностика SPEC_LANG=ru).
+
+    Считаем долю кириллических букв среди ВСЕХ алфавитных символов; строки,
+    состоящие только из идентификаторов (title(), CHR-RAM, src/main.c), дают 0.0
+    и корректно признаются «не русскими». Порог 0.3 не даёт ложных срабатываний
+    на коротких фразах с длинными код-идентификаторами.
+    """
+    letters = [c for c in text if c.isalpha()]
+    if not letters:
+        return False
+    cyr = sum(1 for c in letters if "\u0400" <= c <= "\u04FF")
+    return (cyr / len(letters)) >= threshold
 
 
 def _feedback(critique: Critique | None) -> str:
@@ -188,6 +228,19 @@ def spec_author(state: ArchaeologistState) -> dict:
         trace_lines.append(trace.emit(trace.call(llm.structured, f"→ SpecDraft ({d.name})")))
         draft = llm.structured(system_prompt, user, SpecDraft)
         draft.domain = d.name
+        if getattr(_settings, "spec_lang", "en") == "ru":
+            _fields: list[tuple[str, str]] = [("purpose", draft.purpose)]
+            for r in draft.requirements:
+                _fields.append((f"name«{r.name[:16]}»", r.name))
+                _fields.append((f"text«{r.name[:16]}»", r.text))
+                for sc in r.scenarios:
+                    _fields.append((f"scenario.name«{sc.name[:16]}»", sc.name))
+                    _fields.append((f"scenario.when«{sc.name[:16]}»", sc.when))
+                    _fields.append((f"scenario.then«{sc.name[:16]}»", sc.then))
+            _not_ru = [k for k, v in _fields if v and not _is_russian(v)]
+            if _not_ru:
+                trace_lines.append(trace.emit(
+                    f"[SpecAuthor][lang] домен {d.name}: НЕ по-русски — {', '.join(_not_ru)}"))
         specs.append(draft)
 
     if _total:

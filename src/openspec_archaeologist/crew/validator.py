@@ -60,12 +60,54 @@ def _user_prompt(recon: Reconstruction, contexts: str) -> str:
     )
 
 
+def _language_issues(recon: Reconstruction) -> list[CritiqueIssue]:
+    """SPEC_LANG=ru: список НЕ блокирующих замечаний о полях без кириллицы.
+
+    Дублируются и в LLM-judge, и в эвристике. ``kind="language"`` НЕ участвует
+    в вычислении ``ok`` — это сигнал для Reflector/ревью, не блокер.
+    """
+    try:
+        from ..config import Settings as _Settings
+        lang = _Settings.from_env().spec_lang
+    except Exception:  # noqa: BLE001 - config optional in offline tests
+        lang = "en"
+    if lang != "ru":
+        return []
+    try:
+        from .spec_author import _is_russian as _ru_ok
+    except Exception:  # noqa: BLE001
+        return []
+    out: list[CritiqueIssue] = []
+
+    def _flag(dom: str, label: str, val: str) -> None:
+        if val and not _ru_ok(val):
+            out.append(CritiqueIssue(
+                domain=dom, kind="language",
+                detail=f"поле не по-русски при SPEC_LANG=ru: {label}",
+                suggestion="Переведите прозу на русский, сохранив идентификаторы и SHALL",
+            ))
+
+    for s in recon.specs:
+        _flag(s.domain, "purpose", s.purpose)
+        for r in s.requirements:
+            _flag(s.domain, f"name:{r.name}", r.name)
+            _flag(s.domain, f"text:{r.name}", r.text)
+            for sc in r.scenarios:
+                _flag(s.domain, f"scenario.name:{sc.name}", sc.name)
+                _flag(s.domain, f"scenario.when:{sc.name}", sc.when)
+                _flag(s.domain, f"scenario.then:{sc.name}", sc.then)
+    return out
+
+
 def judge(recon: Reconstruction, index: CodeIndex | None = None,
           contexts: str | None = None) -> Critique:
     """LLM judge (in-process). ``contexts`` lets a remote caller pre-compute them."""
     if contexts is None:
         contexts = _contexts(recon, index)
-    return llm.structured(SYSTEM, _user_prompt(recon, contexts), Critique)
+    critique = llm.structured(SYSTEM, _user_prompt(recon, contexts), Critique)
+    # SPEC_LANG=ru: добавляем НЕ блокирующие language-замечания (сигнал, не ok).
+    critique.issues.extend(_language_issues(recon))
+    return critique
 
 
 def heuristic_critique(recon: Reconstruction) -> Critique:
@@ -87,6 +129,8 @@ def heuristic_critique(recon: Reconstruction) -> Critique:
                     detail=f"требование без SHALL: {r.name}",
                     suggestion="Переформулируйте с нормативным SHALL",
                 ))
+    # SPEC_LANG=ru: диагностируем поля без кириллицы (не блокирует ok).
+    issues.extend(_language_issues(recon))
     fidelity = (backed / total) if total else 0.0
     coverage = min(1.0, len(recon.specs) / 5.0)
     ok = fidelity >= 0.8 and not any(i.kind in ("fabricated", "contradiction") for i in issues)

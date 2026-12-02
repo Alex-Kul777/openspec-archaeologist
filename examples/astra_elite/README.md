@@ -25,3 +25,5 @@ openspec-archaeologist https://github.com/Rai220/astra_elite \
   ➡️ [`2026-11-28/README.md`](2026-11-28/README.md)
 - **2026-11-27 — базовый живой лог**: граф, картинка лога, метрики, домены.  
   ➡️ [`2026-11-27/README.md`](2026-11-27/README.md)
+- **2026-12-02 — РУССКИЙ вывод (SPEC_LANG=ru, gpt-5.1)**: полностью русифицированные спеки.  
+  ➡️ [`2026-12-02-ru/README.md`](2026-12-02-ru/README.md)
