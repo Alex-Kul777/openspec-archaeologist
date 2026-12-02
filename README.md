@@ -28,6 +28,16 @@ OpenSpec умеет *накапливать* спеки через changes, но
 Прогон: `examples/demo_live`, `SPEC_LANG=ru`, `--max-cycles 1` → **fidelity 0.91 / coverage 1.00**,
 `openspec validate --all` 4/4.
 
+## Видео презентации (полная защита)
+
+📽️ **Видео защиты — 13:28, 1080p:** [`docs/presentation/video/defense-v1.mp4`](docs/presentation/video/defense-v1.mp4) (≈41 МБ)
+
+Нарративная презентация по всем 21 слайдам с озвучкой; в середину (после блока
+«Архитектура решения») встроен живой скринкаст демонстрации (~4 мин). Источник слайдов —
+[`docs/presentation/deck/presentation.html`](docs/presentation/deck/presentation.html),
+сценарий озвучки — [`docs/presentation/screencast/voiceover.json`](docs/presentation/screencast/voiceover.json),
+история версий деки — [`docs/presentation/deck/pptx/VERSIONS.md`](docs/presentation/deck/pptx/VERSIONS.md).
+
 ## Как запустить
 
 ```bash

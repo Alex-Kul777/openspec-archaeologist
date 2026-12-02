@@ -40,3 +40,8 @@ memory/archaeo-*.md
 
 # keep example run logs (evidence for docs)
 !examples/**/run.log
+
+# presentation video — намеренно трекается в репозитории (несмотря на размер)
+# (исходник собирается в out/, а out/ целиком игнорируется); явно разрешаем:
+!docs/presentation/video/
+!docs/presentation/video/*.mp4
